@@ -1,0 +1,32 @@
+name: Windows bug
+description: Report a reproducible problem in Konsole Port
+body:
+  - type: markdown
+    attributes:
+      value: "Remove private paths, usernames, credentials and terminal history before sharing logs or screenshots."
+  - type: input
+    id: environment
+    attributes:
+      label: Windows build, release tag and shell version
+    validations:
+      required: true
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options:
+        - Installer
+        - Portable
+        - Built from source
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce this?
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect, and what happened?
+    validations:
+      required: true

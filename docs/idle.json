@@ -1,0 +1,42 @@
+{
+  "cmd.exe": [
+    {
+      "exe": "konsole.exe",
+      "private_MiB": 54.7,
+      "working_set_MiB": 63.2,
+      "CPU_percent_machine": 0.0
+    },
+    {
+      "exe": "OpenConsole.exe",
+      "private_MiB": 2.3,
+      "working_set_MiB": 11.1,
+      "CPU_percent_machine": 0.0
+    },
+    {
+      "exe": "cmd.exe",
+      "private_MiB": 7.5,
+      "working_set_MiB": 7.9,
+      "CPU_percent_machine": 0.0
+    }
+  ],
+  "pwsh.exe": [
+    {
+      "exe": "konsole.exe",
+      "private_MiB": 54.6,
+      "working_set_MiB": 63.1,
+      "CPU_percent_machine": 0.0
+    },
+    {
+      "exe": "OpenConsole.exe",
+      "private_MiB": 2.3,
+      "working_set_MiB": 11.0,
+      "CPU_percent_machine": 0.0
+    },
+    {
+      "exe": "pwsh.exe",
+      "private_MiB": 30.8,
+      "working_set_MiB": 86.8,
+      "CPU_percent_machine": 0.0
+    }
+  ]
+}
