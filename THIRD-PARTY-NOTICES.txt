@@ -1,0 +1,342 @@
+Konsole for Windows • local build
+
+© 1997–2026 The Konsole Developers and contributors
+https://invent.kde.org/utilities/konsole.git
+Base revision 6ad9d22b92ce7817e1bdbfabf265b990cff7cf1b
+
+This independently modified build includes Windows changes dated 2026-12-24.
+The Konsole application source is distributed under GPL-2.0-or-later.
+The KIO SFTP worker from KDE kio-extras 21309c7183919282b788640ea55cd6ddcee706dc
+is licensed under LGPL-2.0-or-later. See licenses/KIO-Extras. Its complete
+source archive and standalone CMake build are included in the Konsole source.
+Individual source files, libraries, artwork and documentation retain their own
+copyrights and licenses. See licenses/Konsole, including COPYING, COPYING.LIB,
+COPYING.DOC and LICENSES. The software is provided without warranty to the
+extent allowed by the applicable terms.
+
+The accompanying Konsole source contains the local application changes and
+build scripts. Konsole-Dependency-Sources.zip contains exact MSYS2 sources,
+patches, build recipes, package provenance and applicable local Qt changes.
+Keep these materials available alongside the binaries when redistributing.
+
+The application links dynamically to Qt 6 and KDE Frameworks 6. See the
+package index below for the applicable licenses, including LGPL and GPL
+terms. You may modify and replace these libraries with ABI-compatible builds
+and reverse engineer the application to debug those changes. Close Konsole
+and its helper processes before replacing DLLs in a writable extracted copy.
+
+licenses/SOURCES.json lists the package versions, source archives, upstream
+locations, input checksums, signature fingerprints and build recipe hashes.
+licenses/FILES.json maps the staged payload to its sources. The generated
+notice files themselves are excluded. License texts are stored once, with
+each original source path mapped in the corresponding package index. Some
+upstream packages include additional terms for tools or files outside this
+distribution. The unmodified sources identify the terms for each component.
+
+The installer uses the NSIS stub and plug-ins. See licenses/packages/nsis.txt.
+MSYS2 packaging helper scripts come from
+https://github.com/msys2/MINGW-packages/tree/fef1bbac9eb4a480367550c9eaf878bbff35c222/mingw-w64-PKGBUILD-common
+
+Microsoft.Windows.Console.ConPTY 1.25.261221001 (MIT)
+https://github.com/microsoft/terminal/archive/b0ed9a1e1dbf715edf6f9188882cea3901037a51.tar.gz
+See licenses/ConPTY for Microsoft copyright, notices and provenance.
+
+PowerShell 7.7.1 (MIT), Microsoft Corporation
+https://github.com/PowerShell/PowerShell/tree/v7.7.1
+See licenses/PowerShell for the license and third-party notices including .NET.
+
+Hack and Noto Sans
+See licenses/Fonts for their original license terms, source revisions and file checksums.
+
+Qt6Core.dll was rebuilt with a local Windows path change on 2026-12-24.
+See licenses/QtCore-local for the patch, licensing and replacement instructions.
+
+MSYS2 packages
+
+mingw-w64-ucrt-x86_64-attica 6.33.0-1
+LGPL-2.0-or-later
+licenses/packages/attica.txt
+
+mingw-w64-ucrt-x86_64-breeze 6.8.4-1
+LGPL-3.0-or-later
+licenses/packages/breeze.txt
+
+mingw-w64-ucrt-x86_64-breeze-icons 6.33.0-1
+LGPL-2.0-or-later
+licenses/packages/breeze-icons.txt
+
+mingw-w64-ucrt-x86_64-brotli 1.2.1-2
+MIT
+licenses/packages/brotli.txt
+
+mingw-w64-ucrt-x86_64-bzip2 1.0.8-4
+custom
+licenses/packages/bzip2.txt
+
+mingw-w64-ucrt-x86_64-double-conversion 3.4.0-1
+BSD-3-Clause
+licenses/packages/double-conversion.txt
+
+mingw-w64-ucrt-x86_64-freetype 2.15.0-1
+GPL-2.0-or-later OR FTL
+licenses/packages/freetype.txt
+
+mingw-w64-ucrt-x86_64-gettext-runtime 1.0-1
+GPL-3.0-or-later AND LGPL-2.1-or-later
+licenses/packages/gettext-runtime.txt
+
+mingw-w64-ucrt-x86_64-glib2 2.90.3-1
+LGPL-2.1-or-later
+licenses/packages/glib2.txt
+
+mingw-w64-ucrt-x86_64-graphite2 1.3.15-1
+LGPL-2.1-or-later
+licenses/packages/graphite2.txt
+
+mingw-w64-ucrt-x86_64-harfbuzz 15.2.0-2
+MIT
+licenses/packages/harfbuzz.txt
+
+mingw-w64-ucrt-x86_64-icu 79.1-1
+ICU
+licenses/packages/icu.txt
+
+mingw-w64-ucrt-x86_64-karchive 6.33.0-1
+LGPL-2.0-or-later
+licenses/packages/karchive.txt
+
+mingw-w64-ucrt-x86_64-kbookmarks 6.33.0-1
+LGPL-2.0-or-later
+licenses/packages/kbookmarks.txt
+
+mingw-w64-ucrt-x86_64-kcmutils 6.33.0-1
+LGPL-2.0-or-later
+licenses/packages/kcmutils.txt
+
+mingw-w64-ucrt-x86_64-kcodecs 6.33.0-1
+LGPL-2.0-or-later
+licenses/packages/kcodecs.txt
+
+mingw-w64-ucrt-x86_64-kcolorscheme 6.33.0-1
+LGPL-2.0-or-later
+licenses/packages/kcolorscheme.txt
+
+mingw-w64-ucrt-x86_64-kcompletion 6.33.0-1
+LGPL-2.0-or-later
+licenses/packages/kcompletion.txt
+
+mingw-w64-ucrt-x86_64-kconfig 6.33.0-1
+LGPL-2.0-or-later
+licenses/packages/kconfig.txt
+
+mingw-w64-ucrt-x86_64-kconfigwidgets 6.33.0-1
+LGPL-2.0-or-later
+licenses/packages/kconfigwidgets.txt
+
+mingw-w64-ucrt-x86_64-kcoreaddons 6.33.0-1
+LGPL-2.0-or-later
+licenses/packages/kcoreaddons.txt
+
+mingw-w64-ucrt-x86_64-kcrash 6.33.0-1
+LGPL-2.0-or-later
+licenses/packages/kcrash.txt
+
+mingw-w64-ucrt-x86_64-kdbusaddons 6.33.0-1
+LGPL-2.0-or-later
+licenses/packages/kdbusaddons.txt
+
+mingw-w64-ucrt-x86_64-kglobalaccel 6.33.0-1
+LGPL-2.0-or-later
+licenses/packages/kglobalaccel.txt
+
+mingw-w64-ucrt-x86_64-kguiaddons 6.33.0-1
+LGPL-2.0-or-later
+licenses/packages/kguiaddons.txt
+
+mingw-w64-ucrt-x86_64-ki18n 6.33.0-1
+LGPL-2.0-or-later
+licenses/packages/ki18n.txt
+
+mingw-w64-ucrt-x86_64-kiconthemes 6.33.0-1
+LGPL-2.0-or-later
+licenses/packages/kiconthemes.txt
+
+mingw-w64-ucrt-x86_64-kio 6.33.0-1
+LGPL-2.0-or-later
+licenses/packages/kio.txt
+
+mingw-w64-ucrt-x86_64-kirigami 6.33.0-1
+LGPL-2.0-or-later
+licenses/packages/kirigami.txt
+
+mingw-w64-ucrt-x86_64-kitemmodels 6.33.0-1
+LGPL-2.0-or-later
+licenses/packages/kitemmodels.txt
+
+mingw-w64-ucrt-x86_64-kitemviews 6.33.0-1
+LGPL-2.0-or-later
+licenses/packages/kitemviews.txt
+
+mingw-w64-ucrt-x86_64-kjobwidgets 6.33.0-1
+LGPL-2.0-or-later
+licenses/packages/kjobwidgets.txt
+
+mingw-w64-ucrt-x86_64-knewstuff 6.33.0-1
+LGPL-2.0-or-later
+licenses/packages/knewstuff.txt
+
+mingw-w64-ucrt-x86_64-knotifications 6.33.0-1
+LGPL-2.0-or-later
+licenses/packages/knotifications.txt
+
+mingw-w64-ucrt-x86_64-knotifyconfig 6.33.0-1
+LGPL-2.0-or-later
+licenses/packages/knotifyconfig.txt
+
+mingw-w64-ucrt-x86_64-kpackage 6.33.0-1
+LGPL-2.0-or-later
+licenses/packages/kpackage.txt
+
+mingw-w64-ucrt-x86_64-kparts 6.33.0-1
+LGPL-2.0-or-later
+licenses/packages/kparts.txt
+
+mingw-w64-ucrt-x86_64-kservice 6.33.0-1
+LGPL-2.0-or-later
+licenses/packages/kservice.txt
+
+mingw-w64-ucrt-x86_64-ktextwidgets 6.33.0-1
+LGPL-2.0-or-later
+licenses/packages/ktextwidgets.txt
+
+mingw-w64-ucrt-x86_64-kwidgetsaddons 6.33.0-1
+LGPL-2.0-or-later
+licenses/packages/kwidgetsaddons.txt
+
+mingw-w64-ucrt-x86_64-kwindowsystem 6.33.0-1
+LGPL-2.0-or-later
+licenses/packages/kwindowsystem.txt
+
+mingw-w64-ucrt-x86_64-kxmlgui 6.33.0-1
+LGPL-2.0-or-later
+licenses/packages/kxmlgui.txt
+
+mingw-w64-ucrt-x86_64-libb2 0.98.1-3
+custom:CC0
+licenses/packages/libb2.txt
+
+mingw-w64-ucrt-x86_64-libffi 3.8.3-1
+MIT
+licenses/packages/libffi.txt
+
+mingw-w64-ucrt-x86_64-libgcc 16.2.0-8
+GPL-3.0-or-later WITH GCC-exception-3.1 AND GFDL-1.3-or-later
+licenses/packages/libgcc.txt
+
+mingw-w64-ucrt-x86_64-libiconv 1.19.1-1
+LGPL-2.1-or-later | documentation:spdx:GPL-3.0-or-later
+licenses/packages/libiconv.txt
+
+mingw-w64-ucrt-x86_64-libjpeg-turbo 3.2.2-1
+custom:BSD-like
+licenses/packages/libjpeg-turbo.txt
+
+mingw-w64-ucrt-x86_64-libpng 1.6.59-2
+custom
+licenses/packages/libpng.txt
+
+mingw-w64-ucrt-x86_64-libssh 0.12.2-2
+LGPL-2.1-or-later
+licenses/packages/libssh.txt
+
+mingw-w64-ucrt-x86_64-libstdc++ 16.2.0-8
+GPL-3.0-or-later WITH GCC-exception-3.1 AND GFDL-1.3-or-later
+licenses/packages/libstdc++.txt
+
+mingw-w64-ucrt-x86_64-libwinpthread 14.0.0.r777.g38da246f8-2
+MIT AND BSD-3-Clause
+licenses/packages/libwinpthread.txt
+
+mingw-w64-ucrt-x86_64-md4c 0.6.0-1
+MIT
+licenses/packages/md4c.txt
+
+mingw-w64-ucrt-x86_64-nsis 3.13-3
+Zlib
+licenses/packages/nsis.txt
+
+mingw-w64-ucrt-x86_64-openssl 4.1.1-3
+Apache-2.0
+licenses/packages/openssl.txt
+
+mingw-w64-ucrt-x86_64-pcre2 10.50-2
+BSD-3-Clause
+licenses/packages/pcre2.txt
+
+mingw-w64-ucrt-x86_64-qt6-5compat 6.12.1-2
+LGPL-3.0-only WITH Qt-GPL-exception-1.0 AND BSD-3-Clause AND GFDL-1.3-no-invariants-only AND GPL-2.0-only AND GPL-3.0-only
+licenses/packages/qt6-5compat.txt
+
+mingw-w64-ucrt-x86_64-qt6-base 6.12.1-3
+LGPL-3.0-only WITH Qt-GPL-exception-1.0 AND AFL-2.1 AND Apache-2.0 AND BSL-1.0 AND CC0-1.0 AND BSD-3-Clause AND CC-BY-4.0 AND GFDL-1.3-no-invariants-only AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND custom
+licenses/packages/qt6-base.txt
+
+mingw-w64-ucrt-x86_64-qt6-declarative 6.12.1-1
+LGPL-3.0-only WITH Qt-GPL-exception-1.0 AND BSD-3-Clause AND GFDL-1.3-no-invariants-only AND GPL-2.0-only AND GPL-3.0-only
+licenses/packages/qt6-declarative.txt
+
+mingw-w64-ucrt-x86_64-qt6-multimedia 6.12.1-1
+LGPL-3.0-only WITH Qt-GPL-exception-1.0 AND BSD-3-Clause AND GFDL-1.3-no-invariants-only AND GPL-2.0-only AND GPL-3.0-only
+licenses/packages/qt6-multimedia.txt
+
+mingw-w64-ucrt-x86_64-qt6-multimedia-wmf 6.12.1-1
+LGPL-3.0-only WITH Qt-GPL-exception-1.0 AND BSD-3-Clause AND GFDL-1.3-no-invariants-only AND GPL-2.0-only AND GPL-3.0-only
+licenses/packages/qt6-multimedia-wmf.txt
+
+mingw-w64-ucrt-x86_64-qt6-shadertools 6.12.1-1
+LGPL-3.0-only WITH Qt-GPL-exception-1.0 AND BSD-3-Clause AND GFDL-1.3-no-invariants-only AND GPL-2.0-only AND GPL-3.0-only
+licenses/packages/qt6-shadertools.txt
+
+mingw-w64-ucrt-x86_64-qt6-speech 6.12.1-1
+LGPL-3.0-only WITH Qt-GPL-exception-1.0 AND BSD-3-Clause AND GFDL-1.3-no-invariants-only AND GPL-2.0-only AND GPL-3.0-only
+licenses/packages/qt6-speech.txt
+
+mingw-w64-ucrt-x86_64-qt6-svg 6.12.1-1
+LGPL-3.0-only WITH Qt-GPL-exception-1.0 AND BSD-3-Clause AND GFDL-1.3-no-invariants-only AND GPL-2.0-only AND GPL-3.0-only
+licenses/packages/qt6-svg.txt
+
+mingw-w64-ucrt-x86_64-qt6-translations 6.12.1-1
+GPL-3.0-only WITH Qt-GPL-exception-1.0 AND BSD-3-Clause
+licenses/packages/qt6-translations.txt
+
+mingw-w64-ucrt-x86_64-solid 6.33.0-1
+LGPL-2.0-or-later
+licenses/packages/solid.txt
+
+mingw-w64-ucrt-x86_64-sonnet 6.33.0-1
+LGPL-2.0-or-later
+licenses/packages/sonnet.txt
+
+mingw-w64-ucrt-x86_64-sqlite 3.55.0-1
+PublicDomain
+licenses/packages/sqlite.txt
+
+mingw-w64-ucrt-x86_64-syndication 6.33.0-1
+LGPL-2.0-or-later
+licenses/packages/syndication.txt
+
+mingw-w64-ucrt-x86_64-syntax-highlighting 6.33.0-1
+LGPL-2.0-or-later
+licenses/packages/syntax-highlighting.txt
+
+mingw-w64-ucrt-x86_64-xz 5.8.5-1
+0BSD AND LGPL-2.1-or-later AND GPL-2.0-or-later
+licenses/packages/xz.txt
+
+mingw-w64-ucrt-x86_64-zlib 1.4-3
+Zlib
+licenses/packages/zlib.txt
+
+mingw-w64-ucrt-x86_64-zstd 1.6.0-1
+BSD-3-Clause OR GPL-2.0-or-later
+licenses/packages/zstd.txt

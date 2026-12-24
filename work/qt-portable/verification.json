@@ -1,0 +1,19 @@
+{
+  "sdk_dll_sha256": "1b508cdd553b33d04dea34cc799c4c824cb0b667157d198400266c5f6ca60fc9",
+  "portable_dll_sha256": "e8834b8c2ec268e805a46c3beb43518c202bee5dbd10aab8b6b3cf5bf5a63c7e",
+  "unchanged_named_exports_and_ordinals": 6906,
+  "added_import_dlls": [],
+  "removed_import_dlls": [],
+  "cases_passed": [
+    "unmodified installed paths and ignored cwd marker",
+    "ignore marker directory",
+    "ignore relative override",
+    "ignore drive-relative override",
+    "ignore single-root override",
+    "ignore Qt resource override",
+    "explicit isolated root",
+    "portable settings",
+    "portable with invalid override",
+    "absolute override takes priority"
+  ]
+}

@@ -1,0 +1,63 @@
+--- a/src/corelib/io/qstandardpaths_win.cpp
++++ b/src/corelib/io/qstandardpaths_win.cpp
+@@ -9,6 +9,7 @@
+ 
+ #ifndef QT_BOOTSTRAPPED
+ #include <qcoreapplication.h>
++#include <qtenvironmentvariables.h>
+ #endif
+ 
+ #include <qt_windows.h>
+@@ -144,9 +145,41 @@
+     return GUID();
+ }
+ 
++#ifndef QT_BOOTSTRAPPED
++extern QString qAppFileName();
++
++// 2026-12-24: Konsole for Windows. Resolve once per process so KDE and Qt
++// agree even when a shell changes the working directory during startup.
++static QString konsolePortableRoot()
++{
++    const QString requested = QDir::fromNativeSeparators(qEnvironmentVariable("KONSOLE_PORTABLE_ROOT"));
++    // Accept only drive-qualified absolute overrides for isolated tests.
++    if (requested.size() >= 3 && requested[0].toUpper() >= u'A' && requested[0].toUpper() <= u'Z'
++        && requested[1] == u':' && requested[2] == u'/') {
++        return QDir::cleanPath(requested);
++    }
++
++    const QString exe = qAppFileName(); // GetModuleFileNameW, also before QCoreApplication
++    if (exe.isEmpty() || !QDir::isAbsolutePath(exe))
++        return {};
++    const QString base = QFileInfo(exe).path();
++    const QFileInfo marker(base + "/konsole.portable"_L1);
++    if (marker.isFile() && !marker.isSymLink())
++        return QDir::cleanPath(base + "/settings"_L1);
++    return {};
++}
++#endif
++
+ // Convenience for SHGetKnownFolderPath().
+ static QString sHGetKnownFolderPath(const GUID &clsid)
+ {
++#ifndef QT_BOOTSTRAPPED
++    if (clsid == FOLDERID_LocalAppData || clsid == FOLDERID_RoamingAppData) {
++        static const QString portableRoot = konsolePortableRoot();
++        if (!portableRoot.isEmpty())
++            return portableRoot;
++    }
++#endif
+     QString result;
+     LPWSTR path;
+     if (Q_LIKELY(SUCCEEDED(SHGetKnownFolderPath(clsid, KF_FLAG_DONT_VERIFY, 0, &path)))) {
+@@ -217,10 +250,6 @@
+     }
+     return result;
+ }
+-
+-#ifndef QT_BOOTSTRAPPED
+-extern QString qAppFileName();
+-#endif
+ 
+ QStringList QStandardPaths::standardLocations(StandardLocation type)
+ {

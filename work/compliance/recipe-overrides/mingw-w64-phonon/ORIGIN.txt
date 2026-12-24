@@ -1,0 +1,1 @@
+https://raw.githubusercontent.com/msys2/MINGW-packages/b6b61e7da65793bfcb458b98130ba3cb302b199a/mingw-w64-phonon/PKGBUILD

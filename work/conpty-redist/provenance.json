@@ -1,0 +1,77 @@
+{
+  "package": "Microsoft.Windows.Console.ConPTY",
+  "version": "1.25.261221001",
+  "license": "MIT",
+  "copyright": "Copyright (c) Microsoft Corporation. All rights reserved.",
+  "project": "https://github.com/microsoft/terminal",
+  "release": "https://github.com/microsoft/terminal/releases/tag/v1.25.3551.0",
+  "sourceCommit": "b0ed9a1e1dbf715edf6f9188882cea3901037a51",
+  "sourceArchive": "https://github.com/microsoft/terminal/archive/b0ed9a1e1dbf715edf6f9188882cea3901037a51.tar.gz",
+  "archive": {
+    "name": "Microsoft.Windows.Console.ConPTY.1.25.261221001.nupkg",
+    "url": "https://github.com/microsoft/terminal/releases/download/v1.25.3551.0/Microsoft.Windows.Console.ConPTY.1.25.261221001.nupkg",
+    "sha256": "96FED34FB8BC8B48ECA8B092CA5A11EA39235938AD92827490A108877DCFF237",
+    "verification": {
+      "publisherDigestSource": "https://api.github.com/repos/microsoft/terminal/releases/tags/v1.25.3551.0",
+      "publisherDigestMatch": true,
+      "nugetVerifyCommand": "dotnet nuget verify Microsoft.Windows.Console.ConPTY.1.25.261221001.nupkg --all --verbosity normal",
+      "nugetVerifyExitCode": 0,
+      "nugetAuthor": "Microsoft Corporation",
+      "nugetAuthorCertificateSha256": "9A1B131BEE0605433056A4EA3815478A8E177961A968C6C0027C1093D1FEB630"
+    }
+  },
+  "files": [
+    {
+      "name": "conpty.dll",
+      "source": "runtimes/win-x64/native/conpty.dll",
+      "size": 119608,
+      "sha256": "E8DF1F6736D612CE87E98F297DF525886CD2E084C63957FEF9788C514E3B4EED",
+      "architecture": "x64",
+      "productVersion": "1.25.261221001",
+      "fileVersion": "1.25.2612.21001",
+      "authenticode": {
+        "status": "Valid",
+        "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+        "signingCertificateSha256": "D33927E4DDA9B91DEF9F8ED282549A49217ED8CACF54577A690963CBC5EFF3ED"
+      }
+    },
+    {
+      "name": "OpenConsole.exe",
+      "source": "build/native/runtimes/x64/OpenConsole.exe",
+      "size": 1090872,
+      "sha256": "2E5CC8D417A065B55815B5AD8E9ADE134A7FE6F964025F4CA7A81F32FD67D952",
+      "architecture": "x64",
+      "productVersion": "1.25.261221001",
+      "fileVersion": "1.25.2612.21001",
+      "authenticode": {
+        "status": "Valid",
+        "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+        "signingCertificateSha256": "D33927E4DDA9B91DEF9F8ED282549A49217ED8CACF54577A690963CBC5EFF3ED"
+      }
+    },
+    {
+      "name": "conpty.h",
+      "source": "inc/conpty.h",
+      "size": 2260,
+      "sha256": "B5E25C06DF63B38E0680A8015283968D47CDE8DDB18A100FA03F5B0188AFA1ED"
+    },
+    {
+      "name": "Microsoft.Windows.Console.ConPTY.nuspec",
+      "source": "Microsoft.Windows.Console.ConPTY.nuspec",
+      "size": 736,
+      "sha256": "3A79C3A1EE28A0FBE501EF5039F05B3546CD989E1B27011E1674FFF7B945FC28"
+    },
+    {
+      "name": "LICENSE.txt",
+      "source": "https://raw.githubusercontent.com/microsoft/terminal/b0ed9a1e1dbf715edf6f9188882cea3901037a51/LICENSE",
+      "size": 1116,
+      "sha256": "5D177F23ECFEB0EA8E050B6A5A16355E1AE9A0B286436CA8F83ED08B3795BE6B"
+    },
+    {
+      "name": "NOTICE.md",
+      "source": "https://raw.githubusercontent.com/microsoft/terminal/b0ed9a1e1dbf715edf6f9188882cea3901037a51/NOTICE.md",
+      "size": 23176,
+      "sha256": "E7FBAADEE6AB20C28B87730A510EE5F5815D8FB4BD88D1D54D282DC2A74C0726"
+    }
+  ]
+}

@@ -1,0 +1,6298 @@
+# Translation of konsole.po into Serbian.
+# Aleksandar Dezelin <deza@ptt.yu>, 2001.
+# Toplica Tanaskovic <toptan@kde.org.yu>, 2003, 2004.
+# Chusslove Illich <caslav.ilic@gmx.net>, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018.
+# Slobodan Simic <slsimic@gmail.com>, 2007.
+# Dalibor Djuric <daliborddjuric@gmail.com>, 2009, 2010, 2011.
+# Nemanja Hiršl <nemhirsl@gmail.com>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: konsole\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-12-16 01:08+0000\n"
+"PO-Revision-Date: 2026-11-16 12:41+0100\n"
+"Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
+"Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
+"Language: sr@latin\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : n"
+"%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Accelerator-Marker: &\n"
+"X-Text-Markup: kde4\n"
+"X-Environment: kde\n"
+"X-Associated-UI-Catalogs: kxmlgui6 kconfig6_qt kconfigwidgets6\n"
+
+#, kde-format
+msgctxt "NAME OF TRANSLATORS"
+msgid "Your names"
+msgstr "Toplica Tanasković,Časlav Ilić,Nemanja Hiršl"
+
+#, kde-format
+msgctxt "EMAIL OF TRANSLATORS"
+msgid "Your emails"
+msgstr "toptan@kde.org.yu,caslav.ilic@gmx.net,nemhirsl@gmail.com"
+
+# >> @title:menu
+#. i18n: ectx: Menu (file)
+#: ../desktop/konsoleui.rc:6
+#, kde-format
+msgid "File"
+msgstr "Fajl"
+
+# >> @title:menu
+#. i18n: ectx: property (text), widget (QPushButton, btnEdit)
+#. i18n: ectx: Menu (edit)
+#: ../desktop/konsoleui.rc:16 plugins/QuickCommands/quickcommandswidget.cpp:296
+#: plugins/SSHManager/sshwidget.ui:300
+#, kde-format
+msgid "Edit"
+msgstr "Uređivanje"
+
+# >> @title:menu
+#. i18n: ectx: Menu (view)
+#: ../desktop/konsoleui.rc:19
+#, kde-format
+msgid "View"
+msgstr "Prikaz"
+
+# >> @title:menu
+#. i18n: ectx: Menu (view-split)
+#: ../desktop/konsoleui.rc:20 ../desktop/partui.rc:12
+#: ../desktop/sessionui.rc:64
+#, kde-format
+msgid "Split View"
+msgstr "Podeljeni prikaz"
+
+# >> @title:menu
+#. i18n: ectx: Menu (settings)
+#: ../desktop/konsoleui.rc:41
+#, kde-format
+msgid "Settings"
+msgstr "Podešavanje"
+
+#. i18n: ectx: Menu (plugins)
+#: ../desktop/konsoleui.rc:54
+#, kde-format
+msgid "Plugins"
+msgstr "Priključci"
+
+# >> @title:menu
+#. i18n: ectx: Menu (help)
+#: ../desktop/konsoleui.rc:57
+#, kde-format
+msgid "Help"
+msgstr "Pomoć"
+
+#. i18n: ectx: ToolBar (mainToolBar)
+#: ../desktop/konsoleui.rc:61
+#, kde-format
+msgid "Main Toolbar"
+msgstr "Glavna traka"
+
+# >> @title:menu
+#. i18n: ectx: Menu (history)
+#: ../desktop/partui.rc:20
+#, kde-format
+msgid "S&crollback"
+msgstr "Pr&epis"
+
+# >> @item:inlistbox
+#. i18n: ectx: ToolBar (sessionToolbar)
+#: ../desktop/sessionui.rc:80
+#, kde-format
+msgid "Session Toolbar"
+msgstr "Traka sesije"
+
+#: Application.cpp:53
+#, kde-format
+msgctxt "@info:shell"
+msgid "Name of profile to use for new Konsole instance"
+msgstr "Ime profila za novi primerak Konsole"
+
+#: Application.cpp:54
+#, kde-format
+msgctxt "@info:shell"
+msgid "json layoutfile to be loaded to use for new Konsole instance"
+msgstr "JSON fajl rasporeda koji se učitava za novi primerak Konsole"
+
+#: Application.cpp:55
+#, kde-format
+msgctxt "@info:shell"
+msgid "Use the built-in profile instead of the default profile"
+msgstr "Koristi ugrađeni profil umesto podrazumevanog"
+
+#: Application.cpp:56
+#, kde-format
+msgctxt "@info:shell"
+msgid "Set the initial working directory of the new tab or window to 'dir'"
+msgstr "Postavi početnu radnu fasciklu novog jezička ili prozora na zadatu"
+
+#: Application.cpp:57
+#, kde-format
+msgctxt "@info:shell"
+msgid "Do not close the initial session automatically when it ends."
+msgstr "Ne zatvaraj automatski početnu sesiju kada se završi."
+
+#: Application.cpp:61
+#, kde-format
+msgctxt "@info:shell"
+msgid ""
+"Create a new tab in an existing window rather than creating a new window "
+"('Run all Konsole windows in a single process' must be enabled)"
+msgstr ""
+"Napravi novi jezičak u postojećem prozoru umesto novog prozora (mora biti "
+"uključeno „Pokreći sve prozore Konsole u jednom procesu“)"
+
+#: Application.cpp:62
+#, kde-format
+msgctxt "@info:shell"
+msgid "Create tabs as specified in given tabs configuration file"
+msgstr "Napravi jezičke prema zadatom postavnom fajlu jezičaka"
+
+#: Application.cpp:64
+#, kde-format
+msgctxt "@info:shell"
+msgid ""
+"Start Konsole in the background and bring to the front when Ctrl+Shift+F12 "
+"(by default) is pressed"
+msgstr ""
+"Pokreni Konsolu u pozadini tako da može da se dozove napred pritiskom na Ctrl"
+"+Shift+F12 (podrazumevano)"
+
+# >> Run new instance of Konsole in separate process.
+#: Application.cpp:65
+#, kde-format
+msgctxt "@info:shell"
+msgid "Run in a separate process"
+msgstr "Pokreni u zasebnom procesu"
+
+#: Application.cpp:66
+#, kde-format
+msgctxt "@info:shell"
+msgid "Show the menubar, overriding the default setting"
+msgstr "Prikaži traku menija, potisnuvši podrazumevanu postavku"
+
+#: Application.cpp:67
+#, kde-format
+msgctxt "@info:shell"
+msgid "Hide the menubar, overriding the default setting"
+msgstr "Sakrij traku menija, potisnuvši podrazumevanu postavku"
+
+#: Application.cpp:68
+#, kde-format
+msgctxt "@info:shell"
+msgid "Show all the toolbars, overriding the default setting"
+msgstr "Prikaži sve trake alatki, potisnuvši podrazumevanu postavku"
+
+#: Application.cpp:69
+#, kde-format
+msgctxt "@info:shell"
+msgid "Hide all the toolbars, overriding the default setting"
+msgstr "Sakrij sve trake alatki, potisnuvši podrazumevanu postavku"
+
+#: Application.cpp:70
+#, kde-format
+msgctxt "@info:shell"
+msgid "Show the tabbar, overriding the default setting"
+msgstr "Prikaži traku jezičaka, potisnuvši podrazumevanu postavku"
+
+#: Application.cpp:71
+#, kde-format
+msgctxt "@info:shell"
+msgid "Hide the tabbar, overriding the default setting"
+msgstr "Sakrij traku jezičaka, potisnuvši podrazumevanu postavku"
+
+#: Application.cpp:72
+#, kde-format
+msgctxt "@info:shell"
+msgid "Start Konsole in fullscreen mode"
+msgstr "Pokreni Konsolu preko celog ekrana"
+
+#: Application.cpp:73
+#, kde-format
+msgctxt "@info:shell"
+msgid "Disable transparent backgrounds, even if the system supports them."
+msgstr "Isključi providne pozadine, čak i ako ih sistem podržava."
+
+#: Application.cpp:74
+#, kde-format
+msgctxt "@info:shell"
+msgid "List the available profiles"
+msgstr "Spisak raspoloživih profila"
+
+#: Application.cpp:75
+#, kde-format
+msgctxt "@info:shell"
+msgid "List all the profile properties names and their type (for use with -p)"
+msgstr "Nabroji sva imena svojstava profila i njihove tipove (služi uz -p)"
+
+#: Application.cpp:76
+#, kde-format
+msgctxt "@info:shell"
+msgid "Change the value of a profile property."
+msgstr "Izmeni vrednost svojstva profila."
+
+#: Application.cpp:78
+#, kde-format
+msgctxt "@info:shell"
+msgid ""
+"Command to execute. This option will catch all following arguments, so use "
+"it as the last option."
+msgstr ""
+"Naredba za izvršavanje. Ova opcija hvata sve naredne argumente, tako da mora "
+"biti poslednja."
+
+#: Application.cpp:81
+#, kde-format
+msgctxt "@info:shell"
+msgid ""
+"Force re-using the existing instance even if it breaks functionality, e. g. "
+"--new-tab. Mostly for debugging."
+msgstr ""
+"Prinudno upotrebi postojeći primerak čak i ako to kvari neke mogućnosti, "
+"npr. --new-tab. Uglavnom za ispravljanje grešaka."
+
+#: Application.cpp:88
+#, kde-format
+msgctxt "@info:shell"
+msgid "Arguments passed to command"
+msgstr "Argumenti za naredbu"
+
+#: Application.cpp:546
+#, kde-format
+msgctxt "@item"
+msgid "Toggle Background Window"
+msgstr "Uključi/isključi pozadinski prozor"
+
+#: BookmarkHandler.cpp:107
+#, kde-format
+msgctxt "@item:inmenu The user's name and host they are connected to via ssh"
+msgid "%1 on %2"
+msgstr "%1 na %2|/|$[nom %1] na $[lok %2]"
+
+#: BookmarkHandler.cpp:109
+#, kde-format
+msgctxt "@item:inmenu The host the user is connected to via ssh"
+msgid "%1"
+msgstr "%1|/|$[nom %1]"
+
+#: colorscheme/ColorScheme.cpp:125
+msgctxt "@item:intable palette"
+msgid "Foreground"
+msgstr "ispis"
+
+#: colorscheme/ColorScheme.cpp:126
+msgctxt "@item:intable palette"
+msgid "Background"
+msgstr "pozadina"
+
+#: colorscheme/ColorScheme.cpp:127
+msgctxt "@item:intable palette"
+msgid "Color 1"
+msgstr "boja 1"
+
+#: colorscheme/ColorScheme.cpp:128
+msgctxt "@item:intable palette"
+msgid "Color 2"
+msgstr "boja 2"
+
+#: colorscheme/ColorScheme.cpp:129
+msgctxt "@item:intable palette"
+msgid "Color 3"
+msgstr "boja 3"
+
+#: colorscheme/ColorScheme.cpp:130
+msgctxt "@item:intable palette"
+msgid "Color 4"
+msgstr "boja 4"
+
+#: colorscheme/ColorScheme.cpp:131
+msgctxt "@item:intable palette"
+msgid "Color 5"
+msgstr "boja 5"
+
+#: colorscheme/ColorScheme.cpp:132
+msgctxt "@item:intable palette"
+msgid "Color 6"
+msgstr "boja 6"
+
+#: colorscheme/ColorScheme.cpp:133
+msgctxt "@item:intable palette"
+msgid "Color 7"
+msgstr "boja 7"
+
+#: colorscheme/ColorScheme.cpp:134
+msgctxt "@item:intable palette"
+msgid "Color 8"
+msgstr "boja 8"
+
+#: colorscheme/ColorScheme.cpp:135
+msgctxt "@item:intable palette"
+msgid "Foreground (Intense)"
+msgstr "ispis (izrazit)"
+
+#: colorscheme/ColorScheme.cpp:136
+msgctxt "@item:intable palette"
+msgid "Background (Intense)"
+msgstr "pozadina (izrazita)"
+
+#: colorscheme/ColorScheme.cpp:137
+msgctxt "@item:intable palette"
+msgid "Color 1 (Intense)"
+msgstr "boja 1 (izrazita)"
+
+#: colorscheme/ColorScheme.cpp:138
+msgctxt "@item:intable palette"
+msgid "Color 2 (Intense)"
+msgstr "boja 2 (izrazita)"
+
+#: colorscheme/ColorScheme.cpp:139
+msgctxt "@item:intable palette"
+msgid "Color 3 (Intense)"
+msgstr "boja 3 (izrazita)"
+
+#: colorscheme/ColorScheme.cpp:140
+msgctxt "@item:intable palette"
+msgid "Color 4 (Intense)"
+msgstr "boja 4 (izrazita)"
+
+#: colorscheme/ColorScheme.cpp:141
+msgctxt "@item:intable palette"
+msgid "Color 5 (Intense)"
+msgstr "boja 5 (izrazita)"
+
+#: colorscheme/ColorScheme.cpp:142
+msgctxt "@item:intable palette"
+msgid "Color 6 (Intense)"
+msgstr "boja 6 (izrazita)"
+
+#: colorscheme/ColorScheme.cpp:143
+msgctxt "@item:intable palette"
+msgid "Color 7 (Intense)"
+msgstr "boja 7 (izrazita)"
+
+#: colorscheme/ColorScheme.cpp:144
+msgctxt "@item:intable palette"
+msgid "Color 8 (Intense)"
+msgstr "boja 8 (izrazita)"
+
+#: colorscheme/ColorScheme.cpp:145
+msgctxt "@item:intable palette"
+msgid "Foreground (Faint)"
+msgstr "ispis (bled)"
+
+#: colorscheme/ColorScheme.cpp:146
+msgctxt "@item:intable palette"
+msgid "Background (Faint)"
+msgstr "pozadina (bleda)"
+
+#: colorscheme/ColorScheme.cpp:147
+msgctxt "@item:intable palette"
+msgid "Color 1 (Faint)"
+msgstr "boja 1 (bleda)"
+
+#: colorscheme/ColorScheme.cpp:148
+msgctxt "@item:intable palette"
+msgid "Color 2 (Faint)"
+msgstr "boja 2 (bleda)"
+
+#: colorscheme/ColorScheme.cpp:149
+msgctxt "@item:intable palette"
+msgid "Color 3 (Faint)"
+msgstr "boja 3 (bleda)"
+
+#: colorscheme/ColorScheme.cpp:150
+msgctxt "@item:intable palette"
+msgid "Color 4 (Faint)"
+msgstr "boja 4 (bleda)"
+
+#: colorscheme/ColorScheme.cpp:151
+msgctxt "@item:intable palette"
+msgid "Color 5 (Faint)"
+msgstr "boja 5 (bleda)"
+
+#: colorscheme/ColorScheme.cpp:152
+msgctxt "@item:intable palette"
+msgid "Color 6 (Faint)"
+msgstr "boja 6 (bleda)"
+
+#: colorscheme/ColorScheme.cpp:153
+msgctxt "@item:intable palette"
+msgid "Color 7 (Faint)"
+msgstr "boja 7 (bleda)"
+
+#: colorscheme/ColorScheme.cpp:154
+msgctxt "@item:intable palette"
+msgid "Color 8 (Faint)"
+msgstr "boja 8 (bleda)"
+
+#: colorscheme/ColorScheme.cpp:453
+#, kde-format
+msgctxt "@item"
+msgid "Un-named Color Scheme"
+msgstr "neimenovana šema boja"
+
+# >! @title:column
+#: colorscheme/ColorSchemeEditor.cpp:110
+#, kde-format
+msgctxt "@label:listbox Column header text for color names"
+msgid "Name"
+msgstr "ime"
+
+# >! @title:column
+#: colorscheme/ColorSchemeEditor.cpp:110
+#, kde-format
+msgctxt "@label:listbox Column header text for the actual colors"
+msgid "Color"
+msgstr "boja"
+
+# >! @title:column
+#: colorscheme/ColorSchemeEditor.cpp:111
+#, kde-format
+msgctxt "@label:listbox Column header text for the actual intense colors"
+msgid "Intense color"
+msgstr "izrazita boja"
+
+# >! @title:column
+#: colorscheme/ColorSchemeEditor.cpp:112
+#, kde-format
+msgctxt "@label:listbox Column header text for the actual faint colors"
+msgid "Faint color"
+msgstr "bleda boja"
+
+#: colorscheme/ColorSchemeEditor.cpp:137
+#, kde-format
+msgctxt "@info:status"
+msgid ""
+"The background transparency setting will not be used because your desktop "
+"does not appear to support transparent windows."
+msgstr ""
+"Postavka providnosti pozadine neće biti primenjena zato što izgleda da površ "
+"ne podržava providne prozore."
+
+#: colorscheme/ColorSchemeEditor.cpp:188
+#, kde-format
+msgctxt "@title:window"
+msgid "Select wallpaper image file"
+msgstr "Izbor fajla slike tapeta"
+
+# >> @item +
+#: colorscheme/ColorSchemeEditor.cpp:190
+#, kde-format
+msgctxt "@label:textbox Filter in file open dialog"
+msgid "Supported Images"
+msgstr "podržane slike"
+
+#: colorscheme/ColorSchemeEditor.cpp:334
+#, kde-format
+msgctxt "@title:window"
+msgid "New Color Scheme"
+msgstr "Nova šema boja"
+
+#: colorscheme/ColorSchemeEditor.cpp:337
+#, kde-format
+msgctxt "@title:window"
+msgid "Edit Color Scheme"
+msgstr "Uređivanje šeme boja"
+
+#: colorscheme/ColorSchemeEditor.cpp:383
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Click to choose color"
+msgstr "Kliknite za biranje boje."
+
+#: colorscheme/ColorSchemeEditor.cpp:388
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Click to choose intense color"
+msgstr "Kliknite za biranje izrazite boje."
+
+#: colorscheme/ColorSchemeEditor.cpp:393
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Click to choose Faint color"
+msgstr "Kliknite za biranje blede boje."
+
+#. i18n: ectx: property (text), widget (QLabel, descriptionLabel)
+#. i18n: ectx: property (text), widget (QLabel, discriptionLabel)
+#: colorscheme/ColorSchemeEditor.ui:31 KeyBindingEditor.ui:31
+#, kde-format
+msgid "Description:"
+msgstr "Opis:"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, randomizedBackgroundCheck)
+#: colorscheme/ColorSchemeEditor.ui:50
+#, kde-format
+msgid ""
+"Hue and saturation values of default foreground and background colors are "
+"randomized by default. Some color schemes might use different randomization "
+"settings.\n"
+"To see any effect, set colors with saturation value greater than 0."
+msgstr ""
+"Nijansa i zasićenje podrazumevanih boja ispisa i pozadine podrazumevano se "
+"nasumično menjaju. Neke šeme boja mogu imati drugačije postavke nasumičnog "
+"menjanja.\n"
+"Da biste videli efekat, zadajte boje sa zasićenjem većim od 0."
+
+#. i18n: ectx: property (text), widget (QCheckBox, randomizedBackgroundCheck)
+#: colorscheme/ColorSchemeEditor.ui:53
+#, kde-format
+msgid "Randomly adjust colors for each session"
+msgstr "Nasumično podesi boje za svaku sesiju"
+
+#. i18n: ectx: property (text), widget (QCheckBox, blurCheckBox)
+#: colorscheme/ColorSchemeEditor.ui:60
+#, kde-format
+msgid "Blur background"
+msgstr "Zamućena pozadina"
+
+#. i18n: ectx: property (text), widget (QLabel, transparencyLabel)
+#: colorscheme/ColorSchemeEditor.ui:69
+#, kde-format
+msgid "Background color transparency:"
+msgstr "Providnost boje pozadine:"
+
+#. i18n: ectx: property (text), widget (QLabel, transparencyPercentLabel)
+#. i18n: ectx: property (text), widget (QLabel, wallpaperTransparencyPercentLabel)
+#: colorscheme/ColorSchemeEditor.ui:89 colorscheme/ColorSchemeEditor.ui:123
+#, kde-format
+msgid "Percent"
+msgstr "procenata"
+
+#. i18n: ectx: property (text), widget (QLabel, wallpaperTransparencyLabel)
+#: colorscheme/ColorSchemeEditor.ui:103
+#, kde-format
+msgid "Wallpaper transparency:"
+msgstr "Providnost tapeta:"
+
+#. i18n: ectx: property (text), widget (QLabel, wallpaperLabel)
+#: colorscheme/ColorSchemeEditor.ui:137
+#, kde-format
+msgid "Background image:"
+msgstr "Pozadinska slika:"
+
+#. i18n: ectx: property (toolTip), widget (QLineEdit, wallpaperPath)
+#: colorscheme/ColorSchemeEditor.ui:144
+#, kde-format
+msgid "Edit the path of the background image"
+msgstr "Uredite putanju pozadinske slike."
+
+#. i18n: ectx: property (toolTip), widget (QToolButton, wallpaperSelectButton)
+#: colorscheme/ColorSchemeEditor.ui:151
+#, kde-format
+msgid "Choose the background image"
+msgstr "Izaberite pozadinsku sliku."
+
+#. i18n: ectx: property (text), widget (QToolButton, wallpaperSelectButton)
+#. i18n: ectx: property (text), widget (QToolButton, dirSelectButton)
+#. i18n: ectx: property (text), widget (QToolButton, btnFindSshKey)
+#: colorscheme/ColorSchemeEditor.ui:154 plugins/SSHManager/sshwidget.ui:155
+#: widgets/EditProfileGeneralPage.ui:150
+#, kde-format
+msgid "..."
+msgstr "..."
+
+#. i18n: ectx: property (text), widget (QLabel, wallpaperScalingLabel)
+#: colorscheme/ColorSchemeEditor.ui:165
+#, kde-format
+msgid "Wallpaper scaling:"
+msgstr "Skaliranje tapeta:"
+
+#. i18n: ectx: property (text), item, widget (QComboBox, wallpaperScalingType)
+#: colorscheme/ColorSchemeEditor.ui:173
+#, kde-format
+msgid "Tile"
+msgstr "popločano"
+
+#. i18n: ectx: property (text), item, widget (QComboBox, wallpaperScalingType)
+#: colorscheme/ColorSchemeEditor.ui:178
+#, kde-format
+msgid "Stretch"
+msgstr "rastegnuto"
+
+#. i18n: ectx: property (text), item, widget (QComboBox, wallpaperScalingType)
+#: colorscheme/ColorSchemeEditor.ui:183
+#, kde-format
+msgid "Crop"
+msgstr "opsečeno"
+
+#. i18n: ectx: property (text), item, widget (QComboBox, wallpaperScalingType)
+#: colorscheme/ColorSchemeEditor.ui:188
+#, kde-format
+msgid "Adapt"
+msgstr "uklopljeno"
+
+#. i18n: ectx: property (text), item, widget (QComboBox, wallpaperScalingType)
+#: colorscheme/ColorSchemeEditor.ui:193
+#, kde-format
+msgid "NoScaling"
+msgstr "bez skaliranja"
+
+#. i18n: ectx: property (text), widget (QLabel, wallpaperFlipLabel)
+#: colorscheme/ColorSchemeEditor.ui:205
+#, kde-format
+msgid "Wallpaper flip:"
+msgstr "Prevrtanje tapeta:"
+
+#. i18n: ectx: property (text), item, widget (QComboBox, wallpaperFlipType)
+#: colorscheme/ColorSchemeEditor.ui:213
+#, kde-format
+msgid "NoFlip"
+msgstr "bez prevrtanja"
+
+#. i18n: ectx: property (text), item, widget (QComboBox, wallpaperFlipType)
+#: colorscheme/ColorSchemeEditor.ui:218
+#, kde-format
+msgid "Horizontal"
+msgstr "vodoravno"
+
+#. i18n: ectx: property (text), item, widget (QComboBox, wallpaperFlipType)
+#: colorscheme/ColorSchemeEditor.ui:223
+#, kde-format
+msgid "Vertical"
+msgstr "uspravno"
+
+#. i18n: ectx: property (text), item, widget (QComboBox, wallpaperFlipType)
+#: colorscheme/ColorSchemeEditor.ui:228
+#, kde-format
+msgid "Both"
+msgstr "vodoravno i uspravno"
+
+#. i18n: ectx: property (text), widget (QLabel, wallpaperHorizontalAnchorLabel)
+#: colorscheme/ColorSchemeEditor.ui:240
+#, kde-format
+msgid "Horizontal Anchor:"
+msgstr "Vodoravno sidro:"
+
+# >! Add a trailing space, slider range text looks stuck to the label.
+#. i18n: ectx: property (text), widget (QLabel, wallpaperHorizontalAnchorPosition)
+#: colorscheme/ColorSchemeEditor.ui:266
+#, kde-format
+msgid "Left"
+msgstr "levo"
+
+#. i18n: ectx: property (text), widget (QLabel, wallpaperVerticalAnchorLabel)
+#: colorscheme/ColorSchemeEditor.ui:277
+#, kde-format
+msgid "Vertical Anchor:"
+msgstr "Uspravno sidro:"
+
+#. i18n: ectx: property (text), widget (QLabel, wallpaperVerticalAnchorPosition)
+#: colorscheme/ColorSchemeEditor.ui:303
+#, kde-format
+msgid "Top"
+msgstr "gore"
+
+# >> sample text for testing font metrics
+# |, no-check-spell
+#: colorscheme/ColorSchemeViewDelegate.cpp:52
+#, kde-format
+msgid "AaZz09..."
+msgstr "AaZz09..."
+
+#: containers/ContainerList.cpp:78
+#, kde-format
+msgctxt "@title:group section header in new-tab menu"
+msgid "Host"
+msgstr "Domaćin"
+
+#: containers/ContainerRegistry.cpp:43
+#, kde-format
+msgid ""
+"Container support is not available when Konsole is running inside Flatpak."
+msgstr ""
+"Podrška za kontejnere nije dostupna kada se Konsole izvršava unutar Flatpaka."
+
+#: containers/DistroboxDetector.cpp:124
+#, kde-format
+msgid "Distrobox"
+msgstr "Distrobox"
+
+#: containers/KapsuleDetector.cpp:36
+#, kde-format
+msgid "Kapsule"
+msgstr "Kapsule"
+
+#: containers/KapsuleDetector.cpp:61 containers/KapsuleDetector.cpp:64
+#, kde-format
+msgid "Kapsule Container"
+msgstr "Kapsule kontejner"
+
+#: containers/KapsuleDetector.cpp:99
+#, kde-format
+msgid " [default]"
+msgstr " [podrazumevani]"
+
+#: containers/ToolboxDetector.cpp:89
+#, kde-format
+msgid "Toolbox"
+msgstr "Toolbox"
+
+# >> @title:window
+#: CopyInputDialog.cpp:30
+#, kde-format
+msgid "Copy Input"
+msgstr "Kopiranje unosa"
+
+#. i18n: ectx: property (text), widget (QLabel, filterLabel)
+#. i18n: ectx: property (text), widget (QLabel, label)
+#: CopyInputDialog.ui:19 KeyBindingEditor.ui:41
+#, kde-format
+msgid "Filter:"
+msgstr "Filter:"
+
+#. i18n: ectx: property (text), widget (QPushButton, selectAllButton)
+#: CopyInputDialog.ui:46
+#, kde-format
+msgid "Select All"
+msgstr "Izaberi sve"
+
+#. i18n: ectx: property (text), widget (QPushButton, deselectAllButton)
+#: CopyInputDialog.ui:53
+#, kde-format
+msgid "Deselect All"
+msgstr "Poništi izbor"
+
+# >! @title:column
+#: filterHotSpots/ColorFilterHotSpot.cpp:85
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Copy Color"
+msgstr "Kopiraj boju"
+
+# >! Add a trailing space, monospaced text looks stuck to the label.
+#: filterHotSpots/ColorFilterHotSpot.cpp:148
+#, kde-format
+msgctxt "Caption of hover tooltip"
+msgid "Color Preview"
+msgstr "Pregled boje"
+
+#: filterHotSpots/EscapeSequenceUrlFilterHotSpot.cpp:63
+#: filterHotSpots/UrlFilterHotspot.cpp:92
+#, kde-format
+msgid "Open Link"
+msgstr "Otvori vezu"
+
+# >> @title:window
+#: filterHotSpots/EscapeSequenceUrlFilterHotSpot.cpp:65
+#: filterHotSpots/UrlFilterHotspot.cpp:94
+#, kde-format
+msgid "Copy Link Address"
+msgstr "Kopiraj adresu veze"
+
+#: filterHotSpots/FileFilterHotspot.cpp:161
+#, kde-format
+msgid ""
+"Could not open file with the text editor specified in the profile settings;\n"
+"it will be opened with the system default editor."
+msgstr ""
+"Ne mogu da otvorim fajl uređivačem teksta zadatim u postavkama profila;\n"
+"otvoriće se podrazumevanim sistemskim uređivačem."
+
+#: filterHotSpots/FileFilterHotspot.cpp:175
+#, kde-format
+msgid "Copy Location"
+msgstr "Kopiraj lokaciju"
+
+#: filterHotSpots/FileFilterHotspot.cpp:285
+#, kde-format
+msgid "Generating Thumbnail"
+msgstr "Pravim sličicu"
+
+# >> @title:window
+#: filterHotSpots/UrlFilterHotspot.cpp:97
+#, kde-format
+msgid "Send Email To..."
+msgstr "Pošalji e‑poštu..."
+
+#: filterHotSpots/UrlFilterHotspot.cpp:99
+#, kde-format
+msgid "Copy Email Address"
+msgstr "Kopiraj adresu e‑pošte"
+
+#: FontDialog.cpp:26
+#, kde-format
+msgctxt "@title:window"
+msgid "Select font"
+msgstr "Izbor fonta"
+
+#: FontDialog.cpp:37
+#, kde-format
+msgctxt "@action:button"
+msgid "Show all fonts"
+msgstr "Prikaži sve fontove"
+
+#: FontDialog.cpp:66
+#, kde-format
+msgctxt "@info:status"
+msgid ""
+"By its very nature, a terminal program requires font characters that are "
+"equal width (monospace). Any non monospaced font may cause display issues. "
+"This should not be necessary except in rare cases."
+msgstr ""
+"Po samoj svojoj prirodi, terminalski program zahteva font sa znakovima "
+"jednake širine (jednoširinski). Svaki font koji nije jednoširinski može "
+"izazvati probleme u prikazu. Ovo ne bi trebalo da bude potrebno osim u "
+"retkim slučajevima."
+
+# rewrite-msgid: /Adjust/Configure/
+#: HistorySizeDialog.cpp:25
+#, kde-format
+msgctxt "@title:window"
+msgid "Adjust Scrollback"
+msgstr "Podešavanje prepisa"
+
+# rewrite-msgid: /adjustment/configuration/
+#: HistorySizeDialog.cpp:46
+#, kde-format
+msgctxt "@info:status"
+msgid "Any adjustments are only temporary to this session."
+msgstr "Sve podešeno je privremeno za ovu sesiju."
+
+#: KeyBindingEditor.cpp:54
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Enter descriptive label"
+msgstr "Unesite opisnu etiketu"
+
+# >> @title:column
+# Не треба „...тастера“, јасно из контекста
+#: KeyBindingEditor.cpp:63
+#, kde-format
+msgid "Key Combination"
+msgstr "kombinacija tastera"
+
+# >> @title:column
+#: KeyBindingEditor.cpp:63
+#, kde-format
+msgid "Output"
+msgstr "izlaz"
+
+#: KeyBindingEditor.cpp:220 KeyBindingEditor.cpp:221
+#, kde-format
+msgid "New Key Binding List"
+msgstr "Nov spisak sveza tastera"
+
+# >> @title:window
+#: KeyBindingEditor.cpp:224
+#, kde-format
+msgid "Edit Key Binding List"
+msgstr "Uređivanje spiska sveza tastera"
+
+#: KeyBindingEditor.cpp:287
+#, kde-format
+msgid "A key bindings scheme cannot be saved with an empty description."
+msgstr "Šema sveza tastera ne može da se sačuva sa praznim opisom."
+
+#. i18n: ectx: property (text), widget (QPushButton, addEntryButton)
+#. i18n: ectx: property (text), widget (QPushButton, btnAdd)
+#: KeyBindingEditor.ui:65 plugins/QuickCommands/qcwidget.ui:246
+#: plugins/SSHManager/sshmanagerpluginwidget.cpp:344
+#: plugins/SSHManager/sshwidget.ui:310
+#, kde-format
+msgid "Add"
+msgstr "Dodaj"
+
+#. i18n: ectx: property (text), widget (QPushButton, removeEntryButton)
+#. i18n: ectx: property (text), widget (QPushButton, removeKeyBindingsButton)
+#. i18n: ectx: property (text), widget (QPushButton, removeColorSchemeButton)
+#: KeyBindingEditor.ui:72 widgets/EditProfileAppearancePage.ui:92
+#: widgets/EditProfileKeyboardPage.ui:83
+#, kde-format
+msgid "Remove"
+msgstr "Ukloni"
+
+#. i18n: ectx: property (title), widget (QGroupBox, groupBox)
+#: KeyBindingEditor.ui:94
+#, kde-format
+msgctxt "Title of the area where you test your keys are properly configured"
+msgid "Test Area"
+msgstr "Probna oblast"
+
+#. i18n: ectx: property (text), widget (QLabel, label)
+#. i18n: ectx: property (text), widget (QLabel, inputLabel)
+#: KeyBindingEditor.ui:115 widgets/EditProfileGeneralPage.ui:482
+#, kde-format
+msgid "Input:"
+msgstr "Unos:"
+
+#. i18n: ectx: property (text), widget (QLabel, label_2)
+#: KeyBindingEditor.ui:128
+#, kde-format
+msgid "Output:"
+msgstr "Izlaz:"
+
+#: main.cpp:173
+#, kde-format
+msgctxt "@title"
+msgid "Konsole"
+msgstr "Konsole"
+
+#: main.cpp:175
+#, kde-format
+msgctxt "@title"
+msgid "Terminal emulator"
+msgstr "Emulator terminala"
+
+#: main.cpp:177
+#, kde-format
+msgctxt "@info:credit"
+msgid "© 1997–%1, The Konsole Developers"
+msgstr "© 1997–%1, programeri Konsole"
+
+#: main.cpp:353
+#, kde-format
+msgctxt "@info:credit"
+msgid "Kurt Hindenburg"
+msgstr "Kurt Hindenburg"
+
+#: main.cpp:355
+#, kde-format
+msgctxt "@info:credit"
+msgid "General maintainer, bug fixes and general improvements"
+msgstr "Održavalac, ispravke grešaka i poboljšanja"
+
+#: main.cpp:358
+#, kde-format
+msgctxt "@info:credit"
+msgid "Robert Knight"
+msgstr "Robert Najt"
+
+#: main.cpp:359
+#, kde-format
+msgctxt "@info:credit"
+msgid "Previous maintainer, ported to KDE4"
+msgstr "Prethodni održavalac, prenošenje na KDE4"
+
+#: main.cpp:361
+#, kde-format
+msgctxt "@info:credit"
+msgid "Lars Doelle"
+msgstr "Lars Dele"
+
+#: main.cpp:361
+#, kde-format
+msgctxt "@info:credit"
+msgid "Original author"
+msgstr "Prvobitni autor"
+
+#: main.cpp:362
+#, kde-format
+msgctxt "@info:credit"
+msgid "Ahmad Samir"
+msgstr "Ahmad Samir"
+
+#: main.cpp:363 main.cpp:366 main.cpp:369 main.cpp:372
+#, kde-format
+msgctxt "@info:credit"
+msgid "Major refactoring, bug fixes and major improvements"
+msgstr "Veliko refaktorisanje, ispravke grešaka i velika poboljšanja"
+
+#: main.cpp:365
+#, kde-format
+msgctxt "@info:credit"
+msgid "Carlos Alves"
+msgstr "Carlos Alves"
+
+#: main.cpp:368
+#, kde-format
+msgctxt "@info:credit"
+msgid "Tomaz Canabrava"
+msgstr "Tomaz Kanabrava"
+
+#: main.cpp:371
+#, kde-format
+msgctxt "@info:credit"
+msgid "Gustavo Carneiro"
+msgstr "Gustavo Carneiro"
+
+#: main.cpp:374
+#, kde-format
+msgctxt "@info:credit"
+msgid "Edwin Pujols"
+msgstr "Edwin Pujols"
+
+#: main.cpp:375 main.cpp:378 main.cpp:380 main.cpp:385 main.cpp:387
+#: main.cpp:388 main.cpp:389
+#, kde-format
+msgctxt "@info:credit"
+msgid "Bug fixes and general improvements"
+msgstr "Ispravke grešaka i poboljšanja"
+
+#: main.cpp:377
+#, kde-format
+msgctxt "@info:credit"
+msgid "Martin T. H. Sandsmark"
+msgstr "Martin Sandsmark"
+
+#: main.cpp:380
+#, kde-format
+msgctxt "@info:credit"
+msgid "Nate Graham"
+msgstr "Nate Graham"
+
+#: main.cpp:381
+#, kde-format
+msgctxt "@info:credit"
+msgid "Mariusz Glebocki"
+msgstr "Mariusz Glebocki"
+
+#: main.cpp:382
+#, kde-format
+msgctxt "@info:credit"
+msgid "Bug fixes and major improvements"
+msgstr "Ispravke grešaka i velika poboljšanja"
+
+#: main.cpp:384
+#, kde-format
+msgctxt "@info:credit"
+msgid "Thomas Surrel"
+msgstr "Thomas Surrel"
+
+#: main.cpp:387
+#, kde-format
+msgctxt "@info:credit"
+msgid "Jekyll Wu"
+msgstr "Džekil Vu"
+
+#: main.cpp:388
+#, kde-format
+msgctxt "@info:credit"
+msgid "Waldo Bastian"
+msgstr "Valdo Bastijan"
+
+#: main.cpp:389
+#, kde-format
+msgctxt "@info:credit"
+msgid "Stephan Binner"
+msgstr "Štefan Biner"
+
+#: main.cpp:390
+#, kde-format
+msgctxt "@info:credit"
+msgid "Thomas Dreibholz"
+msgstr "Tomas Drajbholc"
+
+#: main.cpp:390
+#, kde-format
+msgctxt "@info:credit"
+msgid "General improvements"
+msgstr "Opšta poboljšanja"
+
+#: main.cpp:391
+#, kde-format
+msgctxt "@info:credit"
+msgid "Chris Machemer"
+msgstr "Kris Mahejmer"
+
+#: main.cpp:391 main.cpp:392 main.cpp:419 main.cpp:420 main.cpp:421
+#: main.cpp:422
+#, kde-format
+msgctxt "@info:credit"
+msgid "Bug fixes"
+msgstr "Ispravke grešaka"
+
+#: main.cpp:392
+#, kde-format
+msgctxt "@info:credit"
+msgid "Francesco Cecconi"
+msgstr "Frančesko Čekoni"
+
+#: main.cpp:393
+#, kde-format
+msgctxt "@info:credit"
+msgid "Stephan Kulow"
+msgstr "Štefan Kulov"
+
+#: main.cpp:393
+#, kde-format
+msgctxt "@info:credit"
+msgid "Solaris support and history"
+msgstr "Podrška za Solaris i istorijat"
+
+#: main.cpp:394
+#, kde-format
+msgctxt "@info:credit"
+msgid "Alexander Neundorf"
+msgstr "Aleksander Nojndorf"
+
+#: main.cpp:395
+#, kde-format
+msgctxt "@info:credit"
+msgid "Bug fixes and improved startup performance"
+msgstr "Ispravke grešaka i ubrzano pokretanje"
+
+#: main.cpp:397
+#, kde-format
+msgctxt "@info:credit"
+msgid "Peter Silva"
+msgstr "Piter Silva"
+
+#: main.cpp:397
+#, kde-format
+msgctxt "@info:credit"
+msgid "Marking improvements"
+msgstr "Poboljšano obeležavanje"
+
+#: main.cpp:398
+#, kde-format
+msgctxt "@info:credit"
+msgid "Lotzi Boloni"
+msgstr "Loci Boloni"
+
+#: main.cpp:400
+#, kde-format
+msgctxt "@info:credit"
+msgid ""
+"Embedded Konsole\n"
+"Toolbar and session names"
+msgstr ""
+"Ugnežđena Konsole\n"
+"Traka alatki i imena sesija"
+
+#: main.cpp:403
+#, kde-format
+msgctxt "@info:credit"
+msgid "David Faure"
+msgstr "David For"
+
+#: main.cpp:405
+#, kde-format
+msgctxt "@info:credit"
+msgid ""
+"Embedded Konsole\n"
+"General improvements"
+msgstr ""
+"Ugnežđena Konsole\n"
+"Opšta poboljšanja"
+
+#: main.cpp:408
+#, kde-format
+msgctxt "@info:credit"
+msgid "Antonio Larrosa"
+msgstr "Antonio Larosa Himenez"
+
+#: main.cpp:408
+#, kde-format
+msgctxt "@info:credit"
+msgid "Visual effects"
+msgstr "Vizuelni efekti"
+
+#: main.cpp:409
+#, kde-format
+msgctxt "@info:credit"
+msgid "Matthias Ettrich"
+msgstr "Matijas Etrih"
+
+#: main.cpp:411
+#, kde-format
+msgctxt "@info:credit"
+msgid ""
+"Code from the kvt project\n"
+"General improvements"
+msgstr ""
+"Kôd iz projekta Kvt\n"
+"Opšta poboljšanja"
+
+#: main.cpp:414
+#, kde-format
+msgctxt "@info:credit"
+msgid "Warwick Allison"
+msgstr "Vorvik Alison"
+
+#: main.cpp:415
+#, kde-format
+msgctxt "@info:credit"
+msgid "Schema and text selection improvements"
+msgstr "Poboljšanja šema i izbora teksta"
+
+#: main.cpp:417
+#, kde-format
+msgctxt "@info:credit"
+msgid "Dan Pilone"
+msgstr "Den Pajlon"
+
+#: main.cpp:417
+#, kde-format
+msgctxt "@info:credit"
+msgid "SGI port"
+msgstr "Prenošenje na SGI"
+
+#: main.cpp:418
+#, kde-format
+msgctxt "@info:credit"
+msgid "Kevin Street"
+msgstr "Kevin Strit"
+
+#: main.cpp:418
+#, kde-format
+msgctxt "@info:credit"
+msgid "FreeBSD port"
+msgstr "Prenošenje na FreeBSD"
+
+#: main.cpp:419
+#, kde-format
+msgctxt "@info:credit"
+msgid "Sven Fischer"
+msgstr "Sven Fišer"
+
+#: main.cpp:420
+#, kde-format
+msgctxt "@info:credit"
+msgid "Dale M. Flaven"
+msgstr "Dejl M. Flejven"
+
+#: main.cpp:421
+#, kde-format
+msgctxt "@info:credit"
+msgid "Martin Jones"
+msgstr "Martin R. Džouns"
+
+#: main.cpp:422
+#, kde-format
+msgctxt "@info:credit"
+msgid "Lars Knoll"
+msgstr "Lars Knol"
+
+#: main.cpp:423
+#, kde-format
+msgctxt "@info:credit"
+msgid "Thanks to many others.\n"
+msgstr "Hvala mnogima drugima.\n"
+
+#: MainWindow.cpp:433
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "&New Tab"
+msgstr "Novi &jezičak"
+
+#: MainWindow.cpp:443
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "&Clone Tab"
+msgstr "&Umnoži jezičak"
+
+#: MainWindow.cpp:450
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "New &Window"
+msgstr "Novi &prozor"
+
+#: MainWindow.cpp:457
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Close Window"
+msgstr "Zatvori prozor"
+
+#: MainWindow.cpp:462
+#, kde-format
+msgctxt "@title:menu"
+msgid "&Bookmarks"
+msgstr "&Obeleživači"
+
+#: MainWindow.cpp:491
+#, kde-format
+msgid "&Window Color Scheme"
+msgstr "Šema boja pro&zora"
+
+#: MainWindow.cpp:503
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Manage Profiles..."
+msgstr "Upravljaj profilima..."
+
+# >> @action:inmenu
+#: MainWindow.cpp:509
+#, kde-format
+msgctxt "@item"
+msgid "Activate Menu"
+msgstr "Aktiviraj meni"
+
+#: MainWindow.cpp:515
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Save Tab Layout..."
+msgstr "Sačuvaj raspored jezička..."
+
+#: MainWindow.cpp:524
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Load Tab Layout..."
+msgstr "Učitaj raspored jezička..."
+
+#: MainWindow.cpp:879 MainWindow.cpp:896
+#, kde-format
+msgctxt "@info"
+msgid "There is a process running in this window. Do you still want to quit?"
+msgid_plural ""
+"There are %1 processes running in this window. Do you still want to quit?"
+msgstr[0] "U ovom prozoru radi %1 proces. Želite li i dalje da ga napustite?"
+msgstr[1] "U ovom prozoru rade %1 procesa. Želite li i dalje da ga napustite?"
+msgstr[2] "U ovom prozoru radi %1 procesa. Želite li i dalje da ga napustite?"
+msgstr[3] ""
+"U ovom prozoru radi jedan proces. Želite li i dalje da ga napustite?"
+
+#: MainWindow.cpp:885 MainWindow.cpp:902 MainWindow.cpp:916
+#, kde-format
+msgctxt "@title"
+msgid "Confirm Close"
+msgstr "Potvrda zatvaranja"
+
+#: MainWindow.cpp:886 MainWindow.cpp:903 MainWindow.cpp:917
+#, kde-format
+msgctxt "@action:button"
+msgid "Close &Window"
+msgstr "Zatvori &prozor"
+
+#: MainWindow.cpp:904 MainWindow.cpp:918
+#, kde-format
+msgctxt "@action:button"
+msgid "Close Current &Tab"
+msgstr "Zatvori tekući &jezičak"
+
+# >! Plurals.
+#: MainWindow.cpp:913
+#, kde-format
+msgctxt "@info"
+msgid "There are %1 open terminals in this window. Do you still want to quit?"
+msgstr ""
+"U ovom prozoru ima %1 otvorenih terminala. Želite li i dalje da ga "
+"napustite?|/|U ovom prozoru ima %1 $[množ ^1 'otvoren terminal' 'otvorena "
+"terminala' 'otvorenih terminala']. Želite li i dalje da ga napustite?"
+
+#: MainWindow.cpp:1067 Part.cpp:317
+#, kde-format
+msgctxt "@title Preferences page name"
+msgid "Profiles"
+msgstr "Profili"
+
+#: MainWindow.cpp:1085
+#, kde-format
+msgctxt "@title Preferences page name"
+msgid "General"
+msgstr "Opšte"
+
+#: MainWindow.cpp:1097
+#, kde-format
+msgctxt "@title Preferences page name"
+msgid "Memory"
+msgstr "Memorija"
+
+#: MainWindow.cpp:1103
+#, kde-format
+msgctxt "@title Preferences page name"
+msgid "Tab Bar / Splitters"
+msgstr "Traka jezičaka / razdvajači"
+
+#: MainWindow.cpp:1108
+#, kde-format
+msgctxt "@title Preferences page name"
+msgid "Temporary Files"
+msgstr "Privremeni fajlovi"
+
+#: MainWindow.cpp:1113
+#, kde-format
+msgctxt "@title Preferences page name"
+msgid "Thumbnails"
+msgstr "Sličice"
+
+#: Part.cpp:320
+#, kde-format
+msgctxt "@title Preferences page name"
+msgid "Part Info"
+msgstr "Podaci o delu"
+
+#. i18n: ectx: property (windowTitle), widget (QWidget, QuickCommandsWidget)
+#: plugins/QuickCommands/qcwidget.ui:14
+#, kde-format
+msgid "Form"
+msgstr "Formular"
+
+#. i18n: ectx: property (text), widget (QLabel, label_2)
+#: plugins/QuickCommands/qcwidget.ui:22
+#, kde-format
+msgid "Shortcut:"
+msgstr "Prečica:"
+
+#. i18n: ectx: property (placeholderText), widget (QLineEdit, filterLine)
+#. i18n: ectx: property (placeholderText), widget (QLineEdit, filterText)
+#: plugins/QuickCommands/qcwidget.ui:52 plugins/SSHManager/sshwidget.ui:33
+#, kde-format
+msgid "Filter..."
+msgstr "Filter..."
+
+#. i18n: ectx: property (text), widget (QCheckBox, invertFilter)
+#. i18n: ectx: property (text), widget (QCheckBox, btnInvertFilter)
+#: plugins/QuickCommands/qcwidget.ui:59 plugins/SSHManager/sshwidget.ui:46
+#, kde-format
+msgid "Invert"
+msgstr "Izvrni"
+
+#. i18n: ectx: property (text), widget (QLabel, label)
+#: plugins/QuickCommands/qcwidget.ui:97
+#, kde-format
+msgid "Title"
+msgstr "Naslov"
+
+#. i18n: ectx: property (text), widget (QLabel, label_3)
+#: plugins/QuickCommands/qcwidget.ui:107
+#, kde-format
+msgid "Tooltip"
+msgstr "Oblačić"
+
+#. i18n: ectx: property (text), widget (QLabel, labelGroup)
+#: plugins/QuickCommands/qcwidget.ui:117
+#, kde-format
+msgid "Group"
+msgstr "Grupa"
+
+#. i18n: ectx: property (text), item, widget (QComboBox, group)
+#. i18n: ectx: property (currentText), widget (QComboBox, folder)
+#: plugins/QuickCommands/qcwidget.ui:128 plugins/SSHManager/sshwidget.ui:213
+#, kde-format
+msgid "Default"
+msgstr "podrazumevano"
+
+#. i18n: ectx: attribute (title), widget (QWidget, tab)
+#: plugins/QuickCommands/qcwidget.ui:143
+#, kde-format
+msgid "Command"
+msgstr "Naredba"
+
+#. i18n: ectx: attribute (title), widget (QWidget, tab_2)
+#: plugins/QuickCommands/qcwidget.ui:193
+#: plugins/QuickCommands/quickcommandswidget.cpp:336
+#, kde-format
+msgid "Warnings"
+msgstr "Upozorenja"
+
+#. i18n: ectx: property (text), widget (QPushButton, btnRun)
+#: plugins/QuickCommands/qcwidget.ui:236
+#, kde-format
+msgid "Run"
+msgstr "Izvrši"
+
+#. i18n: ectx: property (text), widget (QPushButton, btnSave)
+#: plugins/QuickCommands/qcwidget.ui:256
+#, kde-format
+msgid "Save"
+msgstr "Sačuvaj"
+
+#. i18n: ectx: property (text), widget (QPushButton, btnUpdate)
+#: plugins/QuickCommands/qcwidget.ui:266
+#: plugins/SSHManager/sshmanagerpluginwidget.cpp:273
+#, kde-format
+msgid "Update"
+msgstr "Ažuriraj"
+
+#. i18n: ectx: property (text), widget (QPushButton, btnCancel)
+#: plugins/QuickCommands/qcwidget.ui:276 plugins/SSHManager/sshwidget.ui:320
+#, kde-format
+msgid "Cancel"
+msgstr "Odustani"
+
+#: plugins/QuickCommands/quickcommandsplugin.cpp:47
+#: plugins/QuickCommands/quickcommandsplugin.cpp:130
+#, kde-format
+msgid "Quick Commands"
+msgstr "Brze naredbe"
+
+#: plugins/QuickCommands/quickcommandsplugin.cpp:75
+#, kde-format
+msgid "Show Quick Access"
+msgstr "Prikaži brzi pristup"
+
+#: plugins/QuickCommands/quickcommandsplugin.cpp:123
+#, kde-format
+msgid "No quick commands found. You can add one on Plugins -> Quick Commands"
+msgstr ""
+"Nije nađena nijedna brza naredba. Možete je dodati u „Priključci → Brze "
+"naredbe“"
+
+#: plugins/QuickCommands/quickcommandsplugin.cpp:124
+#, kde-format
+msgid "Plugins - Quick Commands"
+msgstr "Priključci – Brze naredbe"
+
+#: plugins/QuickCommands/quickcommandsplugin.cpp:140
+#, kde-format
+msgid "Show Quick Commands"
+msgstr "Prikaži brze naredbe"
+
+#: plugins/QuickCommands/quickcommandswidget.cpp:166
+#: plugins/QuickCommands/quickcommandswidget.cpp:177
+#, kde-format
+msgid "A duplicate item exists"
+msgstr "Već postoji ista stavka"
+
+#: plugins/QuickCommands/quickcommandswidget.cpp:183
+#, kde-format
+msgid "Please fix all the warnings before trying to run this script"
+msgstr "Otklonite sva upozorenja pre nego što pokušate da izvršite ovu skriptu"
+
+# >! Plurals.
+#: plugins/QuickCommands/quickcommandswidget.cpp:215
+#, kde-format
+msgid "There are some errors on the script, do you really want to run it?"
+msgstr "U skripti ima grešaka, želite li zaista da je izvršite?"
+
+#: plugins/QuickCommands/quickcommandswidget.cpp:216
+#, kde-format
+msgid "Shell Errors"
+msgstr "Greške školjke"
+
+#: plugins/QuickCommands/quickcommandswidget.cpp:217
+#, kde-format
+msgctxt "@action:button"
+msgid "Run"
+msgstr "Izvrši"
+
+#: plugins/QuickCommands/quickcommandswidget.cpp:242
+#, kde-format
+msgid ""
+"You are about to delete the group %1,\n"
+" with multiple configurations, are you sure?"
+msgstr ""
+"Upravo ćete obrisati grupu %1,\n"
+" koja sadrži više postava. Da li ste sigurni?"
+
+#: plugins/QuickCommands/quickcommandswidget.cpp:243
+#: plugins/SSHManager/sshmanagerpluginwidget.cpp:223
+#, kde-format
+msgid "You are about to delete %1, are you sure?"
+msgstr "Upravo ćete obrisati %1. Da li ste sigurni?"
+
+#: plugins/QuickCommands/quickcommandswidget.cpp:246
+#, kde-format
+msgid "Delete Quick Commands Configurations"
+msgstr "Brisanje postava brzih naredbi"
+
+#: plugins/QuickCommands/quickcommandswidget.cpp:276
+#, kde-format
+msgid "Title can not be empty or blank"
+msgstr "Naslov ne može biti prazan niti sastavljen samo od razmaka"
+
+#: plugins/QuickCommands/quickcommandswidget.cpp:280
+#, kde-format
+msgid "Command can not be empty"
+msgstr "Naredba ne može biti prazna"
+
+# >> @title:window
+#: plugins/QuickCommands/quickcommandswidget.cpp:300
+#, kde-format
+msgid "Rename"
+msgstr "Preimenuj"
+
+#: plugins/QuickCommands/quickcommandswidget.cpp:304
+#, kde-format
+msgid "Delete"
+msgstr "Obriši"
+
+#: plugins/QuickCommands/quickcommandswidget.cpp:338
+#, kde-format
+msgid "Warnings (*)"
+msgstr "Upozorenja (*)"
+
+# >> @title:window
+#: plugins/SSHManager/sshmanagermodel.cpp:45
+#, kde-format
+msgctxt "@item:inlistbox Hosts from ssh/config file"
+msgid "SSH Config"
+msgstr "postave SSH‑a"
+
+#: plugins/SSHManager/sshmanagermodel.cpp:48
+#, kde-format
+msgctxt "@item:inlistbox The default list of ssh hosts"
+msgid "Default"
+msgstr "podrazumevano"
+
+#: plugins/SSHManager/sshmanagermodel.cpp:74
+#, kde-format
+msgid "%1 is a folder for SSH entries"
+msgstr "%1 je fascikla za stavke SSH‑a"
+
+# >> @title:window
+#: plugins/SSHManager/sshmanagermodel.cpp:78
+#: plugins/SSHManager/sshmanagermodel.cpp:322
+#: plugins/SSHManager/sshmanagermodel.cpp:391
+#: plugins/SSHManager/sshmanagermodel.cpp:424
+#: plugins/SSHManager/sshmanagerpluginwidget.cpp:93
+#: plugins/SSHManager/sshmanagerpluginwidget.cpp:426
+#, kde-format
+msgid "SSH Config"
+msgstr "postave SSH‑a"
+
+# >> @item:inlistbox
+#: plugins/SSHManager/sshmanagermodel.cpp:103
+#, kde-format
+msgid "Host: %1"
+msgstr "Domaćin: %1"
+
+#: plugins/SSHManager/sshmanagerplugin.cpp:66
+#, kde-format
+msgid "SSH Manager"
+msgstr "Menadžer SSH‑a"
+
+#: plugins/SSHManager/sshmanagerplugin.cpp:96
+#, kde-format
+msgid "Show SSH Manager"
+msgstr "Prikaži menadžer SSH‑a"
+
+#: plugins/SSHManager/sshmanagerplugin.cpp:114
+#, kde-format
+msgid "Show Quick Access for SSH Actions"
+msgstr "Prikaži brzi pristup radnjama SSH‑a"
+
+#: plugins/SSHManager/sshmanagerplugin.cpp:145
+#, kde-format
+msgid "No saved SSH config found. You can add one on Plugins -> SSH Manager"
+msgstr ""
+"Nije nađena nijedna sačuvana postava SSH‑a. Možete je dodati u „Priključci → "
+"Menadžer SSH‑a“"
+
+#: plugins/SSHManager/sshmanagerplugin.cpp:146
+#, kde-format
+msgid "Plugins - SSH Manager"
+msgstr "Priključci – Menadžer SSH‑a"
+
+#: plugins/SSHManager/sshmanagerplugin.cpp:152
+#, kde-format
+msgid "SSH Entries"
+msgstr "Stavke SSH‑a"
+
+#: plugins/SSHManager/sshmanagerplugin.cpp:181
+#, kde-format
+msgid ""
+"Could not get the process name, assume that we can't request a connection"
+msgstr ""
+"Ne mogu da dobavim ime procesa, pa pretpostavljam da ne mogu da zatražim "
+"povezivanje"
+
+#: plugins/SSHManager/sshmanagerplugin.cpp:181
+#: plugins/SSHManager/sshmanagerplugin.cpp:193
+#, kde-format
+msgid "Error issuing SSH Command"
+msgstr "Greška pri izdavanju SSH naredbe"
+
+#: plugins/SSHManager/sshmanagerplugin.cpp:193
+#, kde-format
+msgid ""
+"Can't issue SSH command outside the shell application (eg, bash, zsh, sh)"
+msgstr "Ne mogu da izdam SSH naredbu van programa školjke (npr. Bash, Zsh, sh)"
+
+#. i18n: ectx: property (text), widget (QLabel, label_4)
+#: plugins/SSHManager/sshmanagerpluginwidget.cpp:69
+#: plugins/SSHManager/sshwidget.ui:133
+#, kde-format
+msgid "SSH Key"
+msgstr "SSH ključ"
+
+#: plugins/SSHManager/sshmanagerpluginwidget.cpp:108
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Delete"
+msgstr "Obriši"
+
+#: plugins/SSHManager/sshmanagerpluginwidget.cpp:151
+#, kde-format
+msgid "Don't Change"
+msgstr "ne menjaj"
+
+#: plugins/SSHManager/sshmanagerpluginwidget.cpp:222
+#, kde-format
+msgid ""
+"You are about to delete the folder %1,\n"
+" with multiple SSH Configurations, are you sure?"
+msgstr ""
+"Upravo ćete obrisati fasciklu %1,\n"
+" koja sadrži više postava SSH‑a. Da li ste sigurni?"
+
+#: plugins/SSHManager/sshmanagerpluginwidget.cpp:230
+#, kde-format
+msgctxt "@title:window"
+msgid "Delete SSH Configurations"
+msgstr "Brisanje postava SSH‑a"
+
+#: plugins/SSHManager/sshmanagerpluginwidget.cpp:284
+#, kde-format
+msgid "Imported SSH Profile <br/> Some settings are read only."
+msgstr ""
+"<html>Uvezen profil SSH‑a <br/> Neke postavke su samo za čitanje.</html>"
+
+#: plugins/SSHManager/sshmanagerpluginwidget.cpp:381
+#, kde-format
+msgid "Missing Hostname"
+msgstr "Nedostaje ime domaćina"
+
+#: plugins/SSHManager/sshmanagerpluginwidget.cpp:386
+#, kde-format
+msgid "Missing Name"
+msgstr "Nedostaje ime"
+
+#: plugins/SSHManager/sshmanagerpluginwidget.cpp:393
+#, kde-format
+msgid "If Use Ssh Config is set, do not specify sshkey or username."
+msgstr ""
+"Ako je uključeno korišćenje postavnog fajla ~/.ssh/config, ne zadajte SSH "
+"ključ ni korisničko ime."
+
+#: plugins/SSHManager/sshmanagerpluginwidget.cpp:398
+#, kde-format
+msgid "At least Username or SSHKey must be set"
+msgstr "Potrebno je bar korisničko ime ili SSH ključ"
+
+#: plugins/SSHManager/sshmanagerpluginwidget.cpp:404
+#, kde-format
+msgid "Missing Folder"
+msgstr "Nedostaje fascikla"
+
+#: plugins/SSHManager/sshmanagerpluginwidget.cpp:409
+#, kde-format
+msgid "An SSH session must have a profile"
+msgstr "SSH sesija mora imati profil"
+
+#: plugins/SSHManager/sshmanagerpluginwidget.cpp:428
+#, kde-format
+msgid "Cannot delete this folder"
+msgstr "Ne mogu da obrišem ovu fasciklu"
+
+#: plugins/SSHManager/sshmanagerpluginwidget.cpp:431
+#, kde-format
+msgid "Delete folder and all of its contents"
+msgstr "Obriši fasciklu sa svim sadržajem"
+
+#: plugins/SSHManager/sshmanagerpluginwidget.cpp:435
+#, kde-format
+msgid "Double click to change the folder name."
+msgstr "Dvokliknite da promenite ime fascikle."
+
+#: plugins/SSHManager/sshmanagerpluginwidget.cpp:442
+#, kde-format
+msgid "You can't delete an automatically added entry."
+msgstr "Ne možete obrisati automatski dodatu stavku."
+
+#: plugins/SSHManager/sshmanagerpluginwidget.cpp:442
+#, kde-format
+msgid "Delete selected entry"
+msgstr "Obriši izabranu stavku"
+
+#. i18n: ectx: property (text), widget (QLabel, label_6)
+#: plugins/SSHManager/sshwidget.ui:19
+#, kde-format
+msgid "Shortcut"
+msgstr "Prečica"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, btnInvertFilter)
+#: plugins/SSHManager/sshwidget.ui:43
+#, kde-format
+msgid "Show entries that don't match the filter"
+msgstr "Prikaži stavke koje se ne poklapaju sa filterom"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, btnManageProfile)
+#: plugins/SSHManager/sshwidget.ui:57
+#, kde-format
+msgid "Change profile on connect/disconnect"
+msgstr "Promeni profil pri povezivanju i prekidu veze"
+
+#. i18n: ectx: property (text), widget (QCheckBox, btnManageProfile)
+#: plugins/SSHManager/sshwidget.ui:60
+#, kde-format
+msgid "Manage profile"
+msgstr "Upravljaj profilom"
+
+#. i18n: ectx: property (text), widget (QLabel, label_2)
+#: plugins/SSHManager/sshwidget.ui:82
+#, kde-format
+msgid "Identifier"
+msgstr "Identifikator"
+
+#. i18n: ectx: property (toolTip), widget (QLineEdit, name)
+#: plugins/SSHManager/sshwidget.ui:89
+#, kde-format
+msgid "A name for this ssh entry"
+msgstr "Ime ove stavke SSH‑a"
+
+#. i18n: ectx: property (placeholderText), widget (QLineEdit, name)
+#: plugins/SSHManager/sshwidget.ui:92
+#, kde-format
+msgid "The name of this entry on the list"
+msgstr "Ime ove stavke na spisku"
+
+#. i18n: ectx: property (text), widget (QLabel, label)
+#: plugins/SSHManager/sshwidget.ui:99
+#, kde-format
+msgid "SSH Hostname"
+msgstr "Ime SSH domaćina"
+
+#. i18n: ectx: property (toolTip), widget (QLineEdit, hostname)
+#. i18n: ectx: property (placeholderText), widget (QLineEdit, hostname)
+#: plugins/SSHManager/sshwidget.ui:106 plugins/SSHManager/sshwidget.ui:109
+#, kde-format
+msgid "The hostname of the server"
+msgstr "Ime domaćina servera"
+
+#. i18n: ectx: property (text), widget (QLabel, label_3)
+#: plugins/SSHManager/sshwidget.ui:116
+#, kde-format
+msgid "Port"
+msgstr "Port"
+
+#. i18n: ectx: property (toolTip), widget (QLineEdit, port)
+#: plugins/SSHManager/sshwidget.ui:123
+#, kde-format
+msgid "The port of the server, 22 is the default for ssh connections"
+msgstr "Port servera, 22 je podrazumevani port za SSH veze"
+
+#. i18n: ectx: property (text), widget (QLineEdit, port)
+#: plugins/SSHManager/sshwidget.ui:126
+#, kde-format
+msgid "22"
+msgstr "22"
+
+#. i18n: ectx: property (toolTip), widget (QLineEdit, sshkey)
+#: plugins/SSHManager/sshwidget.ui:142
+#, kde-format
+msgid "The private key to be used for this connection"
+msgstr "Privatni ključ koji se koristi za ovu vezu"
+
+#. i18n: ectx: property (placeholderText), widget (QLineEdit, sshkey)
+#: plugins/SSHManager/sshwidget.ui:148
+#, kde-format
+msgid "The private key"
+msgstr "Privatni ključ"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, useSshConfig)
+#: plugins/SSHManager/sshwidget.ui:167
+#, kde-format
+msgid ""
+"If this is set, we don't rely on the SSH key set above, but on the "
+"configuration on ~/.ssh/config"
+msgstr ""
+"Ako je ovo uključeno, ne koristi se SSH ključ zadat iznad, već postava iz ~/."
+"ssh/config"
+
+#. i18n: ectx: property (text), widget (QCheckBox, useSshConfig)
+#: plugins/SSHManager/sshwidget.ui:170
+#, kde-format
+msgid "Use ~/.ssh/config for key"
+msgstr "Koristi ključ iz postavnog fajla ~/.ssh/config"
+
+# >> @item:inlistbox
+#. i18n: ectx: property (text), widget (QLabel, label_7)
+#: plugins/SSHManager/sshwidget.ui:177
+#, kde-format
+msgid "Username"
+msgstr "Korisničko ime"
+
+#. i18n: ectx: property (toolTip), widget (QLineEdit, username)
+#: plugins/SSHManager/sshwidget.ui:184
+#, kde-format
+msgid "The username for the connection"
+msgstr "Korisničko ime za vezu"
+
+#. i18n: ectx: property (placeholderText), widget (QLineEdit, username)
+#: plugins/SSHManager/sshwidget.ui:187
+#, kde-format
+msgid "Your username"
+msgstr "Vaše korisničko ime"
+
+#. i18n: ectx: property (text), widget (QLabel, folderLabel)
+#: plugins/SSHManager/sshwidget.ui:194
+#, kde-format
+msgid "Folder"
+msgstr "Fascikla"
+
+#. i18n: ectx: property (toolTip), widget (QComboBox, folder)
+#: plugins/SSHManager/sshwidget.ui:207
+#, kde-format
+msgid "For organizational purposes, this entry will be inside of this folder."
+msgstr "Radi preglednosti, ova stavka će biti u ovoj fascikli."
+
+#. i18n: ectx: property (text), widget (QLabel, label_5)
+#: plugins/SSHManager/sshwidget.ui:220
+#, kde-format
+msgid "Profile"
+msgstr "Profil"
+
+#. i18n: ectx: property (toolTip), widget (QComboBox, profile)
+#: plugins/SSHManager/sshwidget.ui:233
+#, kde-format
+msgid "The profile to be active when the ssh session starts"
+msgstr "Profil koji postaje aktivan kada se pokrene SSH sesija"
+
+#. i18n: ectx: property (toolTip), widget (QPushButton, newSSHConfig)
+#: plugins/SSHManager/sshwidget.ui:271
+#, kde-format
+msgid "Add a new SSH Entry"
+msgstr "Dodaj novu stavku SSH‑a"
+
+#. i18n: ectx: property (toolTip), widget (QPushButton, btnDelete)
+#: plugins/SSHManager/sshwidget.ui:284
+#, kde-format
+msgid "Delete selected SSH entry"
+msgstr "Obriši izabranu stavku SSH‑a"
+
+#. i18n: ectx: property (toolTip), widget (QPushButton, btnEdit)
+#: plugins/SSHManager/sshwidget.ui:297
+#, kde-format
+msgid "Edit selected entry"
+msgstr "Uredi izabranu stavku"
+
+#. i18n: ectx: property (toolTip), widget (QPushButton, btnAdd)
+#: plugins/SSHManager/sshwidget.ui:307
+#, kde-format
+msgid "Add new SSH Configuration"
+msgstr "Dodaj novu postavu SSH‑a"
+
+#. i18n: ectx: property (toolTip), widget (QPushButton, btnCancel)
+#: plugins/SSHManager/sshwidget.ui:317
+#, kde-format
+msgid "Cancel Add or Edit"
+msgstr "Otkaži dodavanje ili uređivanje"
+
+#: pluginsystem/PluginManager.cpp:70
+#, kde-format
+msgid "No plugins available"
+msgstr "Nema dostupnih priključaka"
+
+#. i18n: ectx: property (windowTitle), widget (QWidget, PrintOptions)
+#. i18n: ectx: property (title), widget (QGroupBox, OutputOptions)
+#: PrintOptions.ui:14 PrintOptions.ui:20
+#, kde-format
+msgid "Output Options"
+msgstr "Opcije izlaza"
+
+#. i18n: ectx: property (text), widget (QCheckBox, printerFriendly)
+#. i18n: ectx: label, entry (PrinterFriendly), group (PrintOptions)
+#: PrintOptions.ui:39 settings/konsole.kcfg:220
+#, kde-format
+msgid "Printer &friendly mode (black text, no background)"
+msgstr "&Naklonjeno štampaču (crn tekst, bez pozadine)"
+
+#. i18n: ectx: property (text), widget (QCheckBox, scaleOutput)
+#. i18n: ectx: label, entry (ScaleOutput), group (PrintOptions)
+#: PrintOptions.ui:46 settings/konsole.kcfg:224
+#, kde-format
+msgid "&Scale output"
+msgstr "&Skaliraj izlaz"
+
+#: profile/Profile.cpp:287
+#, kde-format
+msgctxt "Name of the built-in profile"
+msgid "Built-in"
+msgstr "Ugrađeni"
+
+#: profile/ProfileList.cpp:37 widgets/EditProfileDialog.cpp:578
+#, kde-format
+msgid "Default profile"
+msgstr "Podrazumevani profil"
+
+#: profile/ProfileManager.cpp:349
+#, kde-format
+msgctxt "New profile name, %1 is a number"
+msgid "Profile %1"
+msgstr "Profil %1"
+
+#: profile/ProfileManager.cpp:363
+#, kde-format
+msgid "Konsole does not have permission to save this profile to %1"
+msgstr "Konsole nema dozvolu da sačuva ovaj profil u %1"
+
+# >! @title:column
+#: profile/ProfileModel.cpp:57
+#, kde-format
+msgctxt "@title:column Profile name"
+msgid "Name"
+msgstr "ime"
+
+#: profile/ProfileModel.cpp:59
+#, kde-format
+msgctxt "@title:column Profile keyboard shortcut"
+msgid "Shortcut"
+msgstr "prečica"
+
+#: profile/ProfileModel.cpp:82
+#, kde-format
+msgctxt ""
+"@label:textbox added to the name of the built-in profile, to point out it's "
+"read-only"
+msgid " [Read-only]"
+msgstr " [Samo za čitanje]"
+
+#: profile/ProfileModel.cpp:86
+#, kde-format
+msgctxt "@label:textbox added to the name of the current default profile"
+msgid " [Default]"
+msgstr " [Podrazumevani]"
+
+#: profile/ProfileModel.cpp:91
+#, kde-format
+msgctxt "@label:textbox added to profile name when used for light system theme"
+msgid " [Light]"
+msgstr " [Svetla tema]"
+
+#: profile/ProfileModel.cpp:94
+#, kde-format
+msgctxt "@label:textbox added to profile name when used for dark system theme"
+msgid " [Dark]"
+msgstr " [Tamna tema]"
+
+#: profile/ProfileModel.cpp:110
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Built-in profile is always available"
+msgstr "Ugrađeni profil je uvek dostupan"
+
+#: profile/ProfileModel.cpp:122
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Double click to change shortcut"
+msgstr "Dvokliknite da promenite prečicu."
+
+#: RenameTabDialog.cpp:25
+#, kde-format
+msgid "Tab Properties"
+msgstr "Svojstva jezička"
+
+# >> @title:window
+#: SaveHistoryAutoTask.cpp:63 SaveHistoryTask.cpp:71
+#, kde-format
+msgid "Save Output From %1"
+msgstr "Upisivanje izlaza iz %1"
+
+#: SaveHistoryAutoTask.cpp:75 SaveHistoryTask.cpp:83
+#, kde-format
+msgid "%1 is an invalid URL, the output could not be saved."
+msgstr "%1 nije ispravan URL, izlaz se ne može sačuvati."
+
+#: SaveHistoryAutoTask.cpp:88
+#, kde-format
+msgid "Failed to create autosave file at %1."
+msgstr "Ne mogu da napravim fajl automatskog upisivanja u %1."
+
+#: SaveHistoryAutoTask.cpp:102
+#, kde-format
+msgid "Stopping autosave due to switching of screens."
+msgstr "Zaustavljam automatsko upisivanje zbog promene ekrana."
+
+#: SaveHistoryAutoTask.cpp:116
+#, kde-format
+msgid ""
+"Autosave file has been modified externally, preventing further autosaves."
+msgstr ""
+"Fajl automatskog upisivanja je izmenjen spolja, pa se dalje automatsko "
+"upisivanje prekida."
+
+#: SaveHistoryAutoTask.cpp:173
+#, kde-format
+msgid "Failed to update autosave state on output changes."
+msgstr "Ne mogu da ažuriram stanje automatskog upisivanja pri izmenama izlaza."
+
+#: SaveHistoryTask.cpp:174
+#, kde-format
+msgid ""
+"A problem occurred when saving the output.\n"
+"%1"
+msgstr ""
+"Problem pri upisivanju izlaza.\n"
+"%1"
+
+#: schemas.cpp:1
+#, kde-format
+msgid "Black on Light Yellow"
+msgstr "Crna na svetložutoj"
+
+#: schemas.cpp:2
+#, kde-format
+msgid "Black on Random Light"
+msgstr "Crna na nasumičnoj svetloj"
+
+#: schemas.cpp:3
+#, kde-format
+msgid "Black on White"
+msgstr "Crna na beloj"
+
+#: schemas.cpp:4
+#, kde-format
+msgid "Blue on Black"
+msgstr "Plava na crnoj"
+
+#: schemas.cpp:5
+#, kde-format
+msgid "Breeze"
+msgstr "Povetarac"
+
+#: schemas.cpp:6
+#, kde-format
+msgid "Campbell"
+msgstr "Kembel"
+
+#: schemas.cpp:7
+#, kde-format
+msgid "Dark Pastels"
+msgstr "Tamne pastele"
+
+#: schemas.cpp:8
+#, kde-format
+msgid "Green on Black"
+msgstr "Zelena na crnoj"
+
+#: schemas.cpp:9
+#, kde-format
+msgid "Linux Colors"
+msgstr "Boje Linuxa"
+
+#: schemas.cpp:10
+#, kde-format
+msgid "Red on Black"
+msgstr "Crvena na crnoj"
+
+#: schemas.cpp:11
+#, kde-format
+msgid "Solarized"
+msgstr "Osunčano"
+
+#: schemas.cpp:12
+#, kde-format
+msgid "Solarized Light"
+msgstr "Osunčano svetlo"
+
+#: schemas.cpp:13
+#, kde-format
+msgid "White on Black"
+msgstr "Bela na crnoj"
+
+#: schemas.cpp:14
+#, kde-format
+msgid "Default (XFree 4)"
+msgstr "Podrazumevano (XFree86 4)"
+
+#: schemas.cpp:15
+#, kde-format
+msgid "Linux console"
+msgstr "Konzola Linuxa"
+
+#: schemas.cpp:16
+#, kde-format
+msgid "macOS"
+msgstr "MacOS"
+
+#: schemas.cpp:17
+#, kde-format
+msgid "Solaris console"
+msgstr "Konzola Solarisa"
+
+#: searchtabs/SearchTabs.cpp:127
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Search..."
+msgstr "Traži..."
+
+#: searchtabs/SearchTabs.cpp:128
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Enter a tab name to search for here"
+msgstr "Unesite ime jezička koji se traži"
+
+#: session/Session.cpp:133
+#, kde-format
+msgid "Bell in '%1' (Session '%2')"
+msgstr "Zvono u „%1“ (sesija „%2“)"
+
+#: session/Session.cpp:436
+#, kde-format
+msgid "Could not find binary: "
+msgstr "Ne mogu da nađem naredbu: "
+
+#: session/Session.cpp:445
+#, kde-format
+msgctxt "@info:shell Alert the user with red color text"
+msgid "Warning: "
+msgstr "Upozorenje: "
+
+#: session/Session.cpp:540
+#, kde-format
+msgid "Could not find an interactive shell to start."
+msgstr "Ne mogu da nađem interaktivnu školjku za pokretanje."
+
+#: session/Session.cpp:546 session/Session.cpp:549
+#, kde-format
+msgid ""
+"Could not find '%1', starting '%2' instead.  Please check your profile "
+"settings."
+msgstr ""
+"Ne mogu da nađem %1, pokrećem %2 umesto toga. Proverite postavke profila."
+
+#: session/Session.cpp:642
+#, kde-format
+msgid "Could not start program '%1' with arguments '%2'."
+msgstr "Ne mogu da izvršim naredbu %1 sa argumentima „%2“."
+
+#: session/Session.cpp:818
+#, kde-format
+msgid "Silence in '%1' (Session '%2')"
+msgstr "Tišina u „%1“ (sesija „%2“)"
+
+#: session/Session.cpp:819 session/Session.cpp:2355
+#: session/SessionController.cpp:382 session/SessionController.cpp:1932
+#: terminalDisplay/TerminalBell.cpp:44 Vt102Emulation.cpp:1281
+#: Vt102Emulation.cpp:1536
+#, kde-format
+msgid "Show session"
+msgstr "Prikaži sesiju"
+
+#: session/Session.cpp:1135
+#, kde-format
+msgctxt "@info:shell This session is done"
+msgid "Finished"
+msgstr "Završeno"
+
+#: session/Session.cpp:1149 session/Session.cpp:1165
+#, kde-format
+msgid "Program '%1' crashed."
+msgstr "Program „%1“ se srušio."
+
+#: session/Session.cpp:1151
+#, kde-format
+msgid "Program '%1' exited with status %2."
+msgstr "Program „%1“ završio je stanjem %2."
+
+#: session/Session.cpp:1714
+#, kde-format
+msgid "ZModem Progress"
+msgstr "Napredak ZModema"
+
+#: session/Session.cpp:2354
+#, kde-format
+msgid "Activity in '%1' (Session '%2')"
+msgstr "Aktivnost u „%1“ (sesija „%2“)"
+
+#: session/Session.cpp:2637
+#, kde-format
+msgid "Security sensitive DBus API is disabled in the settings."
+msgstr "Bezbednosno osetljiv D‑Bus API isključen je u postavkama."
+
+#: session/SessionController.cpp:144
+#, kde-format
+msgid "Konsole"
+msgstr "Konsole"
+
+#: session/SessionController.cpp:381
+#, kde-format
+msgid "The process '%1' has finished running in session '%2'"
+msgstr "Proces „%1“ je završio rad u sesiji „%2“"
+
+#: session/SessionController.cpp:464
+#, kde-format
+msgid "Konsole does not know how to open the bookmark: "
+msgstr "Konsole ne zna kako da otvori obeleživač: "
+
+#: session/SessionController.cpp:542
+#, kde-format
+msgid "Search for '%1' with"
+msgstr "Potraži „%1“ pomoću"
+
+#: session/SessionController.cpp:558
+#, kde-format
+msgid "Configure Web Shortcuts..."
+msgstr "Podesi veb prečice..."
+
+#: session/SessionController.cpp:669
+#, kde-format
+msgid "&Close Session"
+msgstr "&Zatvori sesiju"
+
+#: session/SessionController.cpp:676
+#, kde-format
+msgid "Open File Manager"
+msgstr "Otvori menadžer fajlova"
+
+#: session/SessionController.cpp:691
+#, kde-format
+msgid "Copy"
+msgstr "Kopiraj"
+
+#: session/SessionController.cpp:699
+#, kde-format
+msgid "Split View Left-Right"
+msgstr "Podeli prikaz levo/desno"
+
+#: session/SessionController.cpp:704
+#, kde-format
+msgid "Split View Top-Bottom"
+msgstr "Podeli prikaz gore/dole"
+
+#: session/SessionController.cpp:708
+#, kde-format
+msgid "Copy except prompts"
+msgstr "Kopiraj bez prompta"
+
+# >> @title:window
+#: session/SessionController.cpp:714
+#, kde-format
+msgid "Copy user input"
+msgstr "Kopiraj korisnički unos"
+
+# >> @title:window
+#: session/SessionController.cpp:720
+#, kde-format
+msgid "Copy command output"
+msgstr "Kopiraj izlaz naredbe"
+
+#: session/SessionController.cpp:735
+#, kde-format
+msgid "Paste Selection"
+msgstr "Nalepi izbor"
+
+#: session/SessionController.cpp:742
+#, kde-format
+msgid "Web Search"
+msgstr "Veb pretraga"
+
+#: session/SessionController.cpp:748
+#, kde-format
+msgid "&Select All"
+msgstr "&Izaberi sve"
+
+#: session/SessionController.cpp:752
+#, kde-format
+msgid "Select &Mode"
+msgstr "Re&žim izbora"
+
+#: session/SessionController.cpp:757
+#, kde-format
+msgid "Select &Line"
+msgstr "Izaberi &red"
+
+#: session/SessionController.cpp:760
+#, kde-format
+msgid "Save Output &As..."
+msgstr "Sačuvaj izlaz &kao..."
+
+#: session/SessionController.cpp:766
+#, kde-format
+msgid "Auto Save Output As..."
+msgstr "Automatski upisuj izlaz kao..."
+
+#: session/SessionController.cpp:770
+#, kde-format
+msgid "Stop Auto Save"
+msgstr "Zaustavi automatsko upisivanje"
+
+#: session/SessionController.cpp:774
+#, kde-format
+msgid "&Print Screen..."
+msgstr "&Odštampaj ekran..."
+
+# rewrite-msgid: /Adjust/Configure/
+#: session/SessionController.cpp:778
+#, kde-format
+msgid "Adjust Scrollback..."
+msgstr "Podesi prepis..."
+
+#: session/SessionController.cpp:782
+#, kde-format
+msgid "Clear Scrollback"
+msgstr "Očisti prepis"
+
+#: session/SessionController.cpp:786
+#, kde-format
+msgid "Clear Scrollback and Reset"
+msgstr "Očisti prepis i resetuj"
+
+#: session/SessionController.cpp:797
+#, kde-format
+msgid "Next Profile"
+msgstr "Sledeći profil"
+
+#: session/SessionController.cpp:802
+#, kde-format
+msgid "Previous Profile"
+msgstr "Prethodni profil"
+
+#: session/SessionController.cpp:805
+#, kde-format
+msgid "Switch Profile"
+msgstr "Promeni profil"
+
+#: session/SessionController.cpp:830
+#, kde-format
+msgid "Set &Encoding"
+msgstr "Postavi &kodiranje"
+
+#: session/SessionController.cpp:850
+#, kde-format
+msgctxt "@item:inmenu Allows terminal applications to request mouse tracking"
+msgid "Allow Mouse Tracking"
+msgstr "Dozvoli praćenje miša"
+
+#: session/SessionController.cpp:859
+#, kde-format
+msgctxt "@item:inmenu A read only (locked) session"
+msgid "Read-Only"
+msgstr "Samo za čitanje"
+
+#: session/SessionController.cpp:870
+#, kde-format
+msgid "&Configure or Rename Tab..."
+msgstr "Podesi ili preimenuj &jezičak..."
+
+# >> @action:inmenu Copy Input To
+#: session/SessionController.cpp:876
+#, kde-format
+msgid "&All Tabs in Current Window"
+msgstr "&sve jezičke u tekućem prozoru"
+
+# >> @action:inmenu Copy Input To
+#: session/SessionController.cpp:883
+#, kde-format
+msgid "&Select Tabs..."
+msgstr "&izabrane jezičke..."
+
+# >> @action:inmenu Copy Input To
+#: session/SessionController.cpp:889
+#, kde-format
+msgctxt "@action:inmenu Do not select any tabs"
+msgid "&None"
+msgstr "&nigde"
+
+#: session/SessionController.cpp:897
+#, kde-format
+msgid "Copy Input To"
+msgstr "Kopiraj unos u"
+
+#: session/SessionController.cpp:905
+#, kde-format
+msgid "&ZModem Upload..."
+msgstr "Otpremi &ZModemom..."
+
+#: session/SessionController.cpp:910
+#, kde-format
+msgid "One-Shot Monitors"
+msgstr "Jednokratno nadgledanje"
+
+#: session/SessionController.cpp:915
+#, kde-format
+msgid "Monitor for &Prompt"
+msgstr "Nadgledaj pr&ompt"
+
+#: session/SessionController.cpp:922
+#, kde-format
+msgid "Monitor for &Activity"
+msgstr "Nadgledaj &aktivnost"
+
+#: session/SessionController.cpp:928
+#, kde-format
+msgid "Monitor for &Silence"
+msgstr "Nadgledaj &tišinu"
+
+#: session/SessionController.cpp:934
+#, kde-format
+msgid "Monitor for Process Finishing"
+msgstr "Nadgledaj završetak procesa"
+
+#: session/SessionController.cpp:941
+#, kde-format
+msgid "Enlarge Font"
+msgstr "Povećaj font"
+
+#: session/SessionController.cpp:949
+#, kde-format
+msgid "Shrink Font"
+msgstr "Smanji font"
+
+#: session/SessionController.cpp:954
+#, kde-format
+msgid "Reset Font Size"
+msgstr "Resetuj veličinu fonta"
+
+#: session/SessionController.cpp:960
+#, kde-format
+msgid "Send Signal"
+msgstr "Pošalji signal"
+
+#: session/SessionController.cpp:964
+#, kde-format
+msgid "&Suspend Task"
+msgstr "&Suspenduj zadatak"
+
+#: session/SessionController.cpp:969
+#, kde-format
+msgid "&Continue Task"
+msgstr "&Nastavi zadatak"
+
+#: session/SessionController.cpp:974
+#, kde-format
+msgid "&Hangup"
+msgstr "&Prekini vezu"
+
+#: session/SessionController.cpp:979
+#, kde-format
+msgid "&Interrupt Task"
+msgstr "&Prekini zadatak"
+
+#: session/SessionController.cpp:984
+#, kde-format
+msgid "&Terminate Task"
+msgstr "&Obustavi zadatak"
+
+#: session/SessionController.cpp:989
+#, kde-format
+msgid "&Kill Task"
+msgstr "&Ukini zadatak"
+
+#: session/SessionController.cpp:994
+#, kde-format
+msgid "User Signal &1"
+msgstr "Korisnički signal &1"
+
+#: session/SessionController.cpp:999
+#, kde-format
+msgid "User Signal &2"
+msgstr "Korisnički signal &2"
+
+#: session/SessionController.cpp:1017
+#, kde-format
+msgid "Create New Profile..."
+msgstr "Napravi novi profil..."
+
+#: session/SessionController.cpp:1019
+#, kde-format
+msgid "Edit Current Profile..."
+msgstr "Uredi tekući profil..."
+
+#: session/SessionController.cpp:1159
+#, kde-format
+msgid ""
+"A program is currently running in this session.  Are you sure you want to "
+"close it?"
+msgstr ""
+"U sesiji se trenutno izvršava jedan program. Želite li zaista da je "
+"zatvorite?"
+
+#: session/SessionController.cpp:1163
+#, kde-format
+msgid ""
+"The program '%1' is currently running in this session.  Are you sure you "
+"want to close it?"
+msgstr ""
+"U sesiji se trenutno izvršava program „%1“. Želite li zaista da je zatvorite?"
+
+# >> @title:window
+#: session/SessionController.cpp:1170 session/SessionController.cpp:1205
+#, kde-format
+msgid "Confirm Close"
+msgstr "Potvrda zatvaranja"
+
+#: session/SessionController.cpp:1171
+#, kde-format
+msgctxt "@action:button"
+msgid "Close Program"
+msgstr "Zatvori program"
+
+#: session/SessionController.cpp:1194
+#, kde-format
+msgid ""
+"A program in this session would not die.  Are you sure you want to kill it "
+"by force?"
+msgstr ""
+"Jedan program u ovoj sesiji neće da se ukine. Želite li zaista da ga "
+"prinudno ukinete?"
+
+#: session/SessionController.cpp:1198
+#, kde-format
+msgid ""
+"The program '%1' in this session would not die.  Are you sure you want to "
+"kill it by force?"
+msgstr ""
+"Program „%1“ u ovoj sesiji neće da se ukine. Želite li zaista da ga prinudno "
+"ukinete?"
+
+#: session/SessionController.cpp:1206
+#, kde-format
+msgctxt "@action:button"
+msgid "Kill Program"
+msgstr "Ukini program"
+
+#: session/SessionController.cpp:1931
+#, kde-format
+msgid "The shell prompt is displayed in session '%1'"
+msgstr "Prompt školjke je prikazan u sesiji „%1“"
+
+#: session/SessionController.cpp:2161
+#, kde-format
+msgid "Open Current Folder With"
+msgstr "Otvori trenutnu fasciklu pomoću"
+
+# rewrite-msgid: /Save//
+#: session/SessionController.cpp:2231
+#, kde-format
+msgid "Save ZModem Download to..."
+msgstr "Preuzimanje ZModemom u..."
+
+#: session/SessionController.cpp:2241
+#, kde-format
+msgid ""
+"<p>A ZModem file transfer attempt has been detected, but no suitable ZModem "
+"software was found on this system.</p><p>You may wish to install the 'rzsz' "
+"or 'lrzsz' package.</p>"
+msgstr ""
+"<p>Otkriven je pokušaj zmodemskog prenosa fajla, ali na sistemu nema "
+"softvera za ZModem.</p><p>Instalirajte paket <tt>rzsz</tt> ili <tt>lrzsz</"
+"tt>.</p>"
+
+#: session/SessionController.cpp:2251
+#, kde-format
+msgid ""
+"<p>The current session already has a ZModem file transfer in progress.</p>"
+msgstr "<p>U tekućoj sesiji se već odvija zmodemski prenos fajla.</p>"
+
+#: session/SessionController.cpp:2264
+#, kde-format
+msgid ""
+"<p>No suitable ZModem software was found on this system.</p><p>You may wish "
+"to install the 'rzsz' or 'lrzsz' package.</p>"
+msgstr ""
+"<p>Na sistemu nema zmodemskog softvera.</p><p>Instalirajte paket <tt>rzsz</"
+"tt> ili <tt>lrzsz</tt>.</p>"
+
+# >> @title:window
+#: session/SessionController.cpp:2269
+#, kde-format
+msgid "Select Files for ZModem Upload"
+msgstr "Izbor fajlova za otpremanje ZModemom"
+
+#: session/SessionListModel.cpp:89
+#, kde-format
+msgctxt "@item:intable The session index"
+msgid "Number"
+msgstr "broj"
+
+#: session/SessionListModel.cpp:91
+#, kde-format
+msgctxt "@item:intable The session title"
+msgid "Title"
+msgstr "naslov"
+
+# >> @title:window
+#: settings/ConfigurationDialog.cpp:31
+#, kde-format
+msgctxt "@title:window"
+msgid "Configure"
+msgstr "Podešavanje"
+
+#. i18n: ectx: property (text), widget (QLabel, label)
+#: settings/GeneralSettings.ui:46
+#, kde-format
+msgid "Process and window:"
+msgstr "Proces i prozor:"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_RememberWindowSize)
+#: settings/GeneralSettings.ui:64
+#, kde-format
+msgid "If enabled, profile settings will be ignored"
+msgstr "Ako je uključeno, ignorišu se postavke profila."
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_RememberWindowSize)
+#: settings/GeneralSettings.ui:67
+#, kde-format
+msgid "Remember window size"
+msgstr "Zapamti veličinu prozora"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_UseSingleInstance)
+#. i18n: ectx: tooltip, entry (UseSingleInstance), group (KonsoleWindow)
+#: settings/GeneralSettings.ui:80 settings/konsole.kcfg:33
+#, kde-format
+msgid "When launching Konsole re-use existing process if possible"
+msgstr "Upotrebi postojeći proces za pokretanje Konsole ako je moguće"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseSingleInstance)
+#. i18n: ectx: label, entry (UseSingleInstance), group (KonsoleWindow)
+#: settings/GeneralSettings.ui:83 settings/konsole.kcfg:32
+#, kde-format
+msgid "Run all Konsole windows in a single process"
+msgstr "Pokreći sve prozore Konsole u jednom procesu"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_AllowMenuAccelerators)
+#. i18n: ectx: label, entry (AllowMenuAccelerators), group (KonsoleWindow)
+#: settings/GeneralSettings.ui:96 settings/konsole.kcfg:22
+#, kde-format
+msgid "Enable menu accelerators"
+msgstr "Aktiviraj ubrzivače u meniju"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_ShowWindowTitleOnTitleBar)
+#. i18n: ectx: label, entry (ShowWindowTitleOnTitleBar), group (KonsoleWindow)
+#: settings/GeneralSettings.ui:109 settings/konsole.kcfg:17
+#, kde-format
+msgid "Show window title on the titlebar"
+msgstr "Prikaži naslov prozora na naslovnoj traci"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_RemoveWindowTitleBarAndFrame)
+#. i18n: ectx: label, entry (RemoveWindowTitleBarAndFrame), group (KonsoleWindow)
+#: settings/GeneralSettings.ui:116 settings/konsole.kcfg:9
+#, kde-format
+msgid "Remove window titlebar and frame"
+msgstr "Ukloni naslovnu traku i okvir prozora"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_FocusFollowsMouse)
+#. i18n: ectx: label, entry (FocusFollowsMouse), group (KonsoleWindow)
+#: settings/GeneralSettings.ui:123 settings/konsole.kcfg:13
+#, kde-format
+msgid "Focus terminals when the mouse pointer is moved over them"
+msgstr "Fokusiraj terminale kad je pokazivač miša iznad njih"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_EnableSecuritySensitiveDBusAPI)
+#. i18n: ectx: label, entry (EnableSecuritySensitiveDBusAPI), group (KonsoleWindow)
+#: settings/GeneralSettings.ui:130 settings/konsole.kcfg:47
+#, kde-format
+msgid "Enable the security sensitive parts of the DBus API"
+msgstr "Uključi bezbednosno osetljive delove D‑Bus API‑ja"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_ListenForZModemTerminalCodes)
+#: settings/GeneralSettings.ui:137
+#, kde-format
+msgid "Listen for ZModem terminal codes"
+msgstr "Osluškuj terminalske kodove ZModema"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_ForceNewTabs)
+#. i18n: ectx: label, entry (ForceNewTabs), group (KonsoleWindow)
+#: settings/GeneralSettings.ui:144 settings/konsole.kcfg:37
+#, kde-format
+msgid "Force new tabs"
+msgstr "Prinudno otvaraj nove jezičke"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_ShowProgressInTaskBar)
+#: settings/GeneralSettings.ui:151
+#, kde-format
+msgid "Show progress in taskbar"
+msgstr "Prikaži napredak na traci zadataka"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SyncProfileWithSystemTheme)
+#: settings/GeneralSettings.ui:158
+#, kde-format
+msgid "Automatically switch profile based on system theme"
+msgstr "Automatski menjaj profil prema sistemskoj temi"
+
+#. i18n: ectx: property (text), widget (QLabel, label_2)
+#: settings/GeneralSettings.ui:183
+#, kde-format
+msgctxt "@item:intext Search options"
+msgid "Search:"
+msgstr "Pretraga:"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SearchCaseSensitive)
+#. i18n: ectx: tooltip, entry (SearchCaseSensitive), group (SearchSettings)
+#: settings/GeneralSettings.ui:198 settings/konsole.kcfg:85
+#, kde-format
+msgid "Sets whether the search is case sensitive"
+msgstr "Da li pretraga razlikuje veličinu slova."
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SearchCaseSensitive)
+#: settings/GeneralSettings.ui:201
+#, kde-format
+msgid "Case sensitive"
+msgstr "Razlikuj veličinu slova"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SearchRegExpression)
+#. i18n: ectx: label, entry (SearchRegExpression), group (SearchSettings)
+#: settings/GeneralSettings.ui:214 settings/konsole.kcfg:89
+#, kde-format
+msgid "Match using regular expressions"
+msgstr "Poklapaj regularnim izrazima"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SearchHighlightMatches)
+#: settings/GeneralSettings.ui:227
+#, kde-format
+msgid "Highlight all matches"
+msgstr "Istakni sva poklapanja"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SearchReverseSearch)
+#. i18n: ectx: tooltip, entry (SearchReverseSearch), group (SearchSettings)
+#: settings/GeneralSettings.ui:240 settings/konsole.kcfg:99
+#, kde-format
+msgid "Sets whether search should start from the bottom"
+msgstr "Treba li tražiti počev od dna."
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SearchReverseSearch)
+#. i18n: ectx: label, entry (SearchReverseSearch), group (SearchSettings)
+#: settings/GeneralSettings.ui:243 settings/konsole.kcfg:98
+#, kde-format
+msgid "Search backwards"
+msgstr "Traži unazad"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SearchNoWrap)
+#. i18n: ectx: tooltip, entry (SearchNoWrap), group (SearchSettings)
+#: settings/GeneralSettings.ui:256 settings/konsole.kcfg:104
+#, kde-format
+msgid "Sets whether search should stop instead of wrapping"
+msgstr "Da li pretraga treba da se zaustavi umesto da nastavi od početka"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SearchNoWrap)
+#: settings/GeneralSettings.ui:259
+#, kde-format
+msgid "No wrap"
+msgstr "Ne nastavljaj od početka"
+
+#. i18n: ectx: property (text), widget (QLabel, label_3)
+#: settings/GeneralSettings.ui:284
+#, kde-format
+msgid "Notifications:"
+msgstr "Obaveštenja:"
+
+#. i18n: ectx: property (toolTip), widget (QPushButton, enableAllMessagesButton)
+#: settings/GeneralSettings.ui:297
+#, kde-format
+msgid "All dialogs will be shown again"
+msgstr "Svi dijalozi će biti ponovo prikazivani."
+
+#. i18n: ectx: property (text), widget (QPushButton, enableAllMessagesButton)
+#: settings/GeneralSettings.ui:300
+#, kde-format
+msgid "Enable all \"Don't Ask Again\" messages"
+msgstr "Uključi sve poruke „Ne pitaj više“"
+
+#. i18n: ectx: tooltip, entry (ShowWindowTitleOnTitleBar), group (KonsoleWindow)
+#: settings/konsole.kcfg:18
+#, kde-format
+msgid "Show window title set by escape sequence on the titlebar"
+msgstr "Prikaži naslov prozora zadat izbegavačkim nizom na naslovnoj traci"
+
+#. i18n: ectx: tooltip, entry (AllowMenuAccelerators), group (KonsoleWindow)
+#: settings/konsole.kcfg:23
+#, kde-format
+msgid "Allow users to access top menu through Alt+Key combination"
+msgstr "Dozvoli korisniku pristup meniju na vrhu kombinacijom Alt+taster"
+
+#. i18n: ectx: label, entry (RememberWindowSize), group (KonsoleWindow)
+#: settings/konsole.kcfg:27
+#, kde-format
+msgid "Use current window size on next startup"
+msgstr "Trenutna veličina prozora pri sledećem pokretanju"
+
+#. i18n: ectx: tooltip, entry (RememberWindowSize), group (KonsoleWindow)
+#: settings/konsole.kcfg:28
+#, kde-format
+msgid "The window size will be saved upon exiting Konsole"
+msgstr "Veličina prozora će biti sačuvana po napuštanju Konsole."
+
+#. i18n: ectx: tooltip, entry (ForceNewTabs), group (KonsoleWindow)
+#: settings/konsole.kcfg:38
+#, kde-format
+msgid ""
+"When launching Konsole create a new tab instead of creating new windows if "
+"possible"
+msgstr ""
+"Pri pokretanju Konsole napravi novi jezičak umesto novog prozora, ako je "
+"moguće"
+
+#. i18n: ectx: label, entry (ShowProgressInTaskBar), group (KonsoleWindow)
+#: settings/konsole.kcfg:42
+#, kde-format
+msgid "Show progress in task bar"
+msgstr "Prikaži napredak na traci zadataka"
+
+#. i18n: ectx: tooltip, entry (ShowProgressInTaskBar), group (KonsoleWindow)
+#: settings/konsole.kcfg:43
+#, kde-format
+msgid "When a script reports its progress, it will be shown in the task bar"
+msgstr "Napredak koji skripta javlja biće prikazan na traci zadataka"
+
+#. i18n: ectx: tooltip, entry (EnableSecuritySensitiveDBusAPI), group (KonsoleWindow)
+#: settings/konsole.kcfg:48
+#, kde-format
+msgid "DBus API like runCommand will be enabled"
+msgstr "Uključuje D‑Bus API kao što je runCommand"
+
+#. i18n: ectx: label, entry (ListenForZModemTerminalCodes), group (KonsoleWindow)
+#: settings/konsole.kcfg:52
+#, kde-format
+msgid "Listen for ZModem Terminal codes"
+msgstr "Osluškuj terminalske kodove ZModema"
+
+#. i18n: ectx: tooltip, entry (ListenForZModemTerminalCodes), group (KonsoleWindow)
+#: settings/konsole.kcfg:53
+#, kde-format
+msgid "Automatic send/receive files over serial connections"
+msgstr "Automatsko slanje i primanje fajlova preko serijskih veza"
+
+#. i18n: ectx: label, entry (ThumbnailSize), group (ThumbnailsSettings)
+#: settings/konsole.kcfg:62
+#, kde-format
+msgid "Thumbnail Width"
+msgstr "Širina sličice"
+
+#. i18n: ectx: tooltip, entry (ThumbnailSize), group (ThumbnailsSettings)
+#: settings/konsole.kcfg:63
+#, kde-format
+msgid "Sets the width of the thumbnail"
+msgstr "Postavlja širinu sličice"
+
+#. i18n: ectx: label, entry (ThumbnailShift), group (ThumbnailsSettings)
+#. i18n: ectx: tooltip, entry (ThumbnailShift), group (ThumbnailsSettings)
+#: settings/konsole.kcfg:67 settings/konsole.kcfg:68
+#, kde-format
+msgid "Use Shift to display a thumbnail"
+msgstr "Koristi Shift za prikazivanje sličice"
+
+#. i18n: ectx: label, entry (ThumbnailAlt), group (ThumbnailsSettings)
+#. i18n: ectx: tooltip, entry (ThumbnailAlt), group (ThumbnailsSettings)
+#: settings/konsole.kcfg:72 settings/konsole.kcfg:73
+#, kde-format
+msgid "Use Alt to display a thumbnail"
+msgstr "Koristi Alt za prikazivanje sličice"
+
+#. i18n: ectx: label, entry (ThumbnailCtrl), group (ThumbnailsSettings)
+#. i18n: ectx: tooltip, entry (ThumbnailCtrl), group (ThumbnailsSettings)
+#: settings/konsole.kcfg:77 settings/konsole.kcfg:78
+#, kde-format
+msgid "Use Ctrl to display a thumbnail"
+msgstr "Koristi Ctrl za prikazivanje sličice"
+
+#. i18n: ectx: label, entry (SearchCaseSensitive), group (SearchSettings)
+#: settings/konsole.kcfg:84
+#, kde-format
+msgid "Search is case sensitive"
+msgstr "Pretraga razlikuje veličinu slova"
+
+#. i18n: ectx: label, entry (SearchHighlightMatches), group (SearchSettings)
+#: settings/konsole.kcfg:93
+#, kde-format
+msgid "Highlight all search matches"
+msgstr "Istakni sve poklopljeno pretragom"
+
+#. i18n: ectx: tooltip, entry (SearchHighlightMatches), group (SearchSettings)
+#: settings/konsole.kcfg:94
+#, kde-format
+msgid "Sets whether matching text should be highlighted"
+msgstr "Treba li isticati nađeni tekst."
+
+#. i18n: ectx: label, entry (SearchNoWrap), group (SearchSettings)
+#: settings/konsole.kcfg:103
+#, kde-format
+msgid "Search stops instead of wrapping"
+msgstr "Pretraga se zaustavlja umesto da nastavi od početka"
+
+#. i18n: ectx: label, entry (EnableMemoryMonitoring), group (MemorySettings)
+#: settings/konsole.kcfg:110
+#, kde-format
+msgid "Control whether child cgroups are created for individual tabs"
+msgstr "Upravljanje stvaranjem podređenih cgroup grupa za pojedinačne jezičke"
+
+#. i18n: ectx: label, entry (MemoryLimitValue), group (MemorySettings)
+#: settings/konsole.kcfg:114
+#, kde-format
+msgid ""
+"Determines the memory consumption level above which throttling will start"
+msgstr "Određuje nivo potrošnje memorije iznad kog počinje ograničavanje"
+
+#. i18n: ectx: label, entry (SplitViewVisibility), group (SplitView)
+#. i18n: ectx: label, entry (TabBarVisibility), group (TabBar)
+#: settings/konsole.kcfg:120 settings/konsole.kcfg:140
+#, kde-format
+msgid "Control the visibility of the whole tab bar"
+msgstr "Upravljanje vidljivošću cele trake jezičaka"
+
+#. i18n: ectx: label, entry (SplitDragHandleSize), group (SplitView)
+#: settings/konsole.kcfg:129
+#, kde-format
+msgid "Control the size of the handle between panels"
+msgstr "Upravljanje veličinom ručke između okana podeljenog prikaza"
+
+#. i18n: ectx: label, entry (TabBarPosition), group (TabBar)
+#: settings/konsole.kcfg:149
+#, kde-format
+msgid "Control the position of the tab bar"
+msgstr "Upravljanje položajem trake jezičaka"
+
+#. i18n: ectx: label, entry (TabBarStyleSheet), group (TabBar)
+#: settings/konsole.kcfg:159
+#, kde-format
+msgid "Control the visual style of the tab bar"
+msgstr "Upravljanje vizuelnim stilom trake jezičaka"
+
+#. i18n: ectx: label, entry (TabBarUseUserStyleSheet), group (TabBar)
+#: settings/konsole.kcfg:163
+#, kde-format
+msgid "Use a user-defined .css file for the tab bar"
+msgstr "Korisnički definisan CSS fajl za traku jezičaka"
+
+#. i18n: ectx: label, entry (TabBarUserStyleSheetFile), group (TabBar)
+#: settings/konsole.kcfg:167
+#, kde-format
+msgid "The .css file to use for the tab bar style"
+msgstr "CSS fajl za stil trake jezičaka"
+
+#. i18n: ectx: label, entry (CloseTabOnMiddleMouseButton), group (TabBar)
+#: settings/konsole.kcfg:171
+#, kde-format
+msgid "Allow middle-clicking on open tabs to close them"
+msgstr "Dozvoli zatvaranje otvorenih jezičaka srednjim klikom"
+
+#. i18n: ectx: label, entry (NewTabButton), group (TabBar)
+#: settings/konsole.kcfg:175
+#, kde-format
+msgid "Control the visibility of 'New Tab' button on the tab bar"
+msgstr "Upravljanje vidljivošću dugmeta „Novi jezičak“ na traci jezičaka"
+
+#. i18n: ectx: label, entry (SearchTabsButton), group (TabBar)
+#: settings/konsole.kcfg:179
+#, kde-format
+msgid "Control the visibility of 'Search Tabs' button on the tab bar"
+msgstr "Upravljanje vidljivošću dugmeta „Pretraži jezičke“ na traci jezičaka"
+
+#. i18n: ectx: label, entry (CloseTabButton), group (TabBar)
+#: settings/konsole.kcfg:187
+#, kde-format
+msgid "Control where the \"Close tab\" button will be displayed"
+msgstr "Upravljanje položajem dugmeta „Zatvori jezičak“"
+
+#. i18n: ectx: label, entry (NewTabBehavior), group (TabBar)
+#: settings/konsole.kcfg:196
+#, kde-format
+msgid "Control where to put the new tab"
+msgstr "Upravljanje smeštanjem novog jezička"
+
+#. i18n: ectx: label, entry (ExpandTabWidth), group (TabBar)
+#: settings/konsole.kcfg:204
+#, kde-format
+msgid "Expand the tab widths"
+msgstr "Proširi jezičke po širini"
+
+#. i18n: ectx: label, entry (ShowContainerTabColor), group (TabBar)
+#: settings/konsole.kcfg:208
+#, kde-format
+msgid "Color-code tab when running inside a container"
+msgstr "Oboj jezičak kada se izvršava u kontejneru"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_ShowContainerTabColor)
+#. i18n: ectx: tooltip, entry (ShowContainerTabColor), group (TabBar)
+#: settings/konsole.kcfg:209 settings/TabBarSettings.ui:322
+#, kde-format
+msgid ""
+"When running inside a container (e.g. Distrobox or Toolbox), color-code the "
+"tab with a container-specific color"
+msgstr ""
+"Pri radu u kontejneru (npr. Distrobox ili Toolbox), oboj jezičak bojom "
+"svojstvenom kontejneru"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_ShowContainerStatusBar)
+#. i18n: ectx: label, entry (ShowContainerStatusBar), group (TabBar)
+#: settings/konsole.kcfg:213 settings/TabBarSettings.ui:335
+#, kde-format
+msgid "Show container label in terminal footer"
+msgstr "Prikaži etiketu kontejnera u podnožju terminala"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_ShowContainerStatusBar)
+#. i18n: ectx: tooltip, entry (ShowContainerStatusBar), group (TabBar)
+#: settings/konsole.kcfg:214 settings/TabBarSettings.ui:332
+#, kde-format
+msgid ""
+"When running inside a container (e.g. Distrobox or Toolbox), show a label "
+"with the container name at the bottom of the terminal"
+msgstr ""
+"Pri radu u kontejneru (npr. Distrobox ili Toolbox), prikaži na dnu terminala "
+"etiketu sa imenom kontejnera"
+
+#. i18n: ectx: label, entry (scrollbackUseSystemLocation), group (FileLocation)
+#: settings/konsole.kcfg:230
+#, kde-format
+msgid "For scrollback files, use system-wide folder location"
+msgstr "Koristi sistemsku lokaciju za fajlove prepisa"
+
+#. i18n: ectx: label, entry (scrollbackUseCacheLocation), group (FileLocation)
+#: settings/konsole.kcfg:234
+#, kde-format
+msgid "For scrollback files, use user's specific folder location"
+msgstr "Koristi lokaciju prema korisniku za fajlove prepisa"
+
+#. i18n: ectx: label, entry (scrollbackUseSpecifiedLocation), group (FileLocation)
+#: settings/konsole.kcfg:238
+#, kde-format
+msgid "For scrollback files, use specified folder location"
+msgstr "Koristi zadatu lokaciju fascikle za fajlove prepisa"
+
+#. i18n: ectx: label, entry (scrollbackUseSpecifiedLocationDirectory), group (FileLocation)
+#: settings/konsole.kcfg:242
+#, kde-format
+msgid "For scrollback files, use this folder"
+msgstr "Koristi ovu fasciklu za fajlove prepisa"
+
+#. i18n: ectx: label, entry (SyncProfileWithSystemTheme), group (LightDarkTheme)
+#: settings/konsole.kcfg:248
+#, kde-format
+msgid "Sync profile with system theme"
+msgstr "Uskladi profil sa sistemskom temom"
+
+#. i18n: ectx: label, entry (LightThemeProfile), group (LightDarkTheme)
+#: settings/konsole.kcfg:252
+#, kde-format
+msgid "Profile to use for light system theme"
+msgstr "Profil za svetlu sistemsku temu"
+
+#. i18n: ectx: label, entry (DarkThemeProfile), group (LightDarkTheme)
+#: settings/konsole.kcfg:256
+#, kde-format
+msgid "Profile to use for dark system theme"
+msgstr "Profil za tamnu sistemsku temu"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_EnableMemoryMonitoring)
+#: settings/MemorySettings.ui:17
+#, kde-format
+msgid "Enable memory monitoring:"
+msgstr "Uključi nadgledanje memorije:"
+
+#. i18n: ectx: property (text), widget (QLabel, label)
+#: settings/MemorySettings.ui:24
+#, kde-format
+msgid ""
+"Changes will take effect upon restart. If enabled, sustained memory "
+"consumption by Konsole exceeding the specified value will cause systemd-oomd "
+"to eliminate the tab(s) containing the memory-intensive process(es). Note: "
+"enabling might cause greater slowdowns during high memory consumption and "
+"specifying excessively low values might still cause Konsole to be killed."
+msgstr ""
+"Izmene stupaju na snagu posle ponovnog pokretanja. Ako je uključeno, kada "
+"Konsole duže vreme troši više memorije od zadate vrednosti, systemd-oomd će "
+"ukinuti jezičke u kojima su procesi sa velikom potrošnjom memorije. "
+"Napomena: uključivanje može da izazove veća usporavanja pri velikoj "
+"potrošnji memorije, a suviše niske vrednosti i dalje mogu da dovedu do "
+"ukidanja Konsole."
+
+#. i18n: ectx: property (text), widget (QLabel, label_2)
+#: settings/MemorySettings.ui:59
+#, kde-format
+msgid "Memory limit:"
+msgstr "Ograničenje memorije:"
+
+#. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_MemoryLimitValue)
+#: settings/MemorySettings.ui:66
+#, kde-format
+msgid " MB"
+msgstr " MB"
+
+#. i18n: ectx: property (text), widget (QLabel, label)
+#: settings/PartInfo.ui:17
+#, kde-format
+msgid ""
+"<html><head/><body><p>Applications that use KonsolePart share profiles.</"
+"p><p>They do not share with Konsole or other applications:<ul><li>default "
+"profile</li><li>show in menu</li><li>shortcuts</li></ul></p><p>Feel free to "
+"open a Konsole <a href=\"https://bugs.kde.org/enter_bug.cgi?"
+"format=guided&product=konsole&component=kpart\">bug report</a> if you desire "
+"a change to how these are handled.</body></html>"
+msgstr ""
+"<html><head/><body><p>Programi koji koriste Konsolin K‑deo dele profile.</"
+"p><p>Naredno ne dele sa Konsolom niti sa drugim programima:"
+"<ul><li>podrazumevani profil</li><li>dato u meniju</li><li>prečice</li></"
+"ul></p><p>Slobodno podnesite <a href=\"https://bugs.kde.org/enter_bug.cgi?"
+"format=guided&amp;product=konsole&amp;component=kpart\">prijavu greške</a> "
+"za Konsolu ako želite da se promeni kako se ovo tretira.</p></body></html>"
+
+#. i18n: ectx: property (toolTip), widget (QPushButton, newProfileButton)
+#: settings/ProfileSettings.ui:51
+#, kde-format
+msgid "Create a new profile based on the selected profile"
+msgstr "Napravi novi profil na osnovu izabranog"
+
+#. i18n: ectx: property (text), widget (QPushButton, newProfileButton)
+#: settings/ProfileSettings.ui:54
+#, kde-format
+msgid "&New..."
+msgstr "&Novi..."
+
+#. i18n: ectx: property (toolTip), widget (QPushButton, editProfileButton)
+#: settings/ProfileSettings.ui:64
+#, kde-format
+msgid ""
+"Edit the selected profile (this button is disabled for read-only profiles)"
+msgstr ""
+"Uredi izabrani profil (dugme je isključeno kod profila samo za čitanje)"
+
+#. i18n: ectx: property (text), widget (QPushButton, editProfileButton)
+#: settings/ProfileSettings.ui:67
+#, kde-format
+msgid "&Edit..."
+msgstr "&Uredi..."
+
+#. i18n: ectx: property (toolTip), widget (QPushButton, deleteProfileButton)
+#: settings/ProfileSettings.ui:77
+#, kde-format
+msgid "Delete the selected profile"
+msgstr "Obriši izabrani profil"
+
+#. i18n: ectx: property (text), widget (QPushButton, deleteProfileButton)
+#: settings/ProfileSettings.ui:80
+#, kde-format
+msgid "&Remove"
+msgstr "U&kloni"
+
+#. i18n: ectx: property (toolTip), widget (QPushButton, setAsDefaultButton)
+#: settings/ProfileSettings.ui:90
+#, kde-format
+msgid "Set the selected profile as the default for new terminal sessions"
+msgstr "Postavi izabrani profil kao podrazumevani za nove sesije"
+
+#. i18n: ectx: property (text), widget (QPushButton, setAsDefaultButton)
+#: settings/ProfileSettings.ui:93
+#, kde-format
+msgid "&Set as Default"
+msgstr "&Ovo je podrazumevani"
+
+#. i18n: ectx: property (toolTip), widget (QPushButton, setLightProfileButton)
+#: settings/ProfileSettings.ui:103
+#, kde-format
+msgid "Set the selected profile as the light theme profile"
+msgstr "Postavi izabrani profil kao profil za svetlu temu"
+
+#. i18n: ectx: property (text), widget (QPushButton, setLightProfileButton)
+#: settings/ProfileSettings.ui:106
+#, kde-format
+msgid "&Set as Light"
+msgstr "Postavi kao &svetli"
+
+#. i18n: ectx: property (toolTip), widget (QPushButton, setDarkProfileButton)
+#: settings/ProfileSettings.ui:116
+#, kde-format
+msgid "Set the selected profile as the dark theme profile"
+msgstr "Postavi izabrani profil kao profil za tamnu temu"
+
+#. i18n: ectx: property (text), widget (QPushButton, setDarkProfileButton)
+#: settings/ProfileSettings.ui:119
+#, kde-format
+msgid "&Set as Dark"
+msgstr "Postavi kao &tamni"
+
+#. i18n: ectx: attribute (title), widget (QWidget, appearanceTab)
+#: settings/TabBarSettings.ui:39
+#, kde-format
+msgctxt "@title:tab Tab bar settings"
+msgid "Appearance"
+msgstr "Izgled"
+
+#. i18n: ectx: property (text), widget (QLabel, showTabBarLabel)
+#: settings/TabBarSettings.ui:56
+#, kde-format
+msgid "Show:"
+msgstr "Prikaži:"
+
+#. i18n: ectx: property (text), widget (QRadioButton, ShowTabBarWhenNeeded)
+#: settings/TabBarSettings.ui:68
+#, kde-format
+msgid "When needed"
+msgstr "Po potrebi"
+
+#. i18n: ectx: property (text), widget (QRadioButton, AlwaysShowTabBar)
+#: settings/TabBarSettings.ui:78
+#, kde-format
+msgid "Alwa&ys"
+msgstr "&Uvek"
+
+#. i18n: ectx: property (text), widget (QRadioButton, AlwaysHideTabBar)
+#: settings/TabBarSettings.ui:88
+#, kde-format
+msgid "&Never"
+msgstr "&Nikad"
+
+#. i18n: ectx: property (text), widget (QLabel, positionLabel)
+#: settings/TabBarSettings.ui:116
+#, kde-format
+msgid "Position:"
+msgstr "Položaj:"
+
+# >> @item:inlistbox Tab bar position
+#. i18n: ectx: property (text), widget (QRadioButton, Top)
+#: settings/TabBarSettings.ui:128
+#, kde-format
+msgid "Above terminal area"
+msgstr "Iznad zone terminala"
+
+# >> @item:inlistbox Tab bar position
+#. i18n: ectx: property (text), widget (QRadioButton, Bottom)
+#: settings/TabBarSettings.ui:138
+#, kde-format
+msgid "Be&low terminal area"
+msgstr "&Ispod zone terminala"
+
+# >> @item:inlistbox Tab bar position
+#. i18n: ectx: property (text), widget (QRadioButton, Left)
+#: settings/TabBarSettings.ui:148
+#, kde-format
+msgid "To the left of terminal area"
+msgstr "Levo od zone terminala"
+
+# >> @item:inlistbox Tab bar position
+#. i18n: ectx: property (text), widget (QRadioButton, Right)
+#: settings/TabBarSettings.ui:158
+#, kde-format
+msgid "To the &right of terminal area"
+msgstr "&Desno od zone terminala"
+
+#. i18n: ectx: property (text), widget (QLabel, showCloseTabButtonLabel)
+#: settings/TabBarSettings.ui:186
+#, kde-format
+msgid "Show Close Tab button:"
+msgstr "Prikaži dugme „Zatvori jezičak“:"
+
+#. i18n: ectx: property (text), widget (QRadioButton, OnEachTab)
+#: settings/TabBarSettings.ui:198
+#, kde-format
+msgid "On ea&ch tab"
+msgstr "Na &svakom jezičku"
+
+#. i18n: ectx: property (text), widget (QRadioButton, OnTabBar)
+#: settings/TabBarSettings.ui:208
+#, kde-format
+msgid "On &the tab bar"
+msgstr "Na &traci jezičaka"
+
+# >> @action:inmenu Copy Input To
+#. i18n: ectx: property (text), widget (QRadioButton, None)
+#: settings/TabBarSettings.ui:218
+#, kde-format
+msgctxt "Do not show a close button"
+msgid "None"
+msgstr "Nigde"
+
+#. i18n: ectx: property (text), widget (QLabel, showSearchTabsButtonLabel)
+#: settings/TabBarSettings.ui:246
+#, kde-format
+msgid "Show Search Tabs button:"
+msgstr "Prikaži dugme „Pretraži jezičke“:"
+
+#. i18n: ectx: property (text), widget (QRadioButton, ShowSearchTabsButton)
+#: settings/TabBarSettings.ui:258
+#, kde-format
+msgid "Always"
+msgstr "Uvek"
+
+#. i18n: ectx: property (text), widget (QRadioButton, HideSearchTabsButton)
+#: settings/TabBarSettings.ui:268
+#, kde-format
+msgid "Never"
+msgstr "Nikad"
+
+#. i18n: ectx: property (text), widget (QLabel, miscellaneousAppearanceLabel)
+#. i18n: ectx: property (text), widget (QLabel, miscellaneousBehaviorLabel)
+#: settings/TabBarSettings.ui:296 settings/TabBarSettings.ui:464
+#, kde-format
+msgctxt "@item:intext Miscellaneous Options"
+msgid "Miscellaneous:"
+msgstr "Razno:"
+
+# >> @option:check
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_NewTabButton)
+#: settings/TabBarSettings.ui:308
+#, kde-format
+msgid "Show 'New Tab' button"
+msgstr "Prikaži dugme „Novi jezičak“"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_ExpandTabWidth)
+#: settings/TabBarSettings.ui:315
+#, kde-format
+msgid "Expand individual tab widths to full window"
+msgstr "Proširi pojedinačne jezičke na ceo prozor"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_ShowContainerTabColor)
+#: settings/TabBarSettings.ui:325
+#, kde-format
+msgid "Color-code tab when inside a container"
+msgstr "Oboj jezičak kada je u kontejneru"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_TabBarUseUserStyleSheet)
+#: settings/TabBarSettings.ui:342
+#, kde-format
+msgid "Use user-defined stylesheet:"
+msgstr "Koristi korisnički definisan opis stila:"
+
+#. i18n: ectx: property (placeholderText), widget (KUrlRequester, kcfg_TabBarUserStyleSheetFile)
+#: settings/TabBarSettings.ui:370
+#, kde-format
+msgctxt "@item:intext Optional file path is empty"
+msgid "(none)"
+msgstr "(nema)"
+
+#. i18n: ectx: attribute (title), widget (QWidget, behaviorTab)
+#: settings/TabBarSettings.ui:397
+#, kde-format
+msgctxt "@title:tab Tab bar settings"
+msgid "Behavior"
+msgstr "Ponašanje"
+
+#. i18n: ectx: property (text), widget (QLabel, putNewTabsLabel)
+#: settings/TabBarSettings.ui:414
+#, kde-format
+msgid "Put new tabs:"
+msgstr "Postavi nove jezičke:"
+
+#. i18n: ectx: property (text), widget (QRadioButton, PutNewTabAtTheEnd)
+#: settings/TabBarSettings.ui:426
+#, kde-format
+msgid "At &the end"
+msgstr "Na &kraj"
+
+#. i18n: ectx: property (text), widget (QRadioButton, PutNewTabAfterCurrentTab)
+#: settings/TabBarSettings.ui:436
+#, kde-format
+msgid "After current &tab"
+msgstr "Nakon tekućeg &jezička"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_CloseTabOnMiddleMouseButton)
+#: settings/TabBarSettings.ui:474
+#, kde-format
+msgid "Close tab on middle-click"
+msgstr "Srednji klik zatvara jezičak"
+
+# >> @title:menu
+#. i18n: ectx: attribute (title), widget (QWidget, splitTab)
+#: settings/TabBarSettings.ui:497
+#, kde-format
+msgid "Splits"
+msgstr "Podeljeni prikaz"
+
+#. i18n: ectx: property (text), widget (QLabel, label)
+#: settings/TabBarSettings.ui:505
+#, kde-format
+msgid "Show Header:"
+msgstr "Prikaži zaglavlje:"
+
+#. i18n: ectx: property (text), widget (QRadioButton, ShowSplitHeaderWhenNeeded)
+#: settings/TabBarSettings.ui:514
+#, kde-format
+msgctxt "@option:radio When needed show the split header"
+msgid "When needed"
+msgstr "Po potrebi"
+
+#. i18n: ectx: property (text), widget (QRadioButton, AlwaysShowSplitHeader)
+#: settings/TabBarSettings.ui:524
+#, kde-format
+msgctxt "@option:radio Always show the split header"
+msgid "Always"
+msgstr "Uvek"
+
+#. i18n: ectx: property (text), widget (QRadioButton, AlwaysHideSplitHeader)
+#: settings/TabBarSettings.ui:534
+#, kde-format
+msgctxt "@option:radio Never show the split header"
+msgid "Never"
+msgstr "Nikad"
+
+#. i18n: ectx: property (text), widget (QLabel, label_2)
+#: settings/TabBarSettings.ui:562
+#, kde-format
+msgid "Drag Handle Size:"
+msgstr "Veličina ručke za prevlačenje:"
+
+#. i18n: ectx: property (text), widget (QRadioButton, SplitDragHandleSmall)
+#: settings/TabBarSettings.ui:574
+#, kde-format
+msgctxt "@option:radio Small height/width of splitter widget"
+msgid "Small"
+msgstr "Mala"
+
+#. i18n: ectx: property (text), widget (QRadioButton, SplitDragHandleMedium)
+#: settings/TabBarSettings.ui:584
+#, kde-format
+msgctxt "@option:radio Medium height/width of splitter widget"
+msgid "Medium"
+msgstr "Srednja"
+
+#. i18n: ectx: property (text), widget (QRadioButton, SplitDragHandleLarge)
+#: settings/TabBarSettings.ui:594
+#, kde-format
+msgctxt "@option:radio Large height/width of splitter widget"
+msgid "Large"
+msgstr "Velika"
+
+#: settings/TemporaryFilesSettings.cpp:31
+#, kde-format
+msgctxt ""
+"@option:radio File location; <filename>%1</filename>: path to directory "
+"placeholder"
+msgid "System temporary directory (%1)"
+msgstr "Sistemska privremena fascikla (%1)"
+
+#: settings/TemporaryFilesSettings.cpp:33
+#, kde-format
+msgctxt ""
+"@option:radio File location; <filename>%1</filename>: path to directory "
+"placeholder"
+msgid "User cache directory (%1)"
+msgstr "Korisnička fascikla keša (%1)"
+
+#. i18n: ectx: property (text), widget (QLabel, label_4)
+#: settings/TemporaryFilesSettings.ui:28
+#, kde-format
+msgid "Scrollback file location:"
+msgstr "Lokacija fajlova prepisa:"
+
+#. i18n: ectx: property (text), widget (QRadioButton, kcfg_scrollbackUseSpecifiedLocation)
+#: settings/TemporaryFilesSettings.ui:72
+#, kde-format
+msgctxt "@option:radio Custom (file location); followed by text entry field"
+msgid "Custom:"
+msgstr "Posebna:"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_EnableThumbnails)
+#: settings/ThumbnailsSettings.ui:19
+#, kde-format
+msgid "Enable thumbnails generation"
+msgstr "Uključi pravljenje sličica"
+
+#. i18n: ectx: property (text), widget (QLabel, label_3)
+#: settings/ThumbnailsSettings.ui:28
+#, kde-format
+msgid ""
+"<html><head/><body><p>To use this feature, enable <span style=\" font-"
+"weight:600;\">Mouse-&gt;Miscellaneous-&gt;Underline files</span> in your "
+"profile settings.</p></body></html>"
+msgstr ""
+"<html><head/><body><p>Da biste koristili ovu mogućnost, uključite <span "
+"style=\" font-weight:600;\">Miš→Razno→Podvlači fajlove</span> u postavkama "
+"profila.</p></body></html>"
+
+#. i18n: ectx: property (text), widget (QLabel, label)
+#: settings/ThumbnailsSettings.ui:46
+#, kde-format
+msgid "Size:"
+msgstr "Veličina:"
+
+#. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_ThumbnailSize)
+#: settings/ThumbnailsSettings.ui:53
+#, kde-format
+msgid "px"
+msgstr "piks."
+
+# >> @action:inmenu
+#. i18n: ectx: property (text), widget (QLabel, label_2)
+#: settings/ThumbnailsSettings.ui:66
+#, kde-format
+msgid "Activation:"
+msgstr "Aktiviranje:"
+
+#. i18n: ectx: property (text), widget (QLabel, label_5)
+#: settings/ThumbnailsSettings.ui:78
+#, kde-format
+msgid "Mouse hover plus"
+msgstr "Lebdenje mišem uz"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_ThumbnailShift)
+#: settings/ThumbnailsSettings.ui:85
+#, kde-format
+msgid "Shift"
+msgstr "Shift"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_ThumbnailAlt)
+#: settings/ThumbnailsSettings.ui:92
+#, kde-format
+msgid "Alt"
+msgstr "Alt"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_ThumbnailCtrl)
+#: settings/ThumbnailsSettings.ui:99
+#, kde-format
+msgid "Ctrl"
+msgstr "Ctrl"
+
+#: terminalDisplay/TerminalDisplay.cpp:708
+#, kde-format
+msgid "Size: %1 x %2"
+msgstr "Veličina: %1×%2"
+
+#: terminalDisplay/TerminalDisplay.cpp:2447
+#, kde-format
+msgid "Are you sure you want to paste %1 character?"
+msgid_plural "Are you sure you want to paste %1 characters?"
+msgstr[0] "Želite li zaista da nalepite %1 znak?"
+msgstr[1] "Želite li zaista da nalepite %1 znaka?"
+msgstr[2] "Želite li zaista da nalepite %1 znakova?"
+msgstr[3] "Želite li zaista da nalepite %1 znak?"
+
+# >> @title:window
+#: terminalDisplay/TerminalDisplay.cpp:2448
+#, kde-format
+msgid "Confirm Paste"
+msgstr "Potvrda nalepljivanja"
+
+#: terminalDisplay/TerminalDisplay.cpp:2481
+#, kde-format
+msgid "End Of Text/Interrupt: may exit the current process"
+msgstr "Kraj teksta/prekid: može da okonča tekući proces"
+
+#: terminalDisplay/TerminalDisplay.cpp:2482
+#, kde-format
+msgid "End Of Transmission: may exit the current process"
+msgstr "Kraj prenosa: može da okonča tekući proces"
+
+#: terminalDisplay/TerminalDisplay.cpp:2483
+#, kde-format
+msgid "Bell: will try to emit an audible warning"
+msgstr "Zvono: pokušaće da oglasi čujno upozorenje"
+
+#: terminalDisplay/TerminalDisplay.cpp:2484
+#, kde-format
+msgid "Backspace"
+msgstr "Backspace"
+
+#: terminalDisplay/TerminalDisplay.cpp:2485
+#, kde-format
+msgid "Device Control Three/XOFF: suspends output"
+msgstr "Upravljanje uređajem 3/XOFF: zaustavlja izlaz"
+
+#: terminalDisplay/TerminalDisplay.cpp:2486
+#, kde-format
+msgid "Substitute/Suspend: may suspend current process"
+msgstr "Zamena/suspendovanje: može da suspenduje tekući proces"
+
+#: terminalDisplay/TerminalDisplay.cpp:2487
+#, kde-format
+msgid "Escape: used for manipulating terminal state"
+msgstr "Escape: koristi se za upravljanje stanjem terminala"
+
+#: terminalDisplay/TerminalDisplay.cpp:2488
+#, kde-format
+msgid "File Separator/Quit: may abort the current process"
+msgstr "Razdvajač fajlova/napuštanje: može da prekine tekući proces"
+
+#: terminalDisplay/TerminalDisplay.cpp:2511
+#, kde-format
+msgid ""
+"The text you're trying to paste contains hidden control characters, do you "
+"want to filter them out?"
+msgstr ""
+"Tekst koji pokušavate da nalepite sadrži skrivene kontrolne znakove. Želite "
+"li da ih izbacite?"
+
+# >> @title:window
+#: terminalDisplay/TerminalDisplay.cpp:2514
+#, kde-format
+msgctxt "@title"
+msgid "Confirm Paste"
+msgstr "Potvrda nalepljivanja"
+
+# >> @option:radio Cursor options
+#: terminalDisplay/TerminalDisplay.cpp:2515
+#, kde-format
+msgctxt "@action:button"
+msgid "Paste &without control characters"
+msgstr "Nalepi &bez kontrolnih znakova"
+
+#: terminalDisplay/TerminalDisplay.cpp:2516
+#, kde-format
+msgctxt "@action:button"
+msgid "&Paste everything"
+msgstr "&Nalepi sve"
+
+#: terminalDisplay/TerminalDisplay.cpp:2517
+#, kde-format
+msgctxt "@action:button"
+msgid "&Cancel"
+msgstr "&Odustani"
+
+#: terminalDisplay/TerminalDisplay.cpp:2751
+#, kde-format
+msgid ""
+"<qt>Output has been <a href=\"https://en.wikipedia.org/wiki/"
+"Software_flow_control\">suspended</a> by pressing Ctrl+S. Press <b>Ctrl+Q</"
+"b> to resume.</qt>"
+msgstr ""
+"<qt>Izlaz je <a href=\"https://en.wikipedia.org/wiki/Software_flow_control"
+"\">zaustavljen</a> pritiskom Ctrl+S. Pritisnite <b>Ctrl+Q</b> da biste "
+"nastavili.</qt>"
+
+#: terminalDisplay/TerminalDisplay.cpp:2806
+#, kde-format
+msgid "This terminal is read-only."
+msgstr "Ovaj terminal je samo za čitanje."
+
+#: terminalDisplay/TerminalDisplay.cpp:3212
+#, kde-format
+msgid "Change &Directory To"
+msgstr "Promeni &fasciklu na"
+
+#: terminalDisplay/TerminalDisplay.cpp:3247
+#, kde-format
+msgid "&Paste Location"
+msgstr "&Nalepi lokaciju"
+
+# >> @title:menu
+#: ViewManager.cpp:125
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Split View"
+msgstr "Podeljeni prikaz"
+
+#: ViewManager.cpp:132
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Split View Left/Right"
+msgstr "Podeli prikaz levo/desno"
+
+#: ViewManager.cpp:140
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Split View Top/Bottom"
+msgstr "Podeli prikaz gore/dole"
+
+#: ViewManager.cpp:148
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Split View Automatically"
+msgstr "Podeli prikaz automatski"
+
+#: ViewManager.cpp:158
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Split View Left/Right from next tab"
+msgstr "Podeli prikaz levo/desno sa sledećim jezičkom"
+
+#: ViewManager.cpp:166
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Split View Top/Bottom from next tab"
+msgstr "Podeli prikaz gore/dole sa sledećim jezičkom"
+
+#: ViewManager.cpp:174
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Split View Automatically from next tab"
+msgstr "Podeli prikaz automatski sa sledećim jezičkom"
+
+#: ViewManager.cpp:184
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Load a new tab with layout 2x2 terminals"
+msgstr "Učitaj novi jezičak sa rasporedom od 2×2 terminala"
+
+#: ViewManager.cpp:193
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Load a new tab with layout 2x1 terminals"
+msgstr "Učitaj novi jezičak sa rasporedom od 2×1 terminala"
+
+#: ViewManager.cpp:202
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Load a new tab with layout 1x2 terminals"
+msgstr "Učitaj novi jezičak sa rasporedom od 1×2 terminala"
+
+#: ViewManager.cpp:210
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Expand View"
+msgstr "Raširi prikaz"
+
+#: ViewManager.cpp:218
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Shrink View"
+msgstr "Skupi prikaz"
+
+#: ViewManager.cpp:228
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Detach Current &View"
+msgstr "Otkači tekući &prikaz"
+
+#: ViewManager.cpp:240
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Detach Current &Tab"
+msgstr "Otkači tekući &jezičak"
+
+#: ViewManager.cpp:245
+#, kde-format
+msgctxt "@action Shortcut entry"
+msgid "Next Tab"
+msgstr "Sledeći jezičak"
+
+#: ViewManager.cpp:253
+#, kde-format
+msgctxt "@action Shortcut entry"
+msgid "Previous Tab"
+msgstr "Prethodni jezičak"
+
+# >> @item:inlistbox Tab bar position
+#: ViewManager.cpp:261
+#, kde-format
+msgctxt "@action Shortcut entry"
+msgid "Focus Above Terminal"
+msgstr "Fokusiraj gornji terminal"
+
+# >> @item:inlistbox Tab bar position
+#: ViewManager.cpp:268
+#, kde-format
+msgctxt "@action Shortcut entry"
+msgid "Focus Below Terminal"
+msgstr "Fokusiraj donji terminal"
+
+#: ViewManager.cpp:275
+#, kde-format
+msgctxt "@action Shortcut entry"
+msgid "Focus Left Terminal"
+msgstr "Fokusiraj levi terminal"
+
+#: ViewManager.cpp:281
+#, kde-format
+msgctxt "@action Shortcut entry"
+msgid "Focus Right Terminal"
+msgstr "Fokusiraj desni terminal"
+
+# >> @item:inlistbox Tab bar position
+#: ViewManager.cpp:287
+#, kde-format
+msgctxt "@action Shortcut entry"
+msgid "Focus Next Terminal"
+msgstr "Fokusiraj sledeći terminal"
+
+# >> @item:inlistbox Tab bar position
+#: ViewManager.cpp:293
+#, kde-format
+msgctxt "@action Shortcut entry"
+msgid "Focus Previous Terminal"
+msgstr "Fokusiraj prethodni terminal"
+
+# rewrite-msgid: /Last/Last Viewed/
+#: ViewManager.cpp:299
+#, kde-format
+msgctxt "@action Shortcut entry"
+msgid "Switch to Last Tab"
+msgstr "Prebaci na poslednji jezičak"
+
+#: ViewManager.cpp:304
+#, kde-format
+msgctxt "@action Shortcut entry"
+msgid "Last Used Tabs"
+msgstr "Poslednje korišćeni jezičci"
+
+#: ViewManager.cpp:309
+#, kde-format
+msgctxt "@action Shortcut entry"
+msgid "Toggle Between Two Tabs"
+msgstr "Prebacuj između dva jezička"
+
+#: ViewManager.cpp:314
+#, kde-format
+msgctxt "@action Shortcut entry"
+msgid "Last Used Tabs (Reverse)"
+msgstr "Poslednje korišćeni jezičci (obrnuto)"
+
+#: ViewManager.cpp:319
+#, kde-format
+msgctxt "@action Shortcut entry"
+msgid "Toggle maximize current view"
+msgstr "Uključi/isključi maksimizovanje tekućeg prikaza"
+
+#: ViewManager.cpp:320
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Toggle maximize current view"
+msgstr "Uključi/isključi maksimizovanje tekućeg prikaza"
+
+#: ViewManager.cpp:328
+#, kde-format
+msgctxt "@action Shortcut entry"
+msgid "Toggle zoom-maximize current view"
+msgstr "Uključi/isključi maksimizovanje tekućeg prikaza uz uveličanje"
+
+#: ViewManager.cpp:329
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Toggle zoom-maximize current view"
+msgstr "Uključi/isključi maksimizovanje tekućeg prikaza uz uveličanje"
+
+#: ViewManager.cpp:337
+#, kde-format
+msgctxt "@action Shortcut entry"
+msgid "Move tab to the right"
+msgstr "Pomeri jezičak udesno"
+
+#: ViewManager.cpp:344
+#, kde-format
+msgctxt "@action Shortcut entry"
+msgid "Move tab to the left"
+msgstr "Pomeri jezičak ulevo"
+
+#: ViewManager.cpp:351
+#, kde-format
+msgctxt "@action Shortcut entry"
+msgid "Setup semantic integration (bash)"
+msgstr "Podesi semantičko uklapanje (Bash)"
+
+#: ViewManager.cpp:357
+#, kde-format
+msgctxt "@action Shortcut entry"
+msgid "Toggle semantic hints display"
+msgstr "Uključi/isključi prikaz semantičkih nagoveštaja"
+
+#: ViewManager.cpp:363
+#, kde-format
+msgctxt "@action Shortcut entry"
+msgid "Toggle line numbers display"
+msgstr "Uključi/isključi prikaz brojeva redova"
+
+#: ViewManager.cpp:370
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Equal size to all views"
+msgstr "Izjednači veličinu svih prikaza"
+
+#: ViewManager.cpp:380
+#, kde-format
+msgctxt "@action Shortcut entry"
+msgid "Switch to Tab %1"
+msgstr "Prebaci na jezičak %1"
+
+#: ViewManager.cpp:603
+#, kde-format
+msgid "Semantic hints "
+msgstr "Semantički nagoveštaji "
+
+#: ViewManager.cpp:619
+#, kde-format
+msgid "Line numbers "
+msgstr "Brojevi redova "
+
+#: ViewManager.cpp:1289
+#, kde-format
+msgctxt "@title:window"
+msgid "Save Tab Layout"
+msgstr "Upisivanje rasporeda jezička"
+
+#: ViewManager.cpp:1291 ViewManager.cpp:1412
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Konsole View Layout (*.json)"
+msgstr "raspored prikaza Konsole (*.json)"
+
+#: ViewManager.cpp:1307
+#, kde-format
+msgctxt "@label:textbox"
+msgid ""
+"A problem occurred when saving the Layout.\n"
+"%1"
+msgstr ""
+"Problem pri upisivanju rasporeda.\n"
+"%1"
+
+#: ViewManager.cpp:1399
+#, kde-format
+msgctxt "@label:textbox"
+msgid ""
+"A problem occurred when loading the Layout.\n"
+"%1"
+msgstr ""
+"Problem pri učitavanju rasporeda.\n"
+"%1"
+
+#: ViewManager.cpp:1410
+#, kde-format
+msgctxt "@title:window"
+msgid "Load Tab Layout"
+msgstr "Učitavanje rasporeda jezička"
+
+#: Vt102Emulation.cpp:3272
+#, kde-format
+msgid ""
+"No keyboard translator available.  The information needed to convert key "
+"presses into characters to send to the terminal is missing."
+msgstr ""
+"Nema nijednog prevodioca tastature. Nedostaju podaci neophodni za "
+"pretvaranje pritiska na tastere u znakove za terminal."
+
+#. i18n: ectx: property (text), widget (QLabel, urlHintsLabel)
+#: widgets/EditProfileAdvancedPage.ui:19
+#, kde-format
+msgid "Key combination to show URL hints:"
+msgstr "Kombinacija tastera za prikaz nagoveštaja URL‑ova:"
+
+#. i18n: ectx: property (text), widget (QToolButton, urlHintsModifierShift)
+#: widgets/EditProfileAdvancedPage.ui:51
+#, kde-format
+msgctxt "key on keyboard"
+msgid "Shift"
+msgstr "Shift"
+
+#. i18n: ectx: property (text), widget (QToolButton, urlHintsModifierCtrl)
+#: widgets/EditProfileAdvancedPage.ui:70
+#, kde-format
+msgctxt "key on keyboard"
+msgid "Ctrl"
+msgstr "Ctrl"
+
+#. i18n: ectx: property (text), widget (QToolButton, urlHintsModifierAlt)
+#: widgets/EditProfileAdvancedPage.ui:89
+#, kde-format
+msgctxt "key on keyboard"
+msgid "Alt"
+msgstr "Alt"
+
+#. i18n: ectx: property (text), widget (QToolButton, urlHintsModifierMeta)
+#: widgets/EditProfileAdvancedPage.ui:108
+#, kde-format
+msgctxt "key on keyboard"
+msgid "Meta"
+msgstr "Meta"
+
+#. i18n: ectx: property (text), widget (QLabel, label)
+#: widgets/EditProfileAdvancedPage.ui:154
+#, kde-format
+msgctxt "Items that do not fit in other categories"
+msgid "Miscellaneous:"
+msgstr "Razno:"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, enableReverseUrlHints)
+#: widgets/EditProfileAdvancedPage.ui:166
+#, kde-format
+msgid "Number URL hints in reverse, starting from the bottom"
+msgstr "Numeriši nagoveštaje URL‑ova obrnutim redom, počev od dna"
+
+#. i18n: ectx: property (text), widget (QCheckBox, enableReverseUrlHints)
+#: widgets/EditProfileAdvancedPage.ui:169
+#, kde-format
+msgid "Reverse URL hint numbering"
+msgstr "Obrnuto numerisanje nagoveštaja URL‑ova"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, enableBlinkingTextButton)
+#: widgets/EditProfileAdvancedPage.ui:182
+#, kde-format
+msgid "Allow terminal programs to create blinking sections of text"
+msgstr "Terminalski programi smeju da ispisuju trepćući tekst"
+
+#. i18n: ectx: property (text), widget (QCheckBox, enableBlinkingTextButton)
+#: widgets/EditProfileAdvancedPage.ui:185
+#, kde-format
+msgid "Allow blinking text"
+msgstr "Dozvoljen trepćući tekst"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, enableFlowControlButton)
+#: widgets/EditProfileAdvancedPage.ui:198
+#, kde-format
+msgid "Allow the output to be suspended by pressing Ctrl+S"
+msgstr "Dozvoli zaustavljanje izlaza pritiskom Ctrl+S"
+
+#. i18n: ectx: property (text), widget (QCheckBox, enableFlowControlButton)
+#: widgets/EditProfileAdvancedPage.ui:201
+#, kde-format
+msgid "Flow control"
+msgstr "Upravljanje tokom"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, enableKittyKeyboardButton)
+#: widgets/EditProfileAdvancedPage.ui:214
+#, kde-format
+msgid ""
+"Allow terminal programs to use the Kitty keyboard protocol for enhanced "
+"keyboard input"
+msgstr ""
+"Dozvoli terminalskim programima da koriste protokol tastature Kitty za "
+"napredni unos sa tastature"
+
+#. i18n: ectx: property (text), widget (QCheckBox, enableKittyKeyboardButton)
+#: widgets/EditProfileAdvancedPage.ui:217
+#, kde-format
+msgid "Kitty keyboard protocol"
+msgstr "Protokol tastature Kitty"
+
+#. i18n: ectx: property (text), widget (QLabel, label_14)
+#: widgets/EditProfileAdvancedPage.ui:242
+#, kde-format
+msgid "&Default character encoding:"
+msgstr "&Podrazumevano kodiranje znakova:"
+
+#. i18n: ectx: property (text), widget (QLabel, peekPrimaryLabel)
+#: widgets/EditProfileAdvancedPage.ui:262
+#, kde-format
+msgid "Shortcut for peeking the primary screen:"
+msgstr "Prečica za zavirivanje u primarni ekran:"
+
+#. i18n: ectx: property (text), widget (QLabel, autoSaveIntervalLabel)
+#: widgets/EditProfileAdvancedPage.ui:282
+#, kde-format
+msgid "Set interval between autosaves:"
+msgstr "Period automatskog upisivanja:"
+
+#. i18n: ectx: property (suffix), widget (QSpinBox, autoSaveIntervalWidget)
+#: widgets/EditProfileAdvancedPage.ui:289
+#, kde-format
+msgid " ms"
+msgstr " ms"
+
+# >> @item:inlistbox
+#. i18n: ectx: property (text), widget (QLabel, label_linenums)
+#: widgets/EditProfileAdvancedPage.ui:302
+#, kde-format
+msgid "Line Numbers:"
+msgstr "Brojevi redova:"
+
+#. i18n: ectx: property (text), widget (QRadioButton, lineNumsNever)
+#: widgets/EditProfileAdvancedPage.ui:314
+#, kde-format
+msgctxt "Never"
+msgid "&Never"
+msgstr "&Nikad"
+
+#. i18n: ectx: property (text), widget (QRadioButton, lineNumsURL)
+#: widgets/EditProfileAdvancedPage.ui:324
+#, kde-format
+msgctxt "When showing URL hints"
+msgid "When &URL hints show"
+msgstr "U&z nagoveštaje URL‑ova"
+
+#. i18n: ectx: property (text), widget (QRadioButton, lineNumsAlways)
+#: widgets/EditProfileAdvancedPage.ui:334
+#, kde-format
+msgctxt "Always"
+msgid "A&lways"
+msgstr "&Uvek"
+
+#. i18n: ectx: attribute (title), widget (QWidget, colorSchemeTab)
+#: widgets/EditProfileAppearancePage.ui:36
+#, kde-format
+msgid "Color scheme && font"
+msgstr "Šema boja i font"
+
+#. i18n: ectx: property (toolTip), widget (QPushButton, newColorSchemeButton)
+#: widgets/EditProfileAppearancePage.ui:69
+#, kde-format
+msgid "Create a new color scheme based upon the selected scheme"
+msgstr "Stvori novu šemu boja na osnovu izabrane"
+
+#. i18n: ectx: property (text), widget (QPushButton, newColorSchemeButton)
+#: widgets/EditProfileAppearancePage.ui:72
+#, kde-format
+msgctxt "@action:button Create an alternate color scheme"
+msgid "New..."
+msgstr "Nova..."
+
+#. i18n: ectx: property (toolTip), widget (QPushButton, editColorSchemeButton)
+#: widgets/EditProfileAppearancePage.ui:79
+#, kde-format
+msgid "Edit the selected color scheme"
+msgstr "Uredi izabranu šemu boja"
+
+#. i18n: ectx: property (text), widget (QPushButton, editKeyBindingsButton)
+#. i18n: ectx: property (text), widget (QPushButton, environmentEditButton)
+#. i18n: ectx: property (text), widget (QPushButton, textEditorCustomBtn)
+#. i18n: ectx: property (text), widget (QPushButton, editColorSchemeButton)
+#: widgets/EditProfileAppearancePage.ui:82
+#: widgets/EditProfileGeneralPage.ui:231 widgets/EditProfileKeyboardPage.ui:73
+#: widgets/EditProfileMousePage.ui:433
+#, kde-format
+msgid "Edit..."
+msgstr "Uredi..."
+
+#. i18n: ectx: property (toolTip), widget (QPushButton, removeColorSchemeButton)
+#: widgets/EditProfileAppearancePage.ui:89
+#, kde-format
+msgid "Delete the selected color scheme"
+msgstr "Obriši izabranu šemu boja"
+
+# rewrite-msgid: /Reset/Set/
+#. i18n: ectx: property (toolTip), widget (QPushButton, resetColorSchemeButton)
+#: widgets/EditProfileAppearancePage.ui:99
+#, kde-format
+msgid "Reset the selected color scheme settings to the default values"
+msgstr "Vrati postavke izabrane šeme boja na podrazumevane vrednosti"
+
+#. i18n: ectx: property (text), widget (QPushButton, resetKeyBindingsButton)
+#. i18n: ectx: property (text), widget (QPushButton, resetColorSchemeButton)
+#: widgets/EditProfileAppearancePage.ui:102
+#: widgets/EditProfileKeyboardPage.ui:93
+#, kde-format
+msgid "Defaults"
+msgstr "Podrazumevano"
+
+#. i18n: ectx: property (text), widget (QLabel, label_7)
+#: widgets/EditProfileAppearancePage.ui:135
+#, kde-format
+msgid "Font:"
+msgstr "Font:"
+
+#. i18n: ectx: property (text), widget (QPushButton, chooseFontButton)
+#: widgets/EditProfileAppearancePage.ui:167
+#, kde-format
+msgctxt "@action:button open a dialog with list of fonts"
+msgid "Choose..."
+msgstr "Izaberi..."
+
+#. i18n: ectx: property (text), widget (QCheckBox, antialiasTextButton)
+#: widgets/EditProfileAppearancePage.ui:174
+#, kde-format
+msgid "Smooth fonts"
+msgstr "Glatki fontovi"
+
+#. i18n: ectx: property (text), widget (QCheckBox, boldIntenseButton)
+#: widgets/EditProfileAppearancePage.ui:181
+#, kde-format
+msgid "Draw intense colors in bold font"
+msgstr "Crtaj izrazite boje podebljanim fontom"
+
+# skip-rule: t-line
+#. i18n: ectx: property (toolTip), widget (QCheckBox, useFontLineCharactersButton)
+#: widgets/EditProfileAppearancePage.ui:188
+#, kde-format
+msgctxt ""
+"Characters for drawing lines for a frame or box in TUI programs. Not a row "
+"of characters."
+msgid "Use the selected font for line characters instead of the builtin code"
+msgstr "Koristi izabrani font za linijske znakove umesto ugrađenog koda"
+
+# skip-rule: t-line
+#. i18n: ectx: property (text), widget (QCheckBox, useFontLineCharactersButton)
+#: widgets/EditProfileAppearancePage.ui:191
+#, kde-format
+msgctxt ""
+"Characters for drawing lines for a frame or box in TUI programs. Not a row "
+"of characters."
+msgid "Use line characters contained in font"
+msgstr "Koristi linijske znakove iz fonta"
+
+# skip-rule: t-line
+#. i18n: ectx: property (toolTip), widget (QCheckBox, useFontBrailleCharactersButton)
+#: widgets/EditProfileAppearancePage.ui:198
+#, kde-format
+msgid ""
+"Use the selected font for unicode Braille characters instead of the builtin "
+"code"
+msgstr "Koristi izabrani font za Unicode Brajeve znakove umesto ugrađenog koda"
+
+# skip-rule: t-line
+#. i18n: ectx: property (text), widget (QCheckBox, useFontBrailleCharactersButton)
+#: widgets/EditProfileAppearancePage.ui:201
+#, kde-format
+msgid "Use unicode Braille characters contained in font"
+msgstr "Koristi Unicode Brajeve znakove iz fonta"
+
+# >> @title:group
+#. i18n: ectx: attribute (title), widget (QWidget, cursorTab)
+#: widgets/EditProfileAppearancePage.ui:209
+#, kde-format
+msgid "Cursor"
+msgstr "Kursor"
+
+#. i18n: ectx: property (text), widget (QLabel, label_8)
+#: widgets/EditProfileAppearancePage.ui:245
+#, kde-format
+msgid "Shape:"
+msgstr "Oblik:"
+
+#. i18n: ectx: property (text), widget (QRadioButton, cursorShapeBlock)
+#: widgets/EditProfileAppearancePage.ui:257
+#, kde-format
+msgctxt "A solid rectangular"
+msgid "Block"
+msgstr "Blok"
+
+#. i18n: ectx: property (text), widget (QRadioButton, cursorShapeIBeam)
+#: widgets/EditProfileAppearancePage.ui:267
+#, kde-format
+msgctxt "A vertical line on the left edge"
+msgid "I-Beam"
+msgstr "Uspravna crta"
+
+#. i18n: ectx: property (text), widget (QRadioButton, cursorShapeUnderline)
+#: widgets/EditProfileAppearancePage.ui:277
+#, kde-format
+msgctxt "A hortizonal line on the bottom edge"
+msgid "Underline"
+msgstr "Podvlaka"
+
+# >! @title:column
+#. i18n: ectx: property (text), widget (QLabel, label_3)
+#: widgets/EditProfileAppearancePage.ui:295
+#, kde-format
+msgctxt "Cursor color options"
+msgid "Color:"
+msgstr "Boja:"
+
+#. i18n: ectx: property (toolTip), widget (QRadioButton, autoCursorColorButton)
+#: widgets/EditProfileAppearancePage.ui:313
+#, kde-format
+msgid "Set the cursor to match the color of the character underneath it."
+msgstr "Zadaje kursoru da menja boju prema znaku koji je pod njim."
+
+# >> @option:radio Cursor options
+#. i18n: ectx: property (text), widget (QRadioButton, autoCursorColorButton)
+#: widgets/EditProfileAppearancePage.ui:316
+#, kde-format
+msgid "Match current character"
+msgstr "Prema tekućem znaku"
+
+#. i18n: ectx: property (toolTip), widget (QRadioButton, customCursorColorButton)
+#: widgets/EditProfileAppearancePage.ui:332
+#, kde-format
+msgid "Use a custom, fixed color for the cursor"
+msgstr "Koristi posebnu, fiksnu boju za kursor"
+
+# >> @option:radio Cursor options
+#. i18n: ectx: property (text), widget (QRadioButton, customCursorColorButton)
+#: widgets/EditProfileAppearancePage.ui:335
+#, kde-format
+msgid "Custom cursor color"
+msgstr "Posebna boja kursora"
+
+# >> @title:group
+#. i18n: ectx: property (text), widget (QLabel, customCursorColorLabel)
+#: widgets/EditProfileAppearancePage.ui:366
+#, kde-format
+msgid "Cursor:"
+msgstr "Kursor:"
+
+#. i18n: ectx: property (toolTip), widget (KColorButton, customColorSelectButton)
+#: widgets/EditProfileAppearancePage.ui:379
+#, kde-format
+msgid "Select the color used to draw the cursor"
+msgstr "Izaberite boju za iscrtavanje kursora"
+
+# >! Add a trailing space, slider range text looks stuck to the label.
+#. i18n: ectx: property (text), widget (QLabel, customCursorTextColorLabel)
+#: widgets/EditProfileAppearancePage.ui:399
+#, kde-format
+msgid "Text:"
+msgstr "Tekst:"
+
+#. i18n: ectx: property (toolTip), widget (KColorButton, customTextColorSelectButton)
+#: widgets/EditProfileAppearancePage.ui:412
+#, kde-format
+msgid "Select the color used to draw the character underneath the cursor"
+msgstr "Izaberite boju za iscrtavanje znaka ispod kursora"
+
+#. i18n: ectx: property (text), widget (QLabel, label_2)
+#: widgets/EditProfileAppearancePage.ui:423
+#, kde-format
+msgid "Blinking:"
+msgstr "Treptanje:"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, enableBlinkingCursorButton)
+#: widgets/EditProfileAppearancePage.ui:439
+#, kde-format
+msgid "Make the cursor blink regularly"
+msgstr "Kursor koji stalno trepće"
+
+#. i18n: ectx: property (text), widget (QCheckBox, enableBlinkingCursorButton)
+#. i18n: ectx: property (text), widget (QCheckBox, enableAnimatingCursorButton)
+#. i18n: ectx: property (text), widget (QCheckBox, alignToCenterButton)
+#: widgets/EditProfileAppearancePage.ui:442
+#: widgets/EditProfileAppearancePage.ui:468
+#: widgets/EditProfileAppearancePage.ui:546
+#, kde-format
+msgid "Enabled"
+msgstr "Uključeno"
+
+# >> @action:inmenu
+#. i18n: ectx: property (text), widget (QLabel, label_12)
+#: widgets/EditProfileAppearancePage.ui:449
+#, kde-format
+msgid "Animation:"
+msgstr "Animacija:"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, enableAnimatingCursorButton)
+#: widgets/EditProfileAppearancePage.ui:465
+#, kde-format
+msgid "Make the cursor animate smoothly"
+msgstr "Glatko animiranje kursora"
+
+#. i18n: ectx: attribute (title), widget (QWidget, tab_2)
+#. i18n: ectx: attribute (title), widget (QWidget, miscTab)
+#: widgets/EditProfileAppearancePage.ui:510 widgets/EditProfileMousePage.ui:346
+#, kde-format
+msgctxt "Items that do not fit in other categories"
+msgid "Miscellaneous"
+msgstr "Razno"
+
+#. i18n: ectx: property (title), widget (QGroupBox, contentsGroup)
+#: widgets/EditProfileAppearancePage.ui:521
+#, kde-format
+msgctxt "@title:group"
+msgid "Terminal contents"
+msgstr "Sadržaj terminala"
+
+#. i18n: ectx: property (text), widget (QLabel, lineSpacingLabel)
+#: widgets/EditProfileAppearancePage.ui:533
+#, kde-format
+msgid "Line spacing:"
+msgstr "Prored:"
+
+#. i18n: ectx: property (text), widget (QLabel, label_4)
+#: widgets/EditProfileAppearancePage.ui:559
+#, kde-format
+msgid "Margins:"
+msgstr "Margine:"
+
+#. i18n: ectx: property (suffix), widget (QSpinBox, marginsSpinner)
+#. i18n: ectx: property (suffix), widget (QSpinBox, lineSpacingSpinner)
+#. i18n: ectx: property (suffix), widget (QSpinBox, badgeFontSizeSpinner)
+#: widgets/EditProfileAppearancePage.ui:577
+#: widgets/EditProfileAppearancePage.ui:613
+#: widgets/EditProfileAppearancePage.ui:1302
+#, kde-format
+msgctxt "(pixels) visual size unit"
+msgid " px"
+msgstr " piks."
+
+#. i18n: ectx: property (toolTip), widget (QSpinBox, lineSpacingSpinner)
+#: widgets/EditProfileAppearancePage.ui:610
+#, kde-format
+msgid "The number of pixels between two lines"
+msgstr "Broj piksela između dva reda."
+
+#. i18n: ectx: property (text), widget (QLabel, label_5)
+#: widgets/EditProfileAppearancePage.ui:647
+#, kde-format
+msgid "Align to center:"
+msgstr "Poravnanje po sredini:"
+
+#. i18n: ectx: property (text), widget (QLabel, label)
+#: widgets/EditProfileAppearancePage.ui:681
+#, kde-format
+msgid "Window:"
+msgstr "Prozor:"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, showTerminalSizeHintButton)
+#: widgets/EditProfileAppearancePage.ui:690
+#, kde-format
+msgid ""
+"Show terminal size in columns and lines in the center of window after "
+"resizing"
+msgstr ""
+"Prikaži veličinu terminala u kolonama i redovima u centru prozora posle "
+"promene veličine"
+
+#. i18n: ectx: property (text), widget (QCheckBox, showTerminalSizeHintButton)
+#: widgets/EditProfileAppearancePage.ui:693
+#, kde-format
+msgid "Show hint for terminal size after resizing"
+msgstr "Nagoveštaj o veličini terminala po promeni veličine"
+
+#. i18n: ectx: property (text), widget (QCheckBox, displayVerticalLine)
+#: widgets/EditProfileAppearancePage.ui:702
+#, kde-format
+msgid "Display Vertical line at column:"
+msgstr "Prikaži uspravnu liniju u koloni:"
+
+#. i18n: ectx: property (text), widget (QLabel, label_10)
+#: widgets/EditProfileAppearancePage.ui:733
+#, kde-format
+msgid "Inactive Terminals:"
+msgstr "Neaktivni terminali:"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, dimWhenInactiveCheckbox)
+#: widgets/EditProfileAppearancePage.ui:745
+#, kde-format
+msgid "Indicate whether the window is active by dimming the colors"
+msgstr "Zatamnjivanjem boja pokazuje da li je prozor aktivan"
+
+#. i18n: ectx: property (text), widget (QCheckBox, dimWhenInactiveCheckbox)
+#: widgets/EditProfileAppearancePage.ui:748
+#, kde-format
+msgid "Darken"
+msgstr "Zatamni"
+
+#. i18n: ectx: property (text), widget (QLabel, dimLabel)
+#: widgets/EditProfileAppearancePage.ui:757
+#, kde-format
+msgid "Darkening strength:"
+msgstr "Jačina zatamnjivanja:"
+
+# >> @item:inlistbox Tab bar position
+#. i18n: ectx: property (text), widget (QLabel, label_11)
+#: widgets/EditProfileAppearancePage.ui:784
+#, kde-format
+msgid "Active Terminals:"
+msgstr "Aktivni terminali:"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, borderWhenActiveCheckbox)
+#: widgets/EditProfileAppearancePage.ui:796
+#, kde-format
+msgid "Indicate whether the window is active by drawing a border"
+msgstr "Iscrtavanjem ivice pokazuje da li je prozor aktivan"
+
+#. i18n: ectx: property (text), widget (QCheckBox, borderWhenActiveCheckbox)
+#: widgets/EditProfileAppearancePage.ui:799
+#, kde-format
+msgid "Border"
+msgstr "Ivica"
+
+# >! @title:column
+#. i18n: ectx: property (text), widget (QLabel, borderLabel)
+#: widgets/EditProfileAppearancePage.ui:814
+#, kde-format
+msgctxt "Border color options"
+msgid "Color:"
+msgstr "Boja:"
+
+#. i18n: ectx: property (toolTip), widget (KColorButton, focusBorderColor)
+#: widgets/EditProfileAppearancePage.ui:830
+#, kde-format
+msgid "Select the color used to draw the border"
+msgstr "Izaberite boju za iscrtavanje ivice"
+
+#. i18n: ectx: property (text), widget (QCheckBox, invertSelectionColorsCheckbox)
+#: widgets/EditProfileAppearancePage.ui:854
+#, kde-format
+msgid "Always invert the colors of selected text"
+msgstr "Uvek izvrni boje izabranog teksta"
+
+#. i18n: ectx: property (toolTip), widget (QWidget, CTLtab)
+#: widgets/EditProfileAppearancePage.ui:882
+#, kde-format
+msgid "<html><head/><body><p>Complex Text Layout</p></body></html>"
+msgstr "<html><head/><body><p>Složeni raspored teksta</p></body></html>"
+
+#. i18n: ectx: attribute (title), widget (QWidget, CTLtab)
+#: widgets/EditProfileAppearancePage.ui:885
+#, kde-format
+msgid "Complex Text Layout"
+msgstr "Složeni raspored teksta"
+
+#. i18n: ectx: property (text), widget (QLabel, charactersLabel)
+#: widgets/EditProfileAppearancePage.ui:909
+#, kde-format
+msgid "Characters:"
+msgstr "Znakovi:"
+
+# >> @option:check
+#. i18n: ectx: property (toolTip), widget (QCheckBox, wordMode)
+#: widgets/EditProfileAppearancePage.ui:924
+#, kde-format
+msgid "Enable word mode text rendering"
+msgstr "Uključi renderovanje teksta u režimu reči"
+
+#. i18n: ectx: property (text), widget (QCheckBox, wordMode)
+#: widgets/EditProfileAppearancePage.ui:927
+#, kde-format
+msgid "Word mode"
+msgstr "Režim reči"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, wordModeAttr)
+#: widgets/EditProfileAppearancePage.ui:940
+#, kde-format
+msgid ""
+"Ignore attribute changes mid-word (otherwise, attribute changes break word "
+"when rendering)"
+msgstr ""
+"Zanemari izmene atributa usred reči (inače izmene atributa prekidaju reč pri "
+"renderovanju)"
+
+#. i18n: ectx: property (text), widget (QCheckBox, wordModeAttr)
+#: widgets/EditProfileAppearancePage.ui:943
+#, kde-format
+msgid "Use the same attributes for whole word"
+msgstr "Koristi iste atribute za celu reč"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, wordModeAscii)
+#: widgets/EditProfileAppearancePage.ui:956
+#, kde-format
+msgid "Render words of ASCII characters together"
+msgstr "Renderuj zajedno reči sastavljene od ASCII znakova"
+
+#. i18n: ectx: property (text), widget (QCheckBox, wordModeAscii)
+#: widgets/EditProfileAppearancePage.ui:959
+#, kde-format
+msgid "ASCII characters "
+msgstr "ASCII znakovi "
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, wordModeCoding)
+#: widgets/EditProfileAppearancePage.ui:972
+#, kde-format
+msgid ""
+"Render words made of characters that usually appear in coding ligatures "
+"together."
+msgstr ""
+"Renderuj zajedno reči sastavljene od znakova koji se obično javljaju u "
+"programerskim ligaturama."
+
+# >> @option:radio Cursor options
+#. i18n: ectx: property (text), widget (QCheckBox, wordModeCoding)
+#: widgets/EditProfileAppearancePage.ui:975
+#, kde-format
+msgid "Coding ligatures characters"
+msgstr "Znakovi programerskih ligatura"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, wordModeBrahmic)
+#: widgets/EditProfileAppearancePage.ui:988
+#, kde-format
+msgid "Render words of Brahmic scripts characters together"
+msgstr "Renderuj zajedno reči sastavljene od znakova brahmijskih pisama"
+
+# >> @option:radio Cursor options
+#. i18n: ectx: property (text), widget (QCheckBox, wordModeBrahmic)
+#: widgets/EditProfileAppearancePage.ui:991
+#, kde-format
+msgid "Brahmic scripts characters"
+msgstr "Znakovi brahmijskih pisama"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, fontHinting)
+#: widgets/EditProfileAppearancePage.ui:1004
+#, kde-format
+msgid ""
+"Apply hinting to glyphs when rendering, which may improve the legibility of "
+"certain fonts with some displays"
+msgstr ""
+"Primeni navođenje na glifove pri renderovanju, što može poboljšati "
+"čitljivost nekih fontova na pojedinim ekranima"
+
+#. i18n: ectx: property (text), widget (QCheckBox, fontHinting)
+#: widgets/EditProfileAppearancePage.ui:1007
+#, kde-format
+msgid "Font hinting"
+msgstr "Navođenje fonta"
+
+#. i18n: ectx: property (text), widget (QLabel, label_17)
+#: widgets/EditProfileAppearancePage.ui:1022
+#, kde-format
+msgid "Emoji Font:"
+msgstr "Font za emodžije:"
+
+#. i18n: ectx: property (text), widget (QLabel, renderingLabel)
+#: widgets/EditProfileAppearancePage.ui:1048
+#, kde-format
+msgid "Rendering:"
+msgstr "Renderovanje:"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, enableBidiRenderingButton)
+#: widgets/EditProfileAppearancePage.ui:1063
+#, kde-format
+msgid ""
+"Enable Bi-Directional display on terminals (valid for Arabic, Farsi or "
+"Hebrew only)"
+msgstr ""
+"Uključi dvosmerni prikaz u terminalima (samo za arapski, persijski i "
+"hebrejski)"
+
+# >> @option:check
+#. i18n: ectx: property (text), widget (QCheckBox, enableBidiRenderingButton)
+#: widgets/EditProfileAppearancePage.ui:1066
+#, kde-format
+msgid "Bi-Directional text rendering"
+msgstr "Dvosmerno renderovanje teksta"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, bidiLineLTR)
+#: widgets/EditProfileAppearancePage.ui:1079
+#, kde-format
+msgid "Lines are always LTR, rather than determined by first strong character"
+msgstr "Redovi su uvek sleva udesno, umesto da ih određuje prvi jaki znak"
+
+#. i18n: ectx: property (text), widget (QCheckBox, bidiLineLTR)
+#: widgets/EditProfileAppearancePage.ui:1082
+#, kde-format
+msgid "force LTR line direction"
+msgstr "Nametni smer reda sleva udesno"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, enableBidiTableDirOverrideButton)
+#: widgets/EditProfileAppearancePage.ui:1095
+#, kde-format
+msgid "Treat table drawing characters as strong LTR."
+msgstr "Smatraj znakove za crtanje tabela jakim znakovima sleva udesno."
+
+#. i18n: ectx: property (text), widget (QCheckBox, enableBidiTableDirOverrideButton)
+#: widgets/EditProfileAppearancePage.ui:1098
+#, kde-format
+msgid "Table characters BiDi mode override"
+msgstr "Potisni dvosmerni režim za znakove tabela"
+
+# >> @option:radio Cursor options
+#. i18n: ectx: property (toolTip), widget (QCheckBox, ignoreWcWidth)
+#: widgets/EditProfileAppearancePage.ui:1111
+#, kde-format
+msgid "Ignore wcwidth of problematic characters"
+msgstr "Zanemari wcwidth problematičnih znakova"
+
+#. i18n: ectx: property (text), widget (QCheckBox, ignoreWcWidth)
+#: widgets/EditProfileAppearancePage.ui:1114
+#, kde-format
+msgid "Override wcwidth"
+msgstr "Potisni wcwidth"
+
+#. i18n: ectx: property (toolTip), widget (QWidget, badgeTab)
+#: widgets/EditProfileAppearancePage.ui:1158
+#, kde-format
+msgid "<html><head/><body><p>Badge overlay options</p></body></html>"
+msgstr "<html><head/><body><p>Opcije sloja značke</p></body></html>"
+
+#. i18n: ectx: attribute (title), widget (QWidget, badgeTab)
+#. i18n: ectx: property (text), widget (QCheckBox, badgeEnabled)
+#: widgets/EditProfileAppearancePage.ui:1161
+#: widgets/EditProfileAppearancePage.ui:1425
+#, kde-format
+msgid "Badge Overlay"
+msgstr "Sloj značke"
+
+#. i18n: ectx: property (toolTip), widget (QLabel, badge_label_1)
+#. i18n: ectx: property (toolTip), widget (QLineEdit, badgeTextEdit)
+#: widgets/EditProfileAppearancePage.ui:1185
+#: widgets/EditProfileAppearancePage.ui:1208
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Default text of badge."
+msgstr "Podrazumevani tekst značke."
+
+#. i18n: ectx: property (text), widget (QLabel, badge_label_1)
+#: widgets/EditProfileAppearancePage.ui:1188
+#, kde-format
+msgid "Badge text:"
+msgstr "Tekst značke:"
+
+#. i18n: ectx: property (text), widget (QLabel, badgeVariablesHelpLabel)
+#: widgets/EditProfileAppearancePage.ui:1215
+#, kde-format
+msgid ""
+"<html><head/><body><p><small><b>Available variables:</b> \\(session.title), "
+"\\(session.name), \\(session.id), \\(session.directory), \\(session."
+"hostname), \\(session.process), \\(env.VARIABLE_NAME)</small></p></body></"
+"html>"
+msgstr ""
+"<html><head/><body><p><small><b>Dostupne promenljive:</b> \\(session.title), "
+"\\(session.name), \\(session.id), \\(session.directory), \\(session."
+"hostname), \\(session.process), \\(env.VARIABLE_NAME)</small></p></body></"
+"html>"
+
+#. i18n: ectx: property (text), widget (QLabel, badgeEscapeSequenceHelpLabel)
+#: widgets/EditProfileAppearancePage.ui:1234
+#, kde-format
+msgid ""
+"<html><head/><body><p><small><b>Badge configuration:</b><br/>Use profile "
+"settings on this page to configure badge text, color, font, text-only mode "
+"and transparency.</small></p></body></html>"
+msgstr ""
+"<html><head/><body><p><small><b>Postava značke:</b><br/>Postavkama profila "
+"na ovoj stranici podesite tekst, boju i font značke, režim samo teksta i "
+"providnost.</small></p></body></html>"
+
+#. i18n: ectx: property (toolTip), widget (QLabel, badge_label_2)
+#. i18n: ectx: property (toolTip), widget (QLineEdit, badgeFontEdit)
+#: widgets/EditProfileAppearancePage.ui:1255
+#: widgets/EditProfileAppearancePage.ui:1276
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Badge font family."
+msgstr "Porodica fonta značke."
+
+#. i18n: ectx: property (text), widget (QLabel, badge_label_2)
+#: widgets/EditProfileAppearancePage.ui:1258
+#, kde-format
+msgid "Badge font family:"
+msgstr "Porodica fonta značke:"
+
+#. i18n: ectx: property (text), widget (QLabel, badgeFontSizeLabel)
+#: widgets/EditProfileAppearancePage.ui:1289
+#, kde-format
+msgid "Badge font size:"
+msgstr "Veličina fonta značke:"
+
+# >! @title:column
+#. i18n: ectx: property (text), widget (QLabel, badgeColorLabel)
+#: widgets/EditProfileAppearancePage.ui:1318
+#, kde-format
+msgid "Badge color:"
+msgstr "Boja značke:"
+
+#. i18n: ectx: property (toolTip), widget (KColorButton, badgeColorSelectButton)
+#: widgets/EditProfileAppearancePage.ui:1333
+#, kde-format
+msgid "Select the color used to draw the badge"
+msgstr "Izaberite boju za iscrtavanje značke"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, badgeTextOnlyCheckBox)
+#: widgets/EditProfileAppearancePage.ui:1346
+#, kde-format
+msgid "Display badge as text only without background rectangle"
+msgstr "Prikaži značku samo kao tekst, bez pravougaonika pozadine"
+
+#. i18n: ectx: property (text), widget (QCheckBox, badgeTextOnlyCheckBox)
+#: widgets/EditProfileAppearancePage.ui:1349
+#, kde-format
+msgid "Text only (no background)"
+msgstr "Samo tekst (bez pozadine)"
+
+#. i18n: ectx: property (text), widget (QLabel, badgeTransparencyLabel)
+#: widgets/EditProfileAppearancePage.ui:1364
+#, kde-format
+msgid "Transparency:"
+msgstr "Providnost:"
+
+#. i18n: ectx: property (toolTip), widget (QSlider, badgeTransparencySlider)
+#: widgets/EditProfileAppearancePage.ui:1379
+#, kde-format
+msgid "Set badge transparency (0 = fully transparent, 255 = opaque)"
+msgstr "Podesi providnost značke (0 = potpuno providna, 255 = neprozirna)"
+
+#. i18n: ectx: property (text), widget (QLabel, badgeTransparencyValueLabel)
+#: widgets/EditProfileAppearancePage.ui:1404
+#, kde-format
+msgid "180"
+msgstr "180"
+
+# >> @option:check
+#. i18n: ectx: property (toolTip), widget (QCheckBox, badgeEnabled)
+#: widgets/EditProfileAppearancePage.ui:1422
+#, kde-format
+msgid "Enable badge overlay rendering"
+msgstr "Uključi renderovanje sloja značke"
+
+#: widgets/EditProfileDialog.cpp:73
+#, kde-format
+msgid "Edit Profile"
+msgstr "Uređivanje profila"
+
+#: widgets/EditProfileDialog.cpp:100
+#, kde-format
+msgctxt "@title:tab Generic, common options"
+msgid "General"
+msgstr "Opšte"
+
+#: widgets/EditProfileDialog.cpp:113
+#, kde-format
+msgid "Tabs"
+msgstr "Jezičci"
+
+#: widgets/EditProfileDialog.cpp:130
+#, kde-format
+msgid "Appearance"
+msgstr "Izgled"
+
+#: widgets/EditProfileDialog.cpp:148
+#, kde-format
+msgid "Scrolling"
+msgstr "Klizanje"
+
+#: widgets/EditProfileDialog.cpp:159
+#, kde-format
+msgid "Keyboard"
+msgstr "Tastatura"
+
+#: widgets/EditProfileDialog.cpp:160
+#, kde-format
+msgid "Key bindings"
+msgstr "Sveze tastera"
+
+#: widgets/EditProfileDialog.cpp:171
+#, kde-format
+msgid "Mouse"
+msgstr "Miš"
+
+#: widgets/EditProfileDialog.cpp:189
+#, kde-format
+msgctxt "@title:tab Complex options"
+msgid "Advanced"
+msgstr "Napredno"
+
+#: widgets/EditProfileDialog.cpp:297
+#, kde-kuit-format
+msgctxt "@info"
+msgid ""
+"Insufficient permissions to save settings to: <filename>%1</filename>.<nl/"
+">Either change the permissions of that file or set a different name to save "
+"the settings to a new profile."
+msgstr ""
+"Nemam dovoljno dozvola da sačuvam postavke u: <filename>%1</filename>.<nl/"
+">Ili izmenite dozvole tog fajla, ili zadajte drugo ime da biste postavke "
+"sačuvali u novi profil."
+
+#: widgets/EditProfileDialog.cpp:314
+#, kde-format
+msgctxt "@info"
+msgid "Profile Name was empty; please set a name to be able to save settings."
+msgstr ""
+"Ime profila je prazno; zadajte ime da biste mogli da sačuvate postavke."
+
+#: widgets/EditProfileDialog.cpp:322
+#, kde-format
+msgctxt "@info"
+msgid "A profile with the name \"%1\" already exists."
+msgstr "Profil sa imenom „%1“ već postoji."
+
+#: widgets/EditProfileDialog.cpp:352
+#, kde-format
+msgctxt "@info"
+msgid "Profile name exceeded maximum allowed length (%1)."
+msgstr "Ime profila je duže od najveće dozvoljene dužine (%1)."
+
+#: widgets/EditProfileDialog.cpp:390
+#, kde-format
+msgctxt "@info"
+msgid "The highlighted characters are invalid in profile names: %1."
+msgstr "Istaknuti znakovi nisu dozvoljeni u imenima profila: %1."
+
+# >> @title:window
+#: widgets/EditProfileDialog.cpp:426
+#, kde-format
+msgid "Editing profile: %2"
+msgid_plural "Editing %1 profiles: %2"
+msgstr[0] "Uređivanje %1 profila: %2"
+msgstr[1] "Uređivanje %1 profila: %2"
+msgstr[2] "Uređivanje %1 profila: %2"
+msgstr[3] "Uređivanje profila: %2"
+
+#: widgets/EditProfileDialog.cpp:430
+#, kde-format
+msgid "Create New Profile"
+msgstr "Stvaranje novog profila"
+
+# >> @title:window
+#: widgets/EditProfileDialog.cpp:433
+#, kde-format
+msgid "Edit Profile \"%1\""
+msgstr "Uređivanje profila „%1“"
+
+# >> @action:inmenu Copy Input To
+#: widgets/EditProfileDialog.cpp:535
+#, kde-format
+msgid "None"
+msgstr "nijedan"
+
+#: widgets/EditProfileDialog.cpp:554
+#, kde-format
+msgctxt "@item number of columns"
+msgid "%v column"
+msgid_plural "%v columns"
+msgstr[0] "%v kolona"
+msgstr[1] "%v kolone"
+msgstr[2] "%v kolona"
+msgstr[3] "%v kolona"
+
+#: widgets/EditProfileDialog.cpp:555
+#, kde-format
+msgctxt "@item number of rows"
+msgid "%v row"
+msgid_plural "%v rows"
+msgstr[0] "%v red"
+msgstr[1] "%v reda"
+msgstr[2] "%v redova"
+msgstr[3] "%v red"
+
+#: widgets/EditProfileDialog.cpp:567
+#, kde-format
+msgid "System Bell"
+msgstr "sistemsko zvono"
+
+#: widgets/EditProfileDialog.cpp:567
+#, kde-format
+msgid "System Notifications"
+msgstr "sistemska obaveštenja"
+
+#: widgets/EditProfileDialog.cpp:567
+#, kde-format
+msgid "Visual Bell"
+msgstr "vizuelno zvono"
+
+#: widgets/EditProfileDialog.cpp:567
+#, kde-format
+msgid "Ignore Bell Events"
+msgstr "zanemarivanje zvona"
+
+#: widgets/EditProfileDialog.cpp:576
+#, kde-format
+msgid "Default profile for new terminal sessions in %1"
+msgstr "Podrazumevani profil za nove terminalske sesije u programu %1"
+
+# >> @title:window
+#: widgets/EditProfileDialog.cpp:683
+#, kde-format
+msgid "Edit Environment"
+msgstr "Uređivanje okruženja"
+
+#: widgets/EditProfileDialog.cpp:684
+#, kde-format
+msgid "One environment variable per line"
+msgstr "Jedna promenljiva okruženja po redu"
+
+#: widgets/EditProfileDialog.cpp:717
+#, kde-format
+msgctxt "@item number of seconds"
+msgid "%v second"
+msgid_plural "%v seconds"
+msgstr[0] "%v sekunda"
+msgstr[1] "%v sekunde"
+msgstr[2] "%v sekundi"
+msgstr[3] "%v sekunda"
+
+# >> @title:window
+#: widgets/EditProfileDialog.cpp:847
+#, kde-format
+msgid "Select Initial Directory"
+msgstr "Izbor početne fascikle"
+
+#: widgets/EditProfileDialog.cpp:1001
+#, kde-format
+msgid "Get New..."
+msgstr "Dobavi novu..."
+
+#: widgets/EditProfileDialog.cpp:1422
+#, kde-format
+msgctxt "Default emoji font placeholder"
+msgid "System Default"
+msgstr "Sistemski podrazumevani"
+
+#: widgets/EditProfileDialog.cpp:1455
+#, kde-kuit-format
+msgctxt "@info"
+msgid "Scheme <resource>%1</resource> failed to load."
+msgstr "Šema <resource>%1</resource> ne može da se učita."
+
+#: widgets/EditProfileDialog.cpp:1637
+#, kde-format
+msgid ""
+"This color scheme uses a transparent background which does not appear to be "
+"supported on your desktop"
+msgstr "Ova šema boja ima providnu pozadinu, što površ izgleda da ne podržava"
+
+#: widgets/EditProfileDialog.cpp:1643
+#, kde-format
+msgid ""
+"Konsole was started before desktop effects were enabled. You need to restart "
+"Konsole to see transparent background."
+msgstr ""
+"Konsole je pokrenuta pre nego što su efekti površi bili uključeni. Morate je "
+"ponovo pokrenuti da biste dobili providnu pozadinu."
+
+#: widgets/EditProfileDialog.cpp:2055
+#, kde-format
+msgid "Default for file type"
+msgstr "podrazumevani za tip fajla"
+
+#: widgets/EditProfileDialog.cpp:2081
+#, kde-format
+msgid ""
+"The format is e.g. 'editorExec PATH:LINE:COLUMN'\n"
+"\n"
+"PATH    will be replaced by the path to the text file\n"
+"LINE    will be replaced by the line number\n"
+"COLUMN  (optional) will be replaced by the column number\n"
+"Note: you will need to replace 'PATH:LINE:COLUMN' by the actual\n"
+"syntax the editor you want to use supports; e.g.:\n"
+"gedit +LINE:COLUMN PATH\n"
+"\n"
+"If PATH or LINE aren't present in the command, this setting\n"
+"will be ignored and the file will be opened by the default text\n"
+"editor."
+msgstr ""
+"Format je npr. „editorExec PATH:LINE:COLUMN“\n"
+"\n"
+"PATH    zamenjuje se putanjom do tekstualnog fajla\n"
+"LINE    zamenjuje se brojem reda\n"
+"COLUMN  (opciono) zamenjuje se brojem kolone\n"
+"Napomena: „PATH:LINE:COLUMN“ treba da zamenite stvarnom\n"
+"sintaksom koju podržava željeni uređivač; npr.:\n"
+"gedit +LINE:COLUMN PATH\n"
+"\n"
+"Ako u naredbi nema PATH ili LINE, ova postavka\n"
+"se zanemaruje i fajl se otvara podrazumevanim uređivačem\n"
+"teksta."
+
+#: widgets/EditProfileDialog.cpp:2094
+#, kde-format
+msgid "Text Editor Custom Command"
+msgstr "Posebna naredba uređivača teksta"
+
+# >> @title:menu
+#. i18n: ectx: attribute (title), widget (QWidget, general)
+#: widgets/EditProfileGeneralPage.ui:42
+#, kde-format
+msgid "General Settings"
+msgstr "Opšte postavke"
+
+#. i18n: ectx: property (text), widget (QLabel, label_3)
+#: widgets/EditProfileGeneralPage.ui:85
+#, kde-format
+msgid "Command:"
+msgstr "Naredba:"
+
+#. i18n: ectx: property (toolTip), widget (QLineEdit, commandEdit)
+#: widgets/EditProfileGeneralPage.ui:98
+#, kde-format
+msgid ""
+"The command to execute when new terminal sessions are created using this "
+"profile"
+msgstr ""
+"Naredba koja se izvršava kada se otvori nova terminalska sesija sa ovim "
+"profilom"
+
+#. i18n: ectx: property (placeholderText), widget (QLineEdit, commandEdit)
+#: widgets/EditProfileGeneralPage.ui:104
+#, kde-format
+msgid "/bin/sh"
+msgstr "/bin/sh"
+
+#. i18n: ectx: property (text), widget (QLabel, label_9)
+#: widgets/EditProfileGeneralPage.ui:117
+#, kde-format
+msgid "I&nitial directory:"
+msgstr "&Početna fascikla:"
+
+#. i18n: ectx: property (toolTip), widget (QLineEdit, initialDirEdit)
+#: widgets/EditProfileGeneralPage.ui:134
+#, kde-format
+msgid ""
+"The initial working directory for new terminal sessions using this profile"
+msgstr "Početna radna fascikla za nove terminalske sesije pod ovim profilom"
+
+#. i18n: ectx: property (placeholderText), widget (QLineEdit, initialDirEdit)
+#: widgets/EditProfileGeneralPage.ui:140
+#, kde-format
+msgid "/home/username"
+msgstr "/home/username"
+
+#. i18n: ectx: property (toolTip), widget (QToolButton, dirSelectButton)
+#: widgets/EditProfileGeneralPage.ui:147
+#, kde-format
+msgid "Choose the initial directory"
+msgstr "Izaberite početnu fasciklu."
+
+# >> @option:check
+#. i18n: ectx: property (text), widget (QCheckBox, startInSameDirButton)
+#: widgets/EditProfileGeneralPage.ui:159
+#, kde-format
+msgid "Start in same directory as current session"
+msgstr "Počni u fascikli tekuće sesije"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, inheritContainerButton)
+#: widgets/EditProfileGeneralPage.ui:166
+#, kde-format
+msgid ""
+"When opening a new tab or split, automatically enter the same container "
+"(Toolbox, Distrobox) as the current session"
+msgstr ""
+"Pri otvaranju novog jezička ili podeljenog prikaza automatski se ulazi u "
+"isti kontejner (Toolbox, Distrobox) u kom je tekuća sesija"
+
+# >> @option:check
+#. i18n: ectx: property (text), widget (QCheckBox, inheritContainerButton)
+#: widgets/EditProfileGeneralPage.ui:169
+#, kde-format
+msgid "Enter same container as current session"
+msgstr "Uđi u isti kontejner kao tekuća sesija"
+
+#. i18n: ectx: property (text), widget (QLabel, containerLabel)
+#: widgets/EditProfileGeneralPage.ui:184
+#, kde-format
+msgid "Always start in container:"
+msgstr "Uvek pokreći u kontejneru:"
+
+#. i18n: ectx: property (toolTip), widget (QComboBox, containerCombo)
+#: widgets/EditProfileGeneralPage.ui:197
+#, kde-format
+msgid ""
+"Always start new sessions using this profile inside the selected container"
+msgstr "Nove sesije sa ovim profilom uvek se pokreću u izabranom kontejneru"
+
+#. i18n: ectx: property (text), widget (QLabel, label_4)
+#: widgets/EditProfileGeneralPage.ui:210
+#, kde-format
+msgid "Environment:"
+msgstr "Okruženje:"
+
+#. i18n: ectx: property (toolTip), widget (QPushButton, environmentEditButton)
+#: widgets/EditProfileGeneralPage.ui:228
+#, kde-format
+msgid "Edit the list of environment variables and associated values"
+msgstr "Uredi spisak promenljivih okruženja i pridruženih vrednosti"
+
+#. i18n: ectx: property (text), widget (QLabel, label_5)
+#: widgets/EditProfileGeneralPage.ui:259
+#, kde-format
+msgid "Initial terminal si&ze:"
+msgstr "Početna &veličina terminala:"
+
+#. i18n: ectx: property (text), widget (QLabel, useCurrentWindowSizeNote)
+#: widgets/EditProfileGeneralPage.ui:336
+#, kde-format
+msgctxt "@info"
+msgid ""
+"<html><head/><body><p><span style=\" font-style:italic;\">Settings → "
+"Configure Konsole → General → Remember window size</span> must be disabled "
+"for these entries to work.</p></body></html>"
+msgstr ""
+"<html><head/><body><p>Da bi ove stavke radile, opcija <span style=\" font-"
+"style:italic;\">Podešavanje→Podesi Konsolu…→Opšte→Zapamti veličinu prozora</"
+"span> mora biti isključena.</p></body></html>"
+
+#. i18n: ectx: property (text), widget (QLabel, terminalBellLabel)
+#: widgets/EditProfileGeneralPage.ui:354
+#, kde-format
+msgid "&Terminal bell mode:"
+msgstr "Režim zvona &terminala:"
+
+#. i18n: ectx: property (toolTip), widget (QPushButton, iconSelectButton)
+#: widgets/EditProfileGeneralPage.ui:389
+#, kde-format
+msgid "Select the icon displayed on tabs using this profile"
+msgstr "Izaberite ikonicu na jezičcima koji koriste ovaj profil"
+
+#. i18n: ectx: property (toolTip), widget (QLineEdit, profileNameEdit)
+#: widgets/EditProfileGeneralPage.ui:407
+#, kde-format
+msgid "A descriptive name for the profile"
+msgstr "Opisno ime profila"
+
+#. i18n: ectx: property (placeholderText), widget (QLineEdit, profileNameEdit)
+#: widgets/EditProfileGeneralPage.ui:410
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Profile name"
+msgstr "Ime profila"
+
+#. i18n: ectx: property (text), widget (QCheckBox, setAsDefaultButton)
+#: widgets/EditProfileGeneralPage.ui:417
+#, kde-format
+msgid "Default Profile"
+msgstr "Podrazumevani profil"
+
+#. i18n: ectx: attribute (title), widget (QWidget, semantic)
+#: widgets/EditProfileGeneralPage.ui:461
+#, kde-format
+msgid "Semantic Integration"
+msgstr "Semantičko uklapanje"
+
+#. i18n: ectx: property (text), widget (QCheckBox, semanticUpDown)
+#: widgets/EditProfileGeneralPage.ui:491
+#, kde-format
+msgid "Up/Down Arrows emulation"
+msgstr "Emulacija strelica gore/dole"
+
+#. i18n: ectx: property (text), widget (QCheckBox, semanticInputClick)
+#: widgets/EditProfileGeneralPage.ui:498
+#, kde-format
+msgid "Mouse click in input line moves cursor"
+msgstr "Klik mišem u ulaznoj liniji pomera kursor"
+
+#. i18n: ectx: property (text), widget (QLabel, label_8)
+#: widgets/EditProfileGeneralPage.ui:513
+#, kde-format
+msgid "Semantic hints:"
+msgstr "Semantički nagoveštaji:"
+
+#. i18n: ectx: property (text), widget (QRadioButton, semanticHintsNever)
+#. i18n: ectx: property (text), widget (QRadioButton, errorBarsNever)
+#. i18n: ectx: property (text), widget (QRadioButton, errorBackgroundNever)
+#. i18n: ectx: property (text), widget (QRadioButton, alternatingBarsNever)
+#. i18n: ectx: property (text), widget (QRadioButton, alternatingBackgroundNever)
+#: widgets/EditProfileGeneralPage.ui:525 widgets/EditProfileGeneralPage.ui:575
+#: widgets/EditProfileGeneralPage.ui:625 widgets/EditProfileGeneralPage.ui:675
+#: widgets/EditProfileGeneralPage.ui:725
+#, kde-format
+msgctxt "Never"
+msgid "Never"
+msgstr "Nikad"
+
+#. i18n: ectx: property (text), widget (QRadioButton, semanticHintsURL)
+#. i18n: ectx: property (text), widget (QRadioButton, errorBarsURL)
+#. i18n: ectx: property (text), widget (QRadioButton, errorBackgroundURL)
+#. i18n: ectx: property (text), widget (QRadioButton, alternatingBarsURL)
+#. i18n: ectx: property (text), widget (QRadioButton, alternatingBackgroundURL)
+#: widgets/EditProfileGeneralPage.ui:535 widgets/EditProfileGeneralPage.ui:585
+#: widgets/EditProfileGeneralPage.ui:635 widgets/EditProfileGeneralPage.ui:685
+#: widgets/EditProfileGeneralPage.ui:735
+#, kde-format
+msgctxt "When showing URL hints"
+msgid "When URL hints show"
+msgstr "Uz nagoveštaje URL‑ova"
+
+#. i18n: ectx: property (text), widget (QRadioButton, semanticHintsAlways)
+#. i18n: ectx: property (text), widget (QRadioButton, errorBarsAlways)
+#. i18n: ectx: property (text), widget (QRadioButton, errorBackgroundAlways)
+#. i18n: ectx: property (text), widget (QRadioButton, alternatingBarsAlways)
+#. i18n: ectx: property (text), widget (QRadioButton, alternatingBackgroundAlways)
+#: widgets/EditProfileGeneralPage.ui:545 widgets/EditProfileGeneralPage.ui:595
+#: widgets/EditProfileGeneralPage.ui:645 widgets/EditProfileGeneralPage.ui:695
+#: widgets/EditProfileGeneralPage.ui:745
+#, kde-format
+msgctxt "Always"
+msgid "Always"
+msgstr "Uvek"
+
+#. i18n: ectx: property (text), widget (QLabel, label_20)
+#: widgets/EditProfileGeneralPage.ui:563
+#, kde-format
+msgid "Red error bars:"
+msgstr "Crvene trake grešaka:"
+
+#. i18n: ectx: property (text), widget (QLabel, label_30)
+#: widgets/EditProfileGeneralPage.ui:613
+#, kde-format
+msgid "Red error background:"
+msgstr "Crvena pozadina grešaka:"
+
+#. i18n: ectx: property (text), widget (QLabel, label_40)
+#: widgets/EditProfileGeneralPage.ui:663
+#, kde-format
+msgid "Alternating bars:"
+msgstr "Naizmenične trake:"
+
+#. i18n: ectx: property (text), widget (QLabel, label_50)
+#: widgets/EditProfileGeneralPage.ui:713
+#, kde-format
+msgid "Alternating background:"
+msgstr "Naizmenična pozadina:"
+
+#. i18n: ectx: property (text), widget (QLabel, note)
+#: widgets/EditProfileKeyboardPage.ui:17
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Key bindings control how combinations of keystrokes in the terminal window "
+"are converted into the stream of characters that is then sent to the current "
+"terminal program. For more information on how to customize the key bindings "
+"check the Konsole Handbook."
+msgstr ""
+"Sveze tastera određuju kombinacije tastera koje kad se pritisnu šalju "
+"terminalu, odnosno programu koji se izvršava u njemu, zadati niz znakova. "
+"Pogledajte priručnik Konsole za više detalja o prilagođavanju sveza tastera."
+
+#. i18n: ectx: property (toolTip), widget (QPushButton, newKeyBindingsButton)
+#: widgets/EditProfileKeyboardPage.ui:60
+#, kde-format
+msgid "Create a new key bindings scheme based upon the selected bindings"
+msgstr "Napravi novu šemu sveza tastera na osnovu izabranih sveza"
+
+#. i18n: ectx: property (text), widget (QPushButton, newKeyBindingsButton)
+#: widgets/EditProfileKeyboardPage.ui:63
+#, kde-format
+msgctxt "@action:button Create an alternate key binding"
+msgid "New..."
+msgstr "Nove..."
+
+#. i18n: ectx: property (toolTip), widget (QPushButton, editKeyBindingsButton)
+#: widgets/EditProfileKeyboardPage.ui:70
+#, kde-format
+msgid "Edit the selected key bindings scheme"
+msgstr "Uredi izabranu šemu sveza tastera"
+
+#. i18n: ectx: property (toolTip), widget (QPushButton, removeKeyBindingsButton)
+#: widgets/EditProfileKeyboardPage.ui:80
+#, kde-format
+msgid "Delete the selected key bindings scheme"
+msgstr "Obriši izabranu šemu sveza tastera"
+
+# rewrite-msgid: /Reset/Set/
+#. i18n: ectx: property (toolTip), widget (QPushButton, resetKeyBindingsButton)
+#: widgets/EditProfileKeyboardPage.ui:90
+#, kde-format
+msgid "Reset the selected key bindings scheme to its default values"
+msgstr "Resetuj izabranu šemu sveza tastera na podrazumevane vrednosti"
+
+#. i18n: ectx: attribute (title), widget (QWidget, tab)
+#: widgets/EditProfileMousePage.ui:36
+#, kde-format
+msgid "Text interaction"
+msgstr "Rad sa tekstom"
+
+#. i18n: ectx: property (toolTip), widget (QLabel, label_11)
+#. i18n: ectx: property (toolTip), widget (QLineEdit, wordCharacterEdit)
+#: widgets/EditProfileMousePage.ui:53 widgets/EditProfileMousePage.ui:74
+#, kde-format
+msgctxt "@info:tooltip"
+msgid ""
+"Characters which are considered part of a word when double-clicking to "
+"select whole words in the terminal."
+msgstr ""
+"Znakovi koji se smatraju delom reči kada se one biraju dvokliktanjem po "
+"tekstu u terminalu."
+
+#. i18n: ectx: property (text), widget (QLabel, label_11)
+#: widgets/EditProfileMousePage.ui:56
+#, kde-format
+msgid "Word characters:"
+msgstr "Znakovi reči:"
+
+#. i18n: ectx: property (text), widget (QLabel, label_17)
+#: widgets/EditProfileMousePage.ui:97
+#, kde-format
+msgid "Triple-click selects:"
+msgstr "Izbor troklikom:"
+
+#. i18n: ectx: property (text), widget (QRadioButton, tripleClickSelectsTheWholeLine)
+#: widgets/EditProfileMousePage.ui:109
+#, kde-format
+msgid "&The whole line"
+msgstr "&Ceo red"
+
+#. i18n: ectx: property (text), widget (QRadioButton, tripleClickSelectsFromMousePosition)
+#: widgets/EditProfileMousePage.ui:119
+#, kde-format
+msgid "From mouse position to the end of &line"
+msgstr "Od položaja miša do kraja &reda"
+
+#. i18n: ectx: property (text), widget (QLabel, label_13)
+#: widgets/EditProfileMousePage.ui:147
+#, kde-format
+msgid "Middle-click pastes:"
+msgstr "Srednji klik nalepljuje:"
+
+#. i18n: ectx: property (text), widget (QRadioButton, pasteFromClipboardButton)
+#: widgets/EditProfileMousePage.ui:159
+#, kde-format
+msgid "From clipboard"
+msgstr "Iz klipborda"
+
+#. i18n: ectx: property (text), widget (QRadioButton, pasteFromX11SelectionButton)
+#: widgets/EditProfileMousePage.ui:169
+#, kde-format
+msgid "From selection"
+msgstr "Iz izbora"
+
+#. i18n: ectx: property (text), widget (QLabel, rightClickPasteLabel)
+#: widgets/EditProfileMousePage.ui:197
+#, kde-format
+msgid "Right-click:"
+msgstr "Desni klik:"
+
+#. i18n: ectx: property (toolTip), widget (QRadioButton, rightClickPasteDisabledButton)
+#: widgets/EditProfileMousePage.ui:209
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Right-click shows context menu"
+msgstr "Desni klik prikazuje kontekstni meni"
+
+#. i18n: ectx: property (text), widget (QRadioButton, rightClickPasteDisabledButton)
+#: widgets/EditProfileMousePage.ui:212
+#, kde-format
+msgid "Opens context menu"
+msgstr "Otvara kontekstni meni"
+
+#. i18n: ectx: property (toolTip), widget (QRadioButton, rightClickPasteFromClipboardButton)
+#. i18n: ectx: property (toolTip), widget (QRadioButton, rightClickPasteFromX11SelectionButton)
+#: widgets/EditProfileMousePage.ui:222 widgets/EditProfileMousePage.ui:235
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Control+right-click shows context menu"
+msgstr "Ctrl+desni klik prikazuje kontekstni meni"
+
+#. i18n: ectx: property (text), widget (QRadioButton, rightClickPasteFromClipboardButton)
+#: widgets/EditProfileMousePage.ui:225
+#, kde-format
+msgid "Pastes from clipboard"
+msgstr "Nalepljuje iz klipborda"
+
+#. i18n: ectx: property (text), widget (QRadioButton, rightClickPasteFromX11SelectionButton)
+#: widgets/EditProfileMousePage.ui:238
+#, kde-format
+msgid "Pastes from selection"
+msgstr "Nalepljuje iz izbora"
+
+#. i18n: ectx: property (text), widget (QLabel, label)
+#: widgets/EditProfileMousePage.ui:266
+#, kde-format
+msgid "Copy options:"
+msgstr "Opcije kopiranja:"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, copyTextToClipboardButton)
+#: widgets/EditProfileMousePage.ui:278
+#, kde-format
+msgid "Automatically copy selected text into clipboard"
+msgstr "Automatski kopiraj izabrani tekst u klipbord"
+
+#. i18n: ectx: property (text), widget (QCheckBox, copyTextToClipboardButton)
+#: widgets/EditProfileMousePage.ui:281
+#, kde-format
+msgid "Copy on select"
+msgstr "Kopiraj pri izboru"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, copyTextAsHTMLButton)
+#: widgets/EditProfileMousePage.ui:288
+#, kde-format
+msgid "Copy text as HTML (including formatting, font faces, colors... etc)"
+msgstr "Kopiraj tekst kao HTML (sa formatiranjem, fontovima, bojama, itd.)"
+
+#. i18n: ectx: property (text), widget (QCheckBox, copyTextAsHTMLButton)
+#: widgets/EditProfileMousePage.ui:291
+#, kde-format
+msgid "Copy text as HTML"
+msgstr "Kopiraj tekst kao HTML"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, trimLeadingSpacesButton)
+#: widgets/EditProfileMousePage.ui:298
+#, kde-format
+msgid "Trim leading spaces in selected text, useful in some instances"
+msgstr ""
+"Uklanja vodeće razmake u izabranom tekstu, što je korisno u nekim "
+"slučajevima."
+
+#. i18n: ectx: property (text), widget (QCheckBox, trimLeadingSpacesButton)
+#: widgets/EditProfileMousePage.ui:301
+#, kde-format
+msgid "Trim leading spaces"
+msgstr "Ukloni vodeće razmake"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, trimTrailingSpacesButton)
+#: widgets/EditProfileMousePage.ui:308
+#, kde-format
+msgid "Trim trailing spaces in selected text, useful in some instances"
+msgstr ""
+"Uklanja prateće razmake u izabranom tekstu, što je korisno u nekim "
+"slučajevima."
+
+#. i18n: ectx: property (text), widget (QCheckBox, trimTrailingSpacesButton)
+#: widgets/EditProfileMousePage.ui:311
+#, kde-format
+msgid "Trim trailing spaces"
+msgstr "Ukloni prateće razmake"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, clearSelectionButton)
+#: widgets/EditProfileMousePage.ui:318
+#, kde-format
+msgid "Clear selection after copying"
+msgstr "Očisti izbor posle kopiranja"
+
+#. i18n: ectx: property (text), widget (QCheckBox, clearSelectionButton)
+#: widgets/EditProfileMousePage.ui:321
+#, kde-format
+msgid "Clear selection"
+msgstr "Očisti izbor"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, underlineLinksButton)
+#: widgets/EditProfileMousePage.ui:360
+#, kde-format
+msgid ""
+"Text recognized as a link or an email address will be underlined when "
+"hovered by the mouse pointer."
+msgstr ""
+"Tekst prepoznat kao veza ili adresa e‑pošte biće podvučen kada se nad njim "
+"nađe pokazivač miša."
+
+#. i18n: ectx: property (text), widget (QCheckBox, underlineLinksButton)
+#: widgets/EditProfileMousePage.ui:363
+#, kde-format
+msgid "Underline links"
+msgstr "Podvlači veze"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, underlineFilesButton)
+#: widgets/EditProfileMousePage.ui:370
+#, kde-format
+msgid ""
+"Text recognized as a file will be underlined when hovered by the mouse "
+"pointer."
+msgstr ""
+"Tekst prepoznat kao fajl biće podvučen kada se nad njim nađe pokazivač miša."
+
+#. i18n: ectx: property (text), widget (QCheckBox, underlineFilesButton)
+#: widgets/EditProfileMousePage.ui:373
+#, kde-format
+msgid "Underline files"
+msgstr "Podvlači fajlove"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, openLinksByDirectClickButton)
+#: widgets/EditProfileMousePage.ui:386
+#, kde-format
+msgid ""
+"Text recognized as a file, link or an email address can be opened by direct "
+"mouse click."
+msgstr ""
+"Tekst prepoznat kao fajl, veza ili adresa e‑pošte može da se otvori "
+"neposrednim klikom mišem."
+
+# rewrite-msgid: /direct/mouse/
+#. i18n: ectx: property (text), widget (QCheckBox, openLinksByDirectClickButton)
+#: widgets/EditProfileMousePage.ui:389
+#, kde-format
+msgid "Open underlined files/links by direct click"
+msgstr "Otvaraj podvučene fajlove/veze neposrednim klikom"
+
+#. i18n: ectx: property (toolTip), widget (QLabel, textEditorCommandLabel)
+#. i18n: ectx: property (toolTip), widget (QComboBox, textEditorCombo)
+#: widgets/EditProfileMousePage.ui:398 widgets/EditProfileMousePage.ui:420
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Text editor to use when opening text file URLs at a given line/column."
+msgstr ""
+"Uređivač teksta za otvaranje URL‑ova tekstualnih fajlova u zadatom redu/"
+"koloni."
+
+#. i18n: ectx: property (text), widget (QLabel, textEditorCommandLabel)
+#: widgets/EditProfileMousePage.ui:401
+#, kde-format
+msgid "Text Editor Command: "
+msgstr "Naredba uređivača teksta: "
+
+#. i18n: ectx: property (text), widget (QCheckBox, allowLinkEscapeSequenceButton)
+#: widgets/EditProfileMousePage.ui:446
+#, kde-format
+msgid "Allow escape sequences for links"
+msgstr "Dozvoli izbegavačke nizove za veze"
+
+#. i18n: ectx: property (text), widget (QLabel, allowLinkEscapeSequenceButtonWarning)
+#: widgets/EditProfileMousePage.ui:453
+#, kde-format
+msgid ""
+"<b>WARNING</b>: This has security implications as it allows malicious URLs "
+"to be shown as another URL or hidden.<br>Make sure you understand the "
+"implications before turning this on."
+msgstr ""
+"<b>UPOZORENJE</b>: Ovo utiče na bezbednost, jer omogućava da se zlonamerni "
+"URL prikaže kao neki drugi ili da se sakrije.<br/>Uverite se da razumete "
+"posledice pre nego što ga uključite."
+
+#. i18n: ectx: property (text), widget (QLabel, label_2)
+#: widgets/EditProfileMousePage.ui:471
+#, kde-format
+msgid "Allowed link formats: "
+msgstr "Dozvoljeni formati veza: "
+
+#. i18n: ectx: property (toolTip), widget (QLineEdit, linkEscapeSequenceTexts)
+#: widgets/EditProfileMousePage.ui:481
+#, kde-format
+msgid "The formats of possible links, like http://, https:// and file://"
+msgstr "Formati mogućih veza, poput http://, https:// i file://"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, allowMouseTrackingButton)
+#: widgets/EditProfileMousePage.ui:492
+#, kde-format
+msgid ""
+"Some terminal applications have mouse support, this allows them to get it by "
+"default. It can be toggled on/off while running as well."
+msgstr ""
+"Neki terminalski programi podržavaju miš, a ovo im podrazumevano daje "
+"pristup mišu. Može se uključivati i isključivati i tokom rada."
+
+#. i18n: ectx: property (text), widget (QCheckBox, allowMouseTrackingButton)
+#: widgets/EditProfileMousePage.ui:495
+#, kde-format
+msgid "Allow terminal applications to handle clicks and drags"
+msgstr "Dozvoli terminalskim programima da obrađuju klikove i prevlačenja"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, ctrlRequiredForDragButton)
+#: widgets/EditProfileMousePage.ui:502
+#, kde-format
+msgid "Selected text will require control key plus click to drag."
+msgstr "Za prevlačenje izabranog teksta uz klik mora da se drži i taster Ctrl."
+
+#. i18n: ectx: property (text), widget (QCheckBox, ctrlRequiredForDragButton)
+#: widgets/EditProfileMousePage.ui:505
+#, kde-format
+msgid "Require Ctrl key for drag && drop"
+msgstr "Prevlačenje samo uz taster Ctrl"
+
+# rewrite-msgid: /actions//
+#. i18n: ectx: property (toolTip), widget (QCheckBox, dropUrlsAsText)
+#: widgets/EditProfileMousePage.ui:512
+#, kde-format
+msgid ""
+"Always paste dropped files and URLs as text without offering move, copy and "
+"link actions."
+msgstr ""
+"Uvek nalepljuje ispuštene fajlove i URL‑ove kao tekst, bez nuđenja "
+"premeštanja, kopiranja i povezivanja."
+
+#. i18n: ectx: property (text), widget (QCheckBox, dropUrlsAsText)
+#: widgets/EditProfileMousePage.ui:515
+#, kde-format
+msgid "Disable drag && drop menu for files && URLs"
+msgstr "Bez menija prevlačenja za fajlove i URL‑ove"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, enableMouseWheelZoomButton)
+#: widgets/EditProfileMousePage.ui:522
+#, kde-format
+msgid "Pressing Ctrl+scrollwheel will increase/decrease the text size."
+msgstr "Ctrl+točkić miša povećava i smanjuje veličinu teksta."
+
+# rewrite-msgid: /zoom/change/
+#. i18n: ectx: property (text), widget (QCheckBox, enableMouseWheelZoomButton)
+#: widgets/EditProfileMousePage.ui:525
+#, kde-format
+msgid "Allow Ctrl+scrollwheel to zoom text size"
+msgstr "Ctrl+točkić miša za veličinu teksta"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, allowColorFilters)
+#: widgets/EditProfileMousePage.ui:532
+#, kde-format
+msgid ""
+"When positioning the mouse over a hexadecimal color it will be displayed in "
+"a frame next to the mouse pointer"
+msgstr ""
+"Kada se pokazivač miša nađe nad heksadekadnim zapisom boje, boja se "
+"prikazuje u okviru pored pokazivača"
+
+#. i18n: ectx: property (text), widget (QCheckBox, allowColorFilters)
+#: widgets/EditProfileMousePage.ui:535
+#, kde-format
+msgid "Preview Colors on hover"
+msgstr "Pregled boja pri lebdenju mišem"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, enableAlternateScrollingButton)
+#: widgets/EditProfileMousePage.ui:542
+#, kde-format
+msgid ""
+"Mouse scroll wheel will emulate up/down key presses in programs that use the "
+"Alternate Screen buffer (e.g. less)"
+msgstr ""
+"Točkić miša će emulirati pritiske tastera gore/dole u programima koji "
+"koriste alternativni ekranski bafer (npr. less)."
+
+#. i18n: ectx: property (text), widget (QCheckBox, enableAlternateScrollingButton)
+#: widgets/EditProfileMousePage.ui:545
+#, kde-format
+msgid "Enable Alternate Screen buffer scrolling"
+msgstr "Klizanje alternativnog ekranskog bafera"
+
+#. i18n: ectx: property (text), widget (QLabel, historySizeLabel)
+#: widgets/EditProfileScrollingPage.ui:19
+#, kde-format
+msgid "Scrollback:"
+msgstr "Prepis:"
+
+#. i18n: ectx: property (text), widget (QLabel, label_2)
+#: widgets/EditProfileScrollingPage.ui:58
+#, kde-format
+msgid "Scroll Page Up/Down:"
+msgstr "Klizanje stranice nagore/nadole:"
+
+#. i18n: ectx: property (toolTip), widget (QRadioButton, scrollHalfPage)
+#: widgets/EditProfileScrollingPage.ui:76
+#, kde-format
+msgid "Scroll the page the half height of window"
+msgstr "Otklizaj stranicu pola visine prozora"
+
+#. i18n: ectx: property (text), widget (QRadioButton, scrollHalfPage)
+#: widgets/EditProfileScrollingPage.ui:79
+#, kde-format
+msgid "Half screen heigh&t"
+msgstr "Pola visine &ekrana"
+
+#. i18n: ectx: property (toolTip), widget (QRadioButton, scrollFullPage)
+#: widgets/EditProfileScrollingPage.ui:89
+#, kde-format
+msgid "Scroll the page the full height of window"
+msgstr "Otklizaj stranicu celu visinu prozora"
+
+#. i18n: ectx: property (text), widget (QRadioButton, scrollFullPage)
+#: widgets/EditProfileScrollingPage.ui:92
+#, kde-format
+msgid "F&ull screen height"
+msgstr "&Cela visina ekrana"
+
+# >> @label:listbox Tab Bar Options
+#. i18n: ectx: property (text), widget (QLabel, labelSize)
+#: widgets/EditProfileScrollingPage.ui:126
+#, kde-format
+msgid "Scrollbar position:"
+msgstr "Položaj klizačke trake:"
+
+#. i18n: ectx: property (toolTip), widget (QRadioButton, scrollBarRightButton)
+#: widgets/EditProfileScrollingPage.ui:138
+#, kde-format
+msgid "Show the scroll bar on the right side of the terminal window"
+msgstr "Prikaži klizačku traku na desnoj strani terminalskog prozora"
+
+#. i18n: ectx: property (text), widget (QRadioButton, scrollBarRightButton)
+#: widgets/EditProfileScrollingPage.ui:141
+#, kde-format
+msgctxt "@option:radio Show scrollbar on the right side"
+msgid "Ri&ght side"
+msgstr "Na &desnoj strani"
+
+#. i18n: ectx: property (toolTip), widget (QRadioButton, scrollBarLeftButton)
+#: widgets/EditProfileScrollingPage.ui:151
+#, kde-format
+msgid "Show the scroll bar on the left side of the terminal window"
+msgstr "Prikaži klizačku traku na levoj strani terminalskog prozora"
+
+# >! Add a trailing space, slider range text looks stuck to the label.
+#. i18n: ectx: property (text), widget (QRadioButton, scrollBarLeftButton)
+#: widgets/EditProfileScrollingPage.ui:154
+#, kde-format
+msgctxt "@option:radio Show scrollbar on the left side"
+msgid "&Left side"
+msgstr "Na &levoj strani"
+
+#. i18n: ectx: property (text), widget (QRadioButton, scrollBarHiddenButton)
+#: widgets/EditProfileScrollingPage.ui:164
+#, kde-format
+msgctxt "@option:radio Hide the scroll bar"
+msgid "Hidden"
+msgstr "Skrivena"
+
+#. i18n: ectx: property (text), widget (QLabel, label)
+#: widgets/EditProfileScrollingPage.ui:198
+#, kde-format
+msgid "Highlighting:"
+msgstr "Isticanje:"
+
+#. i18n: ectx: property (text), widget (QCheckBox, highlightScrolledLinesButton)
+#: widgets/EditProfileScrollingPage.ui:208
+#, kde-format
+msgid "Highlight the lines coming into view"
+msgstr "Istakni redove koji ulaze u prikaz"
+
+#. i18n: ectx: property (text), widget (QLabel, labelReflowLines)
+#: widgets/EditProfileScrollingPage.ui:221
+#, kde-format
+msgid "Reflow Lines:"
+msgstr "Ponovno prelamanje redova:"
+
+#. i18n: ectx: property (text), widget (QCheckBox, reflowLinesButton)
+#: widgets/EditProfileScrollingPage.ui:231
+#, kde-format
+msgid "Reflow lines when terminal resizes"
+msgstr "Ponovo prelomi redove kad terminal promeni veličinu"
+
+#. i18n: ectx: property (text), widget (QLabel, labelMarkerColor)
+#: widgets/EditProfileScrollingPage.ui:254
+#, kde-format
+msgid "Color of scrollbar markers:"
+msgstr "Boja markera klizačke trake:"
+
+#. i18n: ectx: property (text), widget (QLabel, labelSearhcHighlighterColor)
+#: widgets/EditProfileScrollingPage.ui:264
+#, kde-format
+msgid "Color of scrollbar search highlighting lines:"
+msgstr "Boja linija isticanja pretrage na klizačkoj traci:"
+
+#. i18n: ectx: property (text), widget (QLabel, lableSearchHighlighterOpacity)
+#: widgets/EditProfileScrollingPage.ui:282
+#, kde-format
+msgid "Search highlighting line opacity:"
+msgstr "Neprozirnost linija isticanja pretrage:"
+
+#. i18n: ectx: property (text), widget (QLabel, labelMarkerSize)
+#: widgets/EditProfileScrollingPage.ui:305
+#, kde-format
+msgid "Size of each marker:"
+msgstr "Veličina svakog markera:"
+
+#. i18n: ectx: property (suffix), widget (QDoubleSpinBox, markerSizeWidget)
+#: widgets/EditProfileScrollingPage.ui:314
+#, no-c-format, kde-format
+msgid " %"
+msgstr " %"
+
+#. i18n: ectx: property (text), widget (QLabel, label_3)
+#: widgets/EditProfileScrollingPage.ui:330
+#, kde-format
+msgid "<i>Percentage of scrollbar length.</i>"
+msgstr "<i>Procenat dužine klizačke trake.</i>"
+
+#. i18n: ectx: property (title), widget (QGroupBox, groupBox_5)
+#: widgets/EditProfileTabsPage.ui:43
+#, kde-format
+msgid "Tab Titles"
+msgstr "Naslovi jezičaka"
+
+#. i18n: ectx: property (title), widget (QGroupBox, tabMonitoringGroup)
+#: widgets/EditProfileTabsPage.ui:65
+#, kde-format
+msgid "Tab Monitoring"
+msgstr "Nadgledanje jezičaka"
+
+#. i18n: ectx: property (text), widget (QLabel, silenceSecondsLabel)
+#: widgets/EditProfileTabsPage.ui:80
+#, kde-format
+msgid "Threshold for continuous silence:"
+msgstr "Prag neprekinute tišine:"
+
+# rewrite-msgid: /detected/reported/
+#. i18n: ectx: property (toolTip), widget (QSpinBox, silenceSecondsSpinner)
+#: widgets/EditProfileTabsPage.ui:93
+#, kde-format
+msgid "The threshold for continuous silence to be detected by Konsole"
+msgstr "Prag neprekinute tišine iznad kojeg će Konsole prijaviti tišinu."
+
+#: widgets/HistorySizeWidget.cpp:41
+#, kde-format
+msgctxt "@item number of lines"
+msgid "%v line"
+msgid_plural "%v lines"
+msgstr[0] "%v red"
+msgstr[1] "%v reda"
+msgstr[2] "%v redova"
+msgstr[3] "%v red"
+
+#: widgets/HistorySizeWidget.cpp:56
+#, kde-format
+msgctxt "@info:whatsthis"
+msgid ""
+"When using this option, the scrollback data will be saved to RAM. If you "
+"choose a huge value, your system may run out of free RAM and cause serious "
+"issues with your system."
+msgstr ""
+"Uz ovu opciju, podaci prepisa će se sačuvati u RAM‑u. Ako zadate preveliku "
+"vrednost, sistemu može ponestati slobodnog RAM‑a, što može izazvati ozbiljne "
+"probleme."
+
+#: widgets/HistorySizeWidget.cpp:68
+#, kde-kuit-format
+msgctxt "@info:tooltip"
+msgid ""
+"When using this option, the scrollback data will be written unencrypted to "
+"temporary files. Those temporary files will be deleted automatically when "
+"Konsole is closed in a normal manner.<nl/>Use <emphasis>Settings → Configure "
+"Konsole → Temporary Files</emphasis> to select the location of the temporary "
+"files."
+msgstr ""
+"Uz ovu opciju, podaci prepisa upisuju se nešifrovani u privremene fajlove, "
+"koji se automatski brišu kada se Konsole normalno zatvori.<nl/>Lokaciju "
+"privremenih fajlova izaberite pod <emphasis>Podešavanje→Podesi Konsolu…"
+"→Privremeni fajlovi</emphasis>."
+
+#. i18n: ectx: property (toolTip), widget (QRadioButton, fixedSizeHistoryButton)
+#: widgets/HistorySizeWidget.ui:60
+#, kde-format
+msgid "Limit the remembered output to a fixed number of lines"
+msgstr "Ograniči pamćenje izlaza na fiksni broj redova"
+
+# Наставља се са ... редова, тако да „fixed size“ није потребно.
+#. i18n: ectx: property (text), widget (QRadioButton, fixedSizeHistoryButton)
+#: widgets/HistorySizeWidget.ui:63
+#, kde-format
+msgid "Fi&xed size:"
+msgstr "&Ograničen na:"
+
+#. i18n: ectx: property (toolTip), widget (QSpinBox, historyLineSpinner)
+#: widgets/HistorySizeWidget.ui:73
+#, kde-format
+msgid "Number of lines of output to remember"
+msgstr "Broj redova izlaza koje treba pamtiti"
+
+#. i18n: ectx: property (toolTip), widget (QRadioButton, unlimitedHistoryButton)
+#: widgets/HistorySizeWidget.ui:134
+#, kde-format
+msgid "Remember all output produced by the terminal"
+msgstr "Pamti sav izlaz koji terminal proizvede"
+
+# >> @option:radio Scrolling
+#. i18n: ectx: property (text), widget (QRadioButton, unlimitedHistoryButton)
+#: widgets/HistorySizeWidget.ui:137
+#, kde-format
+msgctxt "Save all lines to the scrollback history"
+msgid "&Unlimited"
+msgstr "&Neograničen"
+
+#. i18n: ectx: property (toolTip), widget (QRadioButton, noHistoryButton)
+#: widgets/HistorySizeWidget.ui:172
+#, kde-format
+msgid "Do not remember previous output"
+msgstr "Ne pamti prethodni izlaz"
+
+# >> @action:inmenu Copy Input To
+#. i18n: ectx: property (text), widget (QRadioButton, noHistoryButton)
+#: widgets/HistorySizeWidget.ui:175
+#, kde-format
+msgctxt "Do not save any lines to the scrollback history"
+msgid "&None"
+msgstr "&Isključen"
+
+#: widgets/IncrementalSearchBar.cpp:51
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Find..."
+msgstr "Nađi..."
+
+#: widgets/IncrementalSearchBar.cpp:53
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Enter the text to search for here"
+msgstr "Unesite tekst koji treba potražiti."
+
+#: widgets/IncrementalSearchBar.cpp:75
+#, kde-format
+msgctxt "@action:button Go to the next phrase"
+msgid "Next"
+msgstr "Sledeće"
+
+#: widgets/IncrementalSearchBar.cpp:78
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Find the next match for the current search phrase"
+msgstr "Nađi sledeće poklapanje sa zadatim izrazom"
+
+#: widgets/IncrementalSearchBar.cpp:85
+#, kde-format
+msgctxt "@action:button Go to the previous phrase"
+msgid "Previous"
+msgstr "Prethodno"
+
+#: widgets/IncrementalSearchBar.cpp:87
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Find the previous match for the current search phrase"
+msgstr "Nađi prethodno poklapanje sa zadatim izrazom"
+
+#: widgets/IncrementalSearchBar.cpp:103
+#, kde-format
+msgctxt "@action:button"
+msgid "Case sensitive"
+msgstr "Razlikuj veličinu slova"
+
+#: widgets/IncrementalSearchBar.cpp:104
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Sets whether the search is case sensitive"
+msgstr "Da li pretraga razlikuje veličinu slova."
+
+#: widgets/IncrementalSearchBar.cpp:115
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Display the options menu"
+msgstr "Prikaži meni opcija"
+
+#: widgets/IncrementalSearchBar.cpp:122
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Close the search bar"
+msgstr "Zatvori traku pretrage"
+
+#: widgets/IncrementalSearchBar.cpp:132
+#, kde-format
+msgctxt "@item:inmenu"
+msgid "Match regular expression"
+msgstr "Poklopi regularni izraz"
+
+#: widgets/IncrementalSearchBar.cpp:136
+#, kde-format
+msgctxt "@item:inmenu"
+msgid "Highlight all matches"
+msgstr "Istakni sva poklapanja"
+
+#: widgets/IncrementalSearchBar.cpp:138
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Sets whether matching text should be highlighted"
+msgstr "Treba li isticati nađeni tekst."
+
+#: widgets/IncrementalSearchBar.cpp:141
+#, kde-format
+msgctxt "@item:inmenu"
+msgid "Search backwards"
+msgstr "Traži unazad"
+
+#: widgets/IncrementalSearchBar.cpp:143
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Sets whether search should start from the bottom"
+msgstr "Treba li tražiti počev od dna."
+
+#: widgets/IncrementalSearchBar.cpp:148
+#, kde-format
+msgctxt "@item:inmenu"
+msgid "No wrap"
+msgstr "Ne nastavljaj od početka"
+
+#: widgets/IncrementalSearchBar.cpp:150
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Sets whether search should stop instead of wrapping"
+msgstr "Da li pretraga treba da se zaustavi umesto da nastavi od početka"
+
+#: widgets/IncrementalSearchBar.cpp:185
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Search for the current search phrase from the bottom"
+msgstr "Traži trenutno zadati izraz počev od dna"
+
+#: widgets/IncrementalSearchBar.cpp:190
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Search for the current search phrase from the top"
+msgstr "Traži trenutno zadati izraz počev od vrha"
+
+# >> @title:window
+#: widgets/KonsolePrintManager.cpp:50
+#, kde-format
+msgid "Print Shell"
+msgstr "Štampanje školjke"
+
+# >> @action:inmenu Copy Input To
+#: widgets/RenameTabWidget.cpp:37 widgets/RenameTabWidget.cpp:40
+#, kde-format
+msgctxt "@label:listbox No color selected"
+msgid "None"
+msgstr "Nikakva"
+
+#. i18n: ectx: property (toolTip), widget (QLineEdit, remoteTabTitleEdit)
+#: widgets/RenameTabWidget.ui:41
+#, kde-format
+msgid ""
+"Tab title format used when a remote command (e.g. connection to another "
+"computer via SSH) is being executed"
+msgstr ""
+"Format naslova jezička kada se izvršava udaljena naredba (npr. SSH veza sa "
+"drugim računarom)"
+
+# >> @label:textbox Tab Titles
+#. i18n: ectx: property (text), widget (QLabel, label_2)
+#: widgets/RenameTabWidget.ui:60
+#, kde-format
+msgid "Remote tab title format:"
+msgstr "Format udaljenog naslova:"
+
+# >> @label:editbox Tab Titles
+#. i18n: ectx: property (text), widget (QLabel, label)
+#: widgets/RenameTabWidget.ui:79
+#, kde-format
+msgid "&Tab title format:"
+msgstr "&Format naslova jezička:"
+
+#. i18n: ectx: property (toolTip), widget (QLineEdit, tabTitleEdit)
+#: widgets/RenameTabWidget.ui:98
+#, kde-format
+msgid "Normal tab title format"
+msgstr "Format naslova normalnog jezička"
+
+# >! @title:column
+#. i18n: ectx: property (text), widget (QLabel, label_3)
+#: widgets/RenameTabWidget.ui:105
+#, kde-format
+msgid "Tab Co&lor:"
+msgstr "&Boja jezička:"
+
+# >! @title:column
+#. i18n: ectx: property (text), widget (QLabel, label_4)
+#: widgets/RenameTabWidget.ui:128
+#, kde-format
+msgid "&Activity Tab Color:"
+msgstr "Boja jezička pri &aktivnosti:"
+
+# >> @item:inlistbox
+#: widgets/TabTitleFormatButton.cpp:21
+#, c-format
+msgid "Program Name: %n"
+msgstr "Ime programa: %n"
+
+# >> @item:inlistbox
+#: widgets/TabTitleFormatButton.cpp:22
+#, c-format
+msgid "Current Directory (Short): %d"
+msgstr "Tekuća fascikla (kratko): %d"
+
+# >> @item:inlistbox
+#: widgets/TabTitleFormatButton.cpp:23
+msgid "Current Directory (Long): %D"
+msgstr "Tekuća fascikla (dugačko): %D"
+
+# >> @item:inlistbox
+#: widgets/TabTitleFormatButton.cpp:24 widgets/TabTitleFormatButton.cpp:39
+msgid "Window Title Set by Shell: %w"
+msgstr "Naslov prozora prema školjci: %w"
+
+# >> @item:inlistbox
+#: widgets/TabTitleFormatButton.cpp:25 widgets/TabTitleFormatButton.cpp:40
+msgid "Session Number: %#"
+msgstr "Broj sesije: %#"
+
+# >> @item:inlistbox
+#: widgets/TabTitleFormatButton.cpp:26 widgets/TabTitleFormatButton.cpp:34
+#, c-format
+msgid "User Name: %u"
+msgstr "Korisničko ime: %u"
+
+# >> @item:inlistbox
+#: widgets/TabTitleFormatButton.cpp:27
+msgid "Local Host: %h"
+msgstr "Lokalni domaćin: %h"
+
+#: widgets/TabTitleFormatButton.cpp:28
+msgid "User's Bourne prompt sigil: %B"
+msgstr "Znak korisničkog prompta Bornove školjke: %B"
+
+# >> @item:inlistbox
+#: widgets/TabTitleFormatButton.cpp:35
+msgid "User Name@ (if given): %U"
+msgstr "Korisničko ime@ (ako je dato): %U"
+
+# >> @item:inlistbox
+#: widgets/TabTitleFormatButton.cpp:36
+msgid "Remote Host (Short): %h"
+msgstr "Udaljeni domaćin (kratko): %h"
+
+# >> @item:inlistbox
+#: widgets/TabTitleFormatButton.cpp:37
+msgid "Remote Host (Long): %H"
+msgstr "Udaljeni domaćin (dugačko): %H"
+
+# >> @item:inlistbox
+#: widgets/TabTitleFormatButton.cpp:38
+#, c-format
+msgid "Command and arguments: %c"
+msgstr "Naredba i argumenti: %c"
+
+#: widgets/TabTitleFormatButton.cpp:48
+#, kde-format
+msgid "Insert"
+msgstr "Umetni"
+
+#: widgets/TabTitleFormatButton.cpp:73
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Insert title format"
+msgstr "Umetni format naslova"
+
+#: widgets/TabTitleFormatButton.cpp:77
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Insert remote title format"
+msgstr "Umetni format udaljenog naslova"
+
+#: widgets/TerminalHeaderBar.cpp:80 widgets/TerminalHeaderBar.cpp:188
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Maximize terminal"
+msgstr "Maksimizuj terminal"
+
+# >> @item:inlistbox Tab bar position
+#: widgets/TerminalHeaderBar.cpp:91
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Move terminal to new tab"
+msgstr "Premesti terminal u novi jezičak"
+
+#: widgets/TerminalHeaderBar.cpp:101
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Close terminal"
+msgstr "Zatvori terminal"
+
+#: widgets/TerminalHeaderBar.cpp:186
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Restore terminal"
+msgstr "Vrati terminal"
+
+#: widgets/ViewContainer.cpp:87
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Open a new tab"
+msgstr "Otvori novi jezičak"
+
+#: widgets/ViewContainer.cpp:92
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Search Tabs"
+msgstr "Pretraži jezičke"
+
+#: widgets/ViewContainer.cpp:97
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Close this tab"
+msgstr "Zatvori ovaj jezičak"
+
+#: widgets/ViewContainer.cpp:133
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "&Detach Tab"
+msgstr "&Otkači jezičak"
+
+#: widgets/ViewContainer.cpp:139
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "&Configure or Rename Tab..."
+msgstr "Podesi ili preimenuj &jezičak..."
+
+#: widgets/ViewContainer.cpp:144
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Close Tab"
+msgstr "Zatvori jezičak"
+
+#: widgets/ViewContainer.cpp:993 widgets/ViewContainer.cpp:1002
+#, kde-format
+msgctxt "As in Distrobox, Toolbox, Kapsule etc."
+msgid "Container"
+msgstr "Kontejner"
+
+#: widgets/ViewContainer.cpp:1012
+#, kde-format
+msgctxt ""
+"%1 is the type of container (e.g. Distrobox, Toolbox, Kapsule etc.), %2 its "
+"name"
+msgid "%1: %2"
+msgstr "%1: %2"

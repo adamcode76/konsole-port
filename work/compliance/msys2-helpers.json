@@ -1,0 +1,66 @@
+[
+  {
+    "name": "build-kf5",
+    "path": "mingw-w64-PKGBUILD-common/build-kf5",
+    "sha": "1025372e04ea6bb1217446a761b66ba9809b4a3c",
+    "size": 1331,
+    "url": "https://api.github.com/repos/msys2/MINGW-packages/contents/mingw-w64-PKGBUILD-common/build-kf5?ref=master",
+    "html_url": "https://github.com/msys2/MINGW-packages/blob/master/mingw-w64-PKGBUILD-common/build-kf5",
+    "git_url": "https://api.github.com/repos/msys2/MINGW-packages/git/blobs/1025372e04ea6bb1217446a761b66ba9809b4a3c",
+    "download_url": "https://raw.githubusercontent.com/msys2/MINGW-packages/master/mingw-w64-PKGBUILD-common/build-kf5",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/msys2/MINGW-packages/contents/mingw-w64-PKGBUILD-common/build-kf5?ref=master",
+      "git": "https://api.github.com/repos/msys2/MINGW-packages/git/blobs/1025372e04ea6bb1217446a761b66ba9809b4a3c",
+      "html": "https://github.com/msys2/MINGW-packages/blob/master/mingw-w64-PKGBUILD-common/build-kf5"
+    }
+  },
+  {
+    "name": "kde-frameworks",
+    "path": "mingw-w64-PKGBUILD-common/kde-frameworks",
+    "sha": "5520c89f6eea1691d3a6062db115e3668fb1b1f9",
+    "size": 379,
+    "url": "https://api.github.com/repos/msys2/MINGW-packages/contents/mingw-w64-PKGBUILD-common/kde-frameworks?ref=master",
+    "html_url": "https://github.com/msys2/MINGW-packages/blob/master/mingw-w64-PKGBUILD-common/kde-frameworks",
+    "git_url": "https://api.github.com/repos/msys2/MINGW-packages/git/blobs/5520c89f6eea1691d3a6062db115e3668fb1b1f9",
+    "download_url": "https://raw.githubusercontent.com/msys2/MINGW-packages/master/mingw-w64-PKGBUILD-common/kde-frameworks",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/msys2/MINGW-packages/contents/mingw-w64-PKGBUILD-common/kde-frameworks?ref=master",
+      "git": "https://api.github.com/repos/msys2/MINGW-packages/git/blobs/5520c89f6eea1691d3a6062db115e3668fb1b1f9",
+      "html": "https://github.com/msys2/MINGW-packages/blob/master/mingw-w64-PKGBUILD-common/kde-frameworks"
+    }
+  },
+  {
+    "name": "kde-frameworks5",
+    "path": "mingw-w64-PKGBUILD-common/kde-frameworks5",
+    "sha": "4d271a3db21ce1fdb836fdc43b8738101e5599ac",
+    "size": 1375,
+    "url": "https://api.github.com/repos/msys2/MINGW-packages/contents/mingw-w64-PKGBUILD-common/kde-frameworks5?ref=master",
+    "html_url": "https://github.com/msys2/MINGW-packages/blob/master/mingw-w64-PKGBUILD-common/kde-frameworks5",
+    "git_url": "https://api.github.com/repos/msys2/MINGW-packages/git/blobs/4d271a3db21ce1fdb836fdc43b8738101e5599ac",
+    "download_url": "https://raw.githubusercontent.com/msys2/MINGW-packages/master/mingw-w64-PKGBUILD-common/kde-frameworks5",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/msys2/MINGW-packages/contents/mingw-w64-PKGBUILD-common/kde-frameworks5?ref=master",
+      "git": "https://api.github.com/repos/msys2/MINGW-packages/git/blobs/4d271a3db21ce1fdb836fdc43b8738101e5599ac",
+      "html": "https://github.com/msys2/MINGW-packages/blob/master/mingw-w64-PKGBUILD-common/kde-frameworks5"
+    }
+  },
+  {
+    "name": "replace-symlinks.py",
+    "path": "mingw-w64-PKGBUILD-common/replace-symlinks.py",
+    "sha": "c3fce9f39e1d295d382b4a5c096947df21e51973",
+    "size": 5040,
+    "url": "https://api.github.com/repos/msys2/MINGW-packages/contents/mingw-w64-PKGBUILD-common/replace-symlinks.py?ref=master",
+    "html_url": "https://github.com/msys2/MINGW-packages/blob/master/mingw-w64-PKGBUILD-common/replace-symlinks.py",
+    "git_url": "https://api.github.com/repos/msys2/MINGW-packages/git/blobs/c3fce9f39e1d295d382b4a5c096947df21e51973",
+    "download_url": "https://raw.githubusercontent.com/msys2/MINGW-packages/master/mingw-w64-PKGBUILD-common/replace-symlinks.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/msys2/MINGW-packages/contents/mingw-w64-PKGBUILD-common/replace-symlinks.py?ref=master",
+      "git": "https://api.github.com/repos/msys2/MINGW-packages/git/blobs/c3fce9f39e1d295d382b4a5c096947df21e51973",
+      "html": "https://github.com/msys2/MINGW-packages/blob/master/mingw-w64-PKGBUILD-common/replace-symlinks.py"
+    }
+  }
+]

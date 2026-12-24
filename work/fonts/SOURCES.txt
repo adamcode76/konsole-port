@@ -1,0 +1,38 @@
+Konsole for Windows application fonts
+
+Unmodified TrueType files and license notices from the upstream repositories.
+These fonts are private to the running application. No Windows installation is needed.
+
+Hack v3.003 | https://github.com/source-foundry/Hack/tree/b47d21f808fbf4784565feccde2213ef2af924b3
+Noto Sans | https://github.com/notofonts/noto-fonts/tree/ffebf8c1ee449e544955a7e813c54f9b73848eac
+
+1F61BB7C790C59B4B0ECDF304628B94E42AE4C8020094A8C3DA73381AB212623  Hack-LICENSE.md
+https://raw.githubusercontent.com/source-foundry/Hack/b47d21f808fbf4784565feccde2213ef2af924b3/LICENSE.md
+
+0DAB92D0544F7B233403F14B84A663BDBFA746982EDA629E7F4F9FFE1B036FEB  NotoSans-LICENSE.txt
+https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/LICENSE
+
+15F55CC0C85A2988D2B4B3A8CDB5D77FDFBAF319E1BB5309D725DB9818FB7125  Hack-Regular.ttf
+https://raw.githubusercontent.com/source-foundry/Hack/b47d21f808fbf4784565feccde2213ef2af924b3/build/ttf/Hack-Regular.ttf
+
+B85C38ECEA8A7CFB39C24E395A4007474FA5A4FC864F6EE33309EB4948D232D5  NotoSans-Regular.ttf
+https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSans/NotoSans-Regular.ttf
+
+5BBF531EFF7F8A0C2559C9A0656718E2828A012A9B1F60B5F54006D59A4DE8D4  Hack-Bold.ttf
+https://raw.githubusercontent.com/source-foundry/Hack/b47d21f808fbf4784565feccde2213ef2af924b3/build/ttf/Hack-Bold.ttf
+
+C976E4B1B99EDC88775377FCC21692CA4BFA46B6D6CA6522BFDA505B28FF9D6A  NotoSans-Bold.ttf
+https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSans/NotoSans-Bold.ttf
+
+096FB67A2B85F3C866E9CB3E965B27C2C10B977315F4D3D7F095674BE35091C1  Hack-Italic.ttf
+https://raw.githubusercontent.com/source-foundry/Hack/b47d21f808fbf4784565feccde2213ef2af924b3/build/ttf/Hack-Italic.ttf
+
+36CFF144DF01309DAB648BEA71BAFF9BB074026914AFE63AEACC8BC90B67A28B  NotoSans-Italic.ttf
+https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSans/NotoSans-Italic.ttf
+
+64F74A079700B7DFE128551A1E28875D5BA980971E55F5E0F0596E37BDC6A6BC  Hack-BoldItalic.ttf
+https://raw.githubusercontent.com/source-foundry/Hack/b47d21f808fbf4784565feccde2213ef2af924b3/build/ttf/Hack-BoldItalic.ttf
+
+6EDF4227EF0FA846ACA70E86A307804CA4401741830F5B3AF0F2554ABE2B8466  NotoSans-BoldItalic.ttf
+https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSans/NotoSans-BoldItalic.ttf
+

@@ -1,0 +1,29 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+#include <windows.h>
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 27,3,70,1
+ PRODUCTVERSION 27,3,70,1
+ FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+ FILEFLAGS VS_FF_PRERELEASE | VS_FF_SPECIALBUILD
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+   BLOCK "040904B0"
+   BEGIN
+     VALUE "FileDescription", "Konsole\0"
+     VALUE "FileVersion", "27.03.70.1\0"
+     VALUE "InternalName", "konsole\0"
+     VALUE "LegalCopyright", "1997-2026 The Konsole Developers and contributors\0"
+     VALUE "OriginalFilename", "konsole.exe\0"
+     VALUE "ProductName", "Konsole\0"
+     VALUE "ProductVersion", "27.03.70.1\0"
+     VALUE "SpecialBuild", "Independent Windows build from KDE 6ad9d22b9\0"
+   END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+   VALUE "Translation", 0x409, 1200
+ END
+END
