@@ -32,6 +32,7 @@ private Q_SLOTS:
     void testTokenizingVT52_data();
     void testTokenizingVT52();
 
+    void testAsciiRuns();
     void testBufferedUpdates();
 
 #ifdef Q_OS_WIN

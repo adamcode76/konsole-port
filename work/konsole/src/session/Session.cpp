@@ -666,6 +666,24 @@ void Session::run()
     // session. No PowerShell startup file is modified.
     if (arguments.isEmpty() && QFileInfo(exec).fileName().compare(QLatin1String("pwsh.exe"), Qt::CaseInsensitive) == 0
         && fullEnv.contains(QStringLiteral("KONSOLE_SHELL_INTEGRATION=1"), Qt::CaseInsensitive)) {
+        if (qEnvironmentVariableIsSet("KONSOLE_TRACE_STARTUP")) {
+            // Diagnostic timing without recording shell data. A prompt glyph
+            // can straddle two ConPTY reads, so retain at most two bytes.
+            auto *trace = new QObject(this);
+            connect(_shellProcess, &Pty::receivedData, trace, [trace, tail = QByteArray()](const char *data, int length) mutable {
+                tail.append(data, length);
+                if (tail.contains("\xe2\x9d\xaf")) {
+                    qInfo("Konsole startup: PowerShell prompt received");
+                    trace->deleteLater();
+                }
+                tail = tail.right(2);
+            });
+        }
+        if (fullEnv.contains(QStringLiteral("KONSOLE_FAST_START=1"))) {
+            // Opt-in for a dedicated quick profile. Keep PSReadLine and
+            // normal interactive input, but skip user and machine scripts.
+            arguments << QStringLiteral("-NoProfile");
+        }
         arguments << QStringLiteral("-NoLogo") << QStringLiteral("-NoExit") << QStringLiteral("-Command")
                   << QStringLiteral("if ($ExecutionContext.SessionState.LanguageMode -eq 'FullLanguage') { & { "
                                     "$report = { if ($PWD.Provider.Name -eq 'FileSystem') { "

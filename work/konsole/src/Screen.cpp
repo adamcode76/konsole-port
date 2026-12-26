@@ -1095,6 +1095,68 @@ void Screen::checkSelection(int from, int to)
     }
 }
 
+static inline ExtraFlags asciiWordFlags(uint c)
+{
+    ExtraFlags flags = 0;
+    if (c <= '~' && c > ' ') {
+        flags |= EF_ASCII_WORD;
+        if (c == '!' || c == '#' || c == '$' || c == '%' || c == '(' || c == ')' || c == '*' || c == '+' || c == '-' || c == '.' || c == '/' || c == ':'
+            || c == '<' || c == '=' || c == '>' || c == '?' || c == '[' || c == ']' || c == '^' || c == '_' || c == '{' || c == '|' || c == '}' || c == '~') {
+            flags |= EF_CODING_WORD;
+        }
+    }
+    return flags;
+}
+
+inline void Screen::advanceAfterWrite(int newCursorX)
+{
+    _cuX = newCursorX;
+    if (_replMode != REPL_None && std::make_pair(_cuY, _cuX) >= _replModeEnd) {
+        _replModeEnd = std::make_pair(_cuY, _cuX);
+    }
+    if (_lineProperties[_cuY].length < _cuX) {
+        _lineProperties[_cuY].length = _cuX;
+    }
+}
+
+int Screen::displayAscii(const uint *text, qsizetype count)
+{
+    // Stop at the margin. displayCharacter handles pending wraps, insertion,
+    // selections, graphics and the OSC 8 URL extractor one cell at a time.
+    if (_hasGraphics || _escapeSequenceUrlExtractor || hasSelection() || getMode(MODE_Insert)) {
+        return 0;
+    }
+    const int limit = int(qMin<qsizetype>(count, getScreenLineColumns(_cuY) - _cuX));
+    int n = 0;
+    while (n < limit && text[n] >= ' ' && text[n] <= '~') {
+        ++n;
+    }
+    if (n == 0) {
+        return 0;
+    }
+
+    // Grow and detach the row once. All characters in this span have the
+    // same rendition, colors and shell integration mode.
+    auto &line = _screenLines[_cuY];
+    const int end = _cuX + n;
+    if (line.size() < end) {
+        line.resize(end);
+    }
+    Character *const cells = line.data() + _cuX;
+    const ExtraFlags flags = setRepl(EF_REAL, _replMode) | SetULColor(0, _currentULColor);
+    for (int i = 0; i < n; ++i) {
+        cells[i].character = text[i];
+        cells[i].foregroundColor = _effectiveForeground;
+        cells[i].backgroundColor = _effectiveBackground;
+        cells[i].rendition = _effectiveRendition;
+        cells[i].flags = flags | asciiWordFlags(text[i]);
+    }
+    _lastDrawnChar = text[n - 1];
+    _lastPos = loc(end - 1, _cuY);
+    advanceAfterWrite(end);
+    return n;
+}
+
 void Screen::displayCharacter(uint c)
 {
     // Note that VT100 does wrapping BEFORE putting the character.
@@ -1314,13 +1376,7 @@ notcombine:
     if (Character::emojiPresentation(c)) {
         currentChar.flags |= EF_EMOJI_REPRESENTATION;
     }
-    if (c <= '~' && c > ' ') {
-        currentChar.flags |= EF_ASCII_WORD;
-        if (c == '!' || c == '#' || c == '$' || c == '%' || c == '(' || c == ')' || c == '*' || c == '+' || c == '-' || c == '.' || c == '/' || c == ':'
-            || c == '<' || c == '=' || c == '>' || c == '?' || c == '[' || c == ']' || c == '^' || c == '_' || c == '{' || c == '|' || c == '}' || c == '~') {
-            currentChar.flags |= EF_CODING_WORD;
-        }
-    }
+    currentChar.flags |= asciiWordFlags(c);
     if (c >= 0x900
         && (c <= 0x109f || (c >= 0x1700 && c <= 0x18af) || (c >= 0x1900 && c <= 0x1aaf) || (c >= 0x1b00 && c <= 0x1c4f) || (c >= 0xa800 && c <= 0xa82f)
             || (c >= 0xa840 && c <= 0xa95f) || (c >= 0xa980 && c <= 0xaaff) || (c >= 0xabc0 && c <= 0xabff) || (c >= 0x10a00 && c <= 0x10a5f)
@@ -1348,14 +1404,7 @@ notcombine:
 
         --w;
     }
-    _cuX = newCursorX;
-    if (_replMode != REPL_None && std::make_pair(_cuY, _cuX) >= _replModeEnd) {
-        _replModeEnd = std::make_pair(_cuY, _cuX);
-    }
-    if (_lineProperties[_cuY].length < _cuX) {
-        _lineProperties[_cuY].length = _cuX;
-    }
-
+    advanceAfterWrite(newCursorX);
     if (_escapeSequenceUrlExtractor) {
         _escapeSequenceUrlExtractor->appendUrlText(c);
     }

@@ -410,6 +410,9 @@ public:
      */
     void displayCharacter(uint c);
 
+    /** Write a printable ASCII prefix within this row. Returns zero if per-cell handling is needed. */
+    int displayAscii(const uint *text, qsizetype count);
+
     /**
      * Resizes the image to a new fixed size of @p new_lines by @p new_columns.
      * In the case that @p new_columns is smaller than the current number of columns,
@@ -711,6 +714,7 @@ public:
     QList<int> getCharacterCounts() const;
 
 private:
+    void advanceAfterWrite(int newCursorX);
     // copies a line of text from the screen or history into a stream using a
     // specified character decoder.  Returns the number of lines actually copied,
     // which may be less than 'count' if (start+count) is more than the number of characters on

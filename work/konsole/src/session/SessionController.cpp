@@ -203,6 +203,11 @@ SessionController::SessionController(Session *sessionParam, TerminalDisplay *vie
 
     // update the title when the session starts
     connect(session(), &Konsole::Session::started, this, &Konsole::SessionController::snapshot);
+#ifdef Q_OS_WIN
+    if (session()->isRunning()) {
+        QTimer::singleShot(0, this, &Konsole::SessionController::snapshot);
+    }
+#endif
 
     // listen for output changes to set activity flag
     connect(session()->emulation(), &Konsole::Emulation::outputChanged, this, &Konsole::SessionController::fireActivity);

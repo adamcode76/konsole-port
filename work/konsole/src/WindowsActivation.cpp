@@ -4,6 +4,10 @@
 
 #include "WindowsActivation.h"
 #include "Application.h"
+#include "MainWindow.h"
+#include <QApplication>
+#include <QProcess>
+#include <QPointer>
 
 #include <QCoreApplication>
 #include <QCryptographicHash>
@@ -172,4 +176,135 @@ bool Konsole::forwardWindowsActivation(Application &application, const QStringLi
     }
     SetEvent(ready);
     return false;
+}
+
+namespace
+{
+// A separate endpoint from normal single-instance command forwarding.
+// This connection only accepts one operation, never text for the shell.
+QString standbyName()
+{
+    const auto id = instanceName(GetCurrentProcess());
+    const QString context = QGuiApplication::platformName() + u'|' + qEnvironmentVariable("KONSOLE_PORTABLE_ROOT") + u'|' + QDir::homePath();
+    return id.isEmpty() ? QString() : id + QStringLiteral(".warm.") + QString::fromLatin1(QCryptographicHash::hash(context.toUtf8(), QCryptographicHash::Sha256).toHex());
+}
+
+HANDLE reservation = nullptr;
+void releaseReservation()
+{
+    if (reservation) {
+        CloseHandle(reservation);
+        reservation = nullptr;
+    }
+}
+}
+
+bool Konsole::reserveStandby()
+{
+    const auto name = standbyName();
+    if (name.isEmpty() || QDir::current() != QDir::home()) {
+        return false;
+    }
+    const QString event = QStringLiteral("Local\\") + name;
+    reservation = CreateEventW(nullptr, TRUE, FALSE, reinterpret_cast<LPCWSTR>(event.utf16()));
+    if (!reservation || GetLastError() == ERROR_ALREADY_EXISTS) {
+        releaseReservation();
+        return false;
+    }
+    QObject::connect(qApp, &QObject::destroyed, &releaseReservation);
+    return true;
+}
+
+bool Konsole::requestStandby(bool stop)
+{
+    const auto name = standbyName();
+    if (name.isEmpty()) {
+        return false;
+    }
+    const QString event = QStringLiteral("Local\\") + name;
+    HANDLE ready = OpenEventW(SYNCHRONIZE, FALSE, reinterpret_cast<LPCWSTR>(event.utf16()));
+    if (!ready) {
+        return false;
+    }
+    const auto state = WaitForSingleObject(ready, stop ? startupTimeout : 0);
+    CloseHandle(ready);
+    if (state != WAIT_OBJECT_0) {
+        return false;
+    }
+    QLocalSocket socket;
+    socket.connectToServer(name);
+    ULONG pid;
+    if (!socket.waitForConnected(250)
+        || !GetNamedPipeServerProcessId(reinterpret_cast<HANDLE>(socket.socketDescriptor()), &pid)
+        || !isMatchingProcess(pid, instanceName(GetCurrentProcess()))) {
+        return false;
+    }
+    if (!stop) {
+        AllowSetForegroundWindow(pid);
+    }
+    if (socket.write(stop ? "X" : "O", 1) != 1) {
+        return false;
+    }
+    return (socket.bytesAvailable() || socket.waitForReadyRead(750)) && socket.read(1) == "1";
+}
+
+bool Konsole::listenForStandby(MainWindow *window)
+{
+    auto *server = new QLocalServer(window);
+    server->setSocketOptions(QLocalServer::UserAccessOption);
+    if (!reservation || !server->listen(standbyName())) {
+        return false;
+    }
+    QObject::connect(window, &QObject::destroyed, qApp, []() {
+        if (reservation) {
+            QCoreApplication::quit();
+        }
+    });
+    QObject::connect(server, &QLocalServer::newConnection, window, [server, window]() {
+        while (auto *socket = server->nextPendingConnection()) {
+            ULONG pid;
+            if (!GetNamedPipeClientProcessId(reinterpret_cast<HANDLE>(socket->socketDescriptor()), &pid)
+                || !isMatchingProcess(pid, instanceName(GetCurrentProcess()))) {
+                socket->abort();
+                socket->deleteLater();
+                continue;
+            }
+            QObject::connect(socket, &QLocalSocket::disconnected, socket, &QObject::deleteLater);
+            QTimer::singleShot(1000, socket, &QLocalSocket::abort);
+            const auto accept = [socket, server, window]() {
+                if (!socket->bytesAvailable()) {
+                    return;
+                }
+                const auto request = socket->read(1);
+                if (!reservation || (request != "O" && request != "X")) {
+                    socket->abort();
+                    return;
+                }
+                releaseReservation();
+                server->close();
+                socket->write("1", 1);
+                socket->disconnectFromServer();
+                if (request == "X") {
+                    QCoreApplication::quit();
+                    return;
+                }
+                qApp->setProperty("konsoleInteractive", true);
+                window->show();
+                window->raise();
+                window->activateWindow();
+                if (qEnvironmentVariableIsSet("KONSOLE_TRACE_STARTUP")) {
+                    qInfo("Konsole startup: standby activated");
+                }
+            };
+            QObject::connect(socket, &QLocalSocket::readyRead, window, accept);
+            accept();
+        }
+    });
+    SetEvent(reservation);
+    return true;
+}
+
+void Konsole::prepareNextStandby()
+{
+    QProcess::startDetached(QCoreApplication::applicationFilePath(), {QStringLiteral("--standby")}, QDir::homePath());
 }

@@ -1,6 +1,6 @@
 # Konsole 27.03.70 on Windows 11 x64
 
-Unofficial build from [KDE Konsole](https://invent.kde.org/utilities/konsole) at revision `6ad9d22b92ce7817e1bdbfabf265b990cff7cf1b`. The working source in `work/konsole` already includes the Windows changes, dated 2026-12-24 UTC. The original tree was also built independently before patching. The separate patch in `work/windows/konsole-windows.patch` applies to that revision. Use either the included tree or a clean checkout with the patch applied once.
+Unofficial build from [KDE Konsole](https://invent.kde.org/utilities/konsole) at revision `6ad9d22b92ce7817e1bdbfabf265b990cff7cf1b`. The working source in `work/konsole` already includes the Windows changes for `v27.03.70-win.2`. The original tree was also built independently before patching. The separate patch in `work/windows/konsole-windows.patch` applies to that revision. Use either the included tree or a clean checkout with the patch applied once.
 
 ## Contents
 

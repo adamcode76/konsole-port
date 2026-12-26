@@ -2,7 +2,23 @@
 
 The release targets **Windows 11 x64**. The checks below ran on one Windows 11 build 26300 desktop. Windows editions, display drivers, accessibility settings and enterprise policies can change the result.
 
-## Memory and CPU
+## Startup and rendering in v27.03.70-win.2
+
+The Windows build passed all **22 CTest cases** and **nine CLI checks** with Qt running offscreen. The CLI checks covered argument passing, CMD, batch files, PowerShell, Git Bash, loopback SSH, Codex CLI, Claude Code and OpenCode. The AI tool checks used local help or version commands.
+
+| Measurement | Samples | Median | Range |
+| --- | ---: | ---: | ---: |
+| Regular PowerShell 7, launch to prompt | 4 | 2.40 s | 2.21-2.72 s |
+| Quick PowerShell 7, launch to prompt | 4 | 1.33 s | 1.21-1.42 s |
+| Launch to activation of a prepared session | 3 | 145 ms | 144-152 ms |
+
+The first two rows measure elapsed time until the short prompt arrived through ConPTY, using the regular profile and a copy with `KONSOLE_FAST_START=1`. The regular profile runs local startup scripts, so its timing depends on the machine. The standby test waited for the new shell to reach its prompt before timing a second launch. The host and its children used 82.7-82.8 MiB of private memory while waiting. The test checked that activation kept the same unused PowerShell process and that `--stop-standby` shut down a separate unused session.
+
+These measurements exclude desktop presentation and physical keyboard latency. The first-paint change, automatic replenishment after closing a visible window and live blur were not retested on the desktop for this update. See the [profile setup instructions](../README.md#faster-powershell-startup) to try standby.
+
+[Rendering benchmarks](performance.md) compare the first release with the performance changes before the startup changes. The parser ran faster in this sample, and the 95th percentile for direct terminal updates increased. The table preserves both results.
+
+## Memory and CPU in v27.03.70-win.1
 
 The [idle probe](../work/bench/idle.py) launched the packaged application with an isolated settings directory, one tab, the default opaque background and a restricted system PATH. Each session settled for three seconds before a six-second CPU sample. The memory values are point readings taken at the end. PowerShell ran with `-NoLogo -NoProfile`. CMD ran with `/d /q`.
 
@@ -19,7 +35,7 @@ In this sample, using CMD saved 23.2 MiB of private memory across the three proc
 
 The earlier two-run comparison used the upstream Windows build as the baseline. Median Qt key event to echoed display-model update fell from 11.983 ms to 0.476 ms. The full-viewport repaint median rose from 6.57 ms to 6.68 ms. These numbers predate the final blur changes and exclude display scanout. The test display ran at 75 Hz.
 
-## What was exercised
+## What was exercised in v27.03.70-win.1
 
 | Area | Evidence and scope |
 | --- | --- |

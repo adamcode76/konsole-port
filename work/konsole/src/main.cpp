@@ -162,6 +162,17 @@ int main(int argc, char *argv[])
 #endif
 
     auto app = new QApplication(argc, argv);
+#ifdef Q_OS_WIN
+    const auto invocation = app->arguments();
+    const bool standby = invocation.size() == 2 && invocation.last() == QStringLiteral("--standby");
+    const bool stopStandby = invocation.size() == 2 && invocation.last() == QStringLiteral("--stop-standby");
+    const bool ordinary = invocation.size() == 1 && !app->isSessionRestored() && QDir::current() == QDir::home();
+    if (((ordinary || stopStandby) && Konsole::requestStandby(stopStandby)) || stopStandby
+        || (standby && !Konsole::reserveStandby())) {
+        delete app;
+        return 0;
+    }
+#endif
 
     /**
      * trigger initialisation of proper application style
@@ -208,6 +219,12 @@ int main(int argc, char *argv[])
 
     parser->process(args);
     about.processCommandLine(parser.data());
+#ifdef Q_OS_WIN
+    if (parser->isSet(QStringLiteral("standby")) && !standby) {
+        delete app;
+        return 1;
+    }
+#endif
 
 #if HAVE_DBUS
     // on wayland: init token if we are launched by Konsole and have none
@@ -260,7 +277,7 @@ int main(int argc, char *argv[])
     // of Konsole is started.
     QObject::connect(&dbusService, &KDBusService::activateRequested, &konsoleApp, &Application::slotActivateRequested);
 #elif defined(Q_OS_WIN)
-    if (Konsole::KonsoleSettings::useSingleInstance() && !app->isSessionRestored() && !parser->isSet(QStringLiteral("separate"))
+    if (!standby && Konsole::KonsoleSettings::useSingleInstance() && !app->isSessionRestored() && !parser->isSet(QStringLiteral("separate"))
         && !parser->isSet(QStringLiteral("list-profiles")) && !parser->isSet(QStringLiteral("list-profile-properties"))
         && Konsole::forwardWindowsActivation(konsoleApp, app->arguments())) {
         delete app;
@@ -290,7 +307,36 @@ int main(int argc, char *argv[])
 
     // Since we've allocated the QApplication on the heap for the KDBusService workaround,
     // we need to delete it manually before returning from main().
+#ifdef Q_OS_WIN
+    bool refill = false;
+    if (ordinary || standby) {
+        for (QWidget *widget : QApplication::topLevelWidgets()) {
+            auto *window = qobject_cast<Konsole::MainWindow *>(widget);
+            if (!window || !window->property("konsoleStandbyEligible").toBool()) {
+                continue;
+            }
+            app->setProperty("konsoleInteractive", !standby);
+            if (standby && !Konsole::listenForStandby(window)) {
+                delete app;
+                return 1;
+            }
+            // Only replenish after a real interactive window has closed.
+            // Never restart a stopped standby or a headless test.
+            if (app->platformName() == QStringLiteral("windows")) {
+                QObject::connect(app, &QApplication::lastWindowClosed, app, [&refill]() {
+                    refill = !QCoreApplication::closingDown() && !qApp->isSavingSession() && qApp->property("konsoleInteractive").toBool();
+                });
+            }
+            break;
+        }
+    }
+#endif
     int ret = app->exec();
+#ifdef Q_OS_WIN
+    if (refill && ret == 0) {
+        Konsole::prepareNextStandby();
+    }
+#endif
     delete app;
     return ret;
 }

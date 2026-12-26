@@ -53,7 +53,6 @@
 #include "filterHotSpots/TerminalImageFilterChain.h"
 
 #include "../characters/ExtendedCharTable.h"
-#include "../characters/LineBlockCharacters.h"
 #include "../decoders/PlainTextDecoder.h"
 #include "../widgets/KonsolePrintManager.h"
 #include "../widgets/TerminalDisplayAccessible.h"
@@ -523,86 +522,51 @@ void TerminalDisplay::updateImage()
     Q_ASSERT(_usedLines <= _lines);
     Q_ASSERT(_usedColumns <= _columns);
 
-    int y;
-    int x;
-    int len;
-
     const QPoint tL = contentsRect().topLeft();
     const int tLx = tL.x();
     const int tLy = tL.y();
     _hasTextBlinker = false;
 
-    CharacterColor cf; // undefined
-
     const int linesToUpdate = qBound(0, lines, _lines);
     const int columnsToUpdate = qBound(0, columns, _columns);
 
-    auto dirtyMask = new char[columnsToUpdate + 2];
     QRegion dirtyRegion;
 
+#ifndef QT_NO_ACCESSIBILITY
+    const bool accessibilityActive = QAccessible::isActive();
     std::optional<int> startDirtyIndex;
     std::optional<int> endDirtyIndex;
+#else
+    constexpr bool accessibilityActive = false;
+#endif
 
-    for (y = 0; y < linesToUpdate; ++y) {
-        const Character *currentLine = &_image[y * _columns];
+    for (int y = 0; y < linesToUpdate; ++y) {
+        Character *const currentLine = &_image[y * _columns];
         const Character *const newLine = &newimg[y * columns];
 
         bool updateLine = false;
 
-        // The dirty mask indicates which characters need repainting. We also
-        // mark surrounding neighbors dirty, in case the character exceeds
-        // its cell boundaries
-        memset(dirtyMask, 0, columnsToUpdate + 2);
-
-        for (x = 0; x < columnsToUpdate; ++x) {
-            if (newLine[x] != currentLine[x]) {
-                dirtyMask[x] = 1;
-
+        // Damage is tracked by whole row. Once a drawable cell differs,
+        // only accessibility needs further comparisons for the text range.
+        RenditionFlags lineRendition = 0;
+        for (int x = 0; x < columnsToUpdate; ++x) {
+            lineRendition |= newLine[x].rendition.all;
+            if ((accessibilityActive || !updateLine) && newLine[x] != currentLine[x]) {
+                updateLine |= !newLine[x].isRightHalfOfDoubleWide();
+#ifndef QT_NO_ACCESSIBILITY
                 const int indexInImage = (y * columns) + x;
                 if (!startDirtyIndex) {
                     startDirtyIndex = indexInImage;
                 }
                 endDirtyIndex = indexInImage;
+#endif
             }
         }
 
-        if (!_resizing) { // not while _resizing, we're expecting a paintEvent
-            for (x = 0; x < columnsToUpdate; ++x) {
-                _hasTextBlinker |= newLine[x].rendition.f.blink;
-
-                // Start drawing if this character or the next one differs.
-                // We also take the next one into account to handle the situation
-                // where characters exceed their cell width.
-                if (dirtyMask[x] != 0) {
-                    if (newLine[x + 0].isRightHalfOfDoubleWide()) {
-                        continue;
-                    }
-                    const bool lineDraw = LineBlockCharacters::canDraw(newLine[x + 0].character);
-                    const bool doubleWidth = (x + 1 == columnsToUpdate) ? false : newLine[x + 1].isRightHalfOfDoubleWide();
-                    const RenditionFlags cr = newLine[x].rendition.all;
-                    const CharacterColor clipboard = newLine[x].backgroundColor;
-                    if (newLine[x].foregroundColor != cf) {
-                        cf = newLine[x].foregroundColor;
-                    }
-                    const int lln = columnsToUpdate - x;
-                    for (len = 1; len < lln; ++len) {
-                        const Character &ch = newLine[x + len];
-
-                        if (ch.isRightHalfOfDoubleWide()) {
-                            continue; // Skip trailing part of multi-col chars.
-                        }
-
-                        const bool nextIsDoubleWidth = (x + len + 1 == columnsToUpdate) ? false : newLine[x + len + 1].isRightHalfOfDoubleWide();
-
-                        if (ch.foregroundColor != cf || ch.backgroundColor != clipboard || (ch.rendition.all & ~RE_EXTENDED_CHAR) != (cr & ~RE_EXTENDED_CHAR)
-                            || (dirtyMask[x + len] == 0) || LineBlockCharacters::canDraw(ch.character) != lineDraw || nextIsDoubleWidth != doubleWidth) {
-                            break;
-                        }
-                    }
-                    updateLine = true;
-                    x += len - 1;
-                }
-            }
+        if (_resizing) { // A paintEvent will cover the resized image.
+            updateLine = false;
+        } else {
+            _hasTextBlinker |= (lineRendition & RE_BLINK) != 0;
         }
 
         if (y >= _lineProperties.count() || y >= newLineProperties.count() || _lineProperties[y] != newLineProperties[y]) {
@@ -624,7 +588,7 @@ void TerminalDisplay::updateImage()
 
         // replace the line of characters in the old _image with the
         // current line of the new _image
-        memcpy((void *)currentLine, (const void *)newLine, columnsToUpdate * sizeof(Character));
+        memcpy(static_cast<void *>(currentLine), newLine, columnsToUpdate * sizeof(Character));
     }
     _lineProperties = newLineProperties;
 
@@ -678,9 +642,12 @@ void TerminalDisplay::updateImage()
         _blinkTextTimer->stop();
         _textBlinking = false;
     }
-    delete[] dirtyMask;
-
 #ifndef QT_NO_ACCESSIBILITY
+    // Building the accessible text can copy the entire viewport on a scroll.
+    if (!accessibilityActive) {
+        return;
+    }
+
     QAccessibleEvent dataChangeEvent(this, QAccessible::VisibleDataChanged);
     QAccessible::updateAccessibility(&dataChangeEvent);
     QAccessibleTextCursorEvent cursorEvent(this, _usedColumns * screenWindow()->screen()->getCursorY() + screenWindow()->screen()->getCursorX());

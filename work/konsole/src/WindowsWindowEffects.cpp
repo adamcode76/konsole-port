@@ -6,6 +6,7 @@
 #include "WindowsWindowEffects.h"
 
 #include <QEvent>
+#include <QGuiApplication>
 #include <QTimer>
 #include <QWidget>
 #include <QWindow>
@@ -14,8 +15,10 @@
 #include <dwmapi.h>
 #include <dcomp.h>
 #include <wrl/client.h>
+#include <algorithm>
 #include <bit>
 #include <vector>
+#include <utility>
 
 #include <konsoledebug.h>
 
@@ -184,8 +187,9 @@ struct WindowsWindowEffects::Backdrop {
         bool changed = moved || scale != dpi;
         if (changed) {
             const D2D_RECT_F clip{float(expanded.left), float(expanded.top), float(expanded.right), float(expanded.bottom)};
-            if (FAILED(filter->SetStandardDeviation(sigma)) || FAILED(stack->SetClip(clip))
-                || FAILED(root->SetOffsetX(-float(view.left))) || FAILED(root->SetOffsetY(-float(view.top)))) {
+            if ((scale != dpi && FAILED(filter->SetStandardDeviation(sigma))) || FAILED(stack->SetClip(clip))
+                || (viewport.left != view.left && FAILED(root->SetOffsetX(-float(view.left))))
+                || (viewport.top != view.top && FAILED(root->SetOffsetY(-float(view.top))))) {
                 return false;
             }
             dpi = scale;
@@ -217,25 +221,41 @@ struct WindowsWindowEffects::Backdrop {
             if (GetWindowDisplayAffinity(w, &affinity) && affinity != WDA_NONE) {
                 break;
             }
-            const bool reuse = index < layers.size() && layers[index]->window == w
-                && layers[index]->rect.right - layers[index]->rect.left == r.right - r.left
-                && layers[index]->rect.bottom - layers[index]->rect.top == r.bottom - r.top;
-            if (!reuse) {
-                while (layers.size() > index) {
-                    stack->RemoveVisual(layers.back()->placement.Get());
-                    layers.pop_back();
+            // The prefix is already in desktop order. Keep the rest of the
+            // live thumbnails when a foreground window moves in or out.
+            const auto next = layers.begin() + index;
+            const auto found = std::find_if(next, layers.end(), [w](const auto &entry) { return entry->window == w; });
+            const bool reuse = found != layers.end()
+                && (*found)->rect.right - (*found)->rect.left == r.right - r.left
+                && (*found)->rect.bottom - (*found)->rect.top == r.bottom - r.top;
+            if (!reuse || found != next) {
+                std::unique_ptr<Layer> entry;
+                if (found != layers.end()) {
+                    if (FAILED(stack->RemoveVisual((*found)->placement.Get()))) {
+                        return false;
+                    }
+                    if (reuse) {
+                        entry = std::move(*found);
+                    }
+                    layers.erase(found);
                     changed = true;
                 }
-                auto layer = std::make_unique<Layer>();
-                layer->window = w;
-                layer->rect = r;
-                // Enumerating nearest first. An explicit sibling keeps
-                // overlapping windows in their original desktop order.
-                auto *above = layers.empty() ? nullptr : layers.back()->placement.Get();
-                if (!add(*layer) || FAILED(stack->AddVisual(layer->placement.Get(), FALSE, above))) {
+                if (!entry) {
+                    entry = std::make_unique<Layer>();
+                    entry->window = w;
+                    entry->rect = r;
+                    if (!add(*entry)) {
+                        break;
+                    }
+                }
+                // Insert below the previous sibling, or above the entire
+                // existing stack for the nearest window.
+                auto *above = index ? layers[index - 1]->placement.Get() : nullptr;
+                if (FAILED(stack->AddVisual(entry->placement.Get(), index == 0, above))) {
                     break;
                 }
-                layers.push_back(std::move(layer));
+                layers.insert(layers.begin() + index, std::move(entry));
+                changed = true;
             }
             Layer &layer = *layers[index++];
             if (!reuse || !EqualRect(&layer.rect, &r)) {
@@ -279,6 +299,17 @@ WindowsWindowEffects::WindowsWindowEffects(QWidget *window)
 
 WindowsWindowEffects::~WindowsWindowEffects() = default;
 
+void WindowsWindowEffects::revealFirstFrame()
+{
+    const auto id = std::exchange(_cloakedWindow, quintptr(0));
+    _awaitingPaint = false;
+    if (id && id == _window->internalWinId()) {
+        const BOOL cloak = FALSE;
+        DwmSetWindowAttribute(reinterpret_cast<HWND>(id), DWMWA_CLOAK, &cloak, sizeof(cloak));
+        refresh();
+    }
+}
+
 void WindowsWindowEffects::refresh()
 {
     if (_backdrop && !_backdrop->sync()) {
@@ -301,6 +332,7 @@ bool WindowsWindowEffects::eventFilter(QObject *watched, QEvent *event)
     if (watched == _window) {
         switch (event->type()) {
         case QEvent::Hide:
+            revealFirstFrame();
             _timer->stop();
             _backdrop.reset();
             break;
@@ -309,6 +341,29 @@ bool WindowsWindowEffects::eventFilter(QObject *watched, QEvent *event)
             refresh();
             break;
         case QEvent::Show:
+            if (std::exchange(_firstShow, false) && QGuiApplication::platformName() == QStringLiteral("windows")) {
+                // Hide only the unpainted native surface. Qt still lays out
+                // and paints the real window. Never wait for shell output.
+                const auto id = _window->internalWinId();
+                const auto hwnd = reinterpret_cast<HWND>(id);
+                const BOOL cloak = TRUE;
+                DWORD existing = 0;
+                if (hwnd && SUCCEEDED(DwmGetWindowAttribute(hwnd, DWMWA_CLOAKED, &existing, sizeof(existing))) && !existing
+                    && SUCCEEDED(DwmSetWindowAttribute(hwnd, DWMWA_CLOAK, &cloak, sizeof(cloak)))) {
+                    _cloakedWindow = id;
+                    _awaitingPaint = true;
+                    // Some drivers suppress paint for occluded surfaces.
+                    QTimer::singleShot(100, this, &WindowsWindowEffects::revealFirstFrame);
+                }
+            }
+            apply();
+            break;
+        case QEvent::Paint:
+            if (std::exchange(_awaitingPaint, false)) {
+                // Run after the backing store has flushed this paint event.
+                QTimer::singleShot(0, this, &WindowsWindowEffects::revealFirstFrame);
+            }
+            break;
         case QEvent::WinIdChange:
         case QEvent::ThemeChange:
         case QEvent::WindowStateChange:

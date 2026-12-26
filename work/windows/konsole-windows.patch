@@ -146,7 +146,7 @@ index 380edba13..c6e0161ce 100644
          <file>color-schemes/GreenOnBlack.colorscheme</file>
          <file>color-schemes/WhiteOnBlack.colorscheme</file>
 diff --git a/src/Application.cpp b/src/Application.cpp
-index 9d3dcf6c3..99f98547d 100644
+index 9d3dcf6c3..b94922d84 100644
 --- a/src/Application.cpp
 +++ b/src/Application.cpp
 @@ -13,8 +13,13 @@
@@ -163,7 +163,28 @@ index 9d3dcf6c3..99f98547d 100644
  
  // KF
  #include <KActionCollection>
-@@ -61,7 +66,11 @@ void Application::populateCommandLineParser(QCommandLineParser *parser)
+@@ -25,6 +30,10 @@
+ 
+ // Konsole
+ #include "KonsoleSettings.h"
++#ifdef Q_OS_WIN
++#include "Emulation.h"
++#include "terminalDisplay/TerminalDisplay.h"
++#endif
+ #include "MainWindow.h"
+ #include "ShellCommand.h"
+ #include "ViewManager.h"
+@@ -44,7 +53,9 @@ Application::Application(QSharedPointer<QCommandLineParser> parser, const QStrin
+     , m_parser(parser)
+     , m_customCommand(customCommand)
+ {
++#ifndef Q_OS_WIN
+     m_pluginManager.loadAllPlugins();
++#endif
+ }
+ 
+ void Application::populateCommandLineParser(QCommandLineParser *parser)
+@@ -61,7 +72,11 @@ void Application::populateCommandLineParser(QCommandLineParser *parser)
                 "Create a new tab in an existing window rather than creating a new window ('Run all Konsole windows in a single process' must be enabled)")},
          {{QStringLiteral("tabs-from-file")}, i18nc("@info:shell", "Create tabs as specified in given tabs configuration file"), QStringLiteral("file")},
          {{QStringLiteral("background-mode")},
@@ -175,7 +196,33 @@ index 9d3dcf6c3..99f98547d 100644
          {{QStringLiteral("separate"), QStringLiteral("nofork")}, i18nc("@info:shell", "Run in a separate process")},
          {{QStringLiteral("show-menubar")}, i18nc("@info:shell", "Show the menubar, overriding the default setting")},
          {{QStringLiteral("hide-menubar")}, i18nc("@info:shell", "Hide the menubar, overriding the default setting")},
-@@ -174,6 +183,18 @@ void Application::detachTerminals(MainWindow *currentWindow, ViewSplitter *split
+@@ -99,6 +114,12 @@ void Application::populateCommandLineParser(QCommandLineParser *parser)
+         QCommandLineOption({QStringLiteral("T"), QStringLiteral("title")}, QStringLiteral("Debian policy compatibility, not used"), QStringLiteral("value"));
+     titleOption.setFlags(QCommandLineOption::HiddenFromHelp);
+     parser->addOption(titleOption);
++#ifdef Q_OS_WIN
++    QCommandLineOption standby(QStringLiteral("standby"));
++    standby.setFlags(QCommandLineOption::HiddenFromHelp);
++    parser->addOption(standby);
++    parser->addOption(QCommandLineOption(QStringLiteral("stop-standby"), i18n("Close an unused Windows standby session")));
++#endif
+ }
+ 
+ QStringList Application::getCustomCommand(QStringList &args)
+@@ -126,6 +147,12 @@ MainWindow *Application::newMainWindow()
+ {
+     WindowSystemInfo::HAVE_TRANSPARENCY = !m_parser->isSet(QStringLiteral("notransparency"));
+ 
++#ifdef Q_OS_WIN
++    if (!m_pluginsLoaded) {
++        m_pluginsLoaded = true;
++        m_pluginManager.loadAllPlugins();
++    }
++#endif
+     auto window = new MainWindow();
+ 
+     connect(window, &Konsole::MainWindow::newWindowRequest, this, &Konsole::Application::createWindow);
+@@ -174,6 +201,18 @@ void Application::detachTerminals(MainWindow *currentWindow, ViewSplitter *split
      window->move(QCursor::pos());
  }
  
@@ -194,12 +241,64 @@ index 9d3dcf6c3..99f98547d 100644
  int Application::newInstance()
  {
      // handle session management
-@@ -207,13 +228,13 @@ int Application::newInstance()
+@@ -188,6 +227,45 @@ int Application::newInstance()
+         return 0;
+     }
+ 
++#ifdef Q_OS_WIN
++    // Overlap a fresh interactive PowerShell with plugin discovery, XMLGUI
++    // construction and font layout. Other programs need the final view size.
++    Session *early = nullptr;
++    if (m_customCommand.isEmpty() && !m_parser->isSet(QStringLiteral("layout"))
++        && !m_parser->isSet(QStringLiteral("tabs-from-file")) && !m_parser->isSet(QStringLiteral("p"))
++        && !m_parser->isSet(QStringLiteral("background-mode")) && !m_parser->isSet(QStringLiteral("new-tab"))
++        && m_activationDirectory.isEmpty() && SessionManager::instance()->sessions().isEmpty()) {
++        const auto profile = processProfileSelectArgs();
++        if (profile && profile->command() == QStringLiteral("pwsh") && profile->arguments().size() <= 1
++            && profile->containerName().isEmpty() && profile->environment().contains(QStringLiteral("KONSOLE_FAST_START=1"))
++            && profile->environment().contains(QStringLiteral("KONSOLE_SHELL_INTEGRATION=1"))) {
++            early = SessionManager::instance()->createSession(profile);
++            const auto workdir = m_parser->value(QStringLiteral("workdir"));
++            if (!workdir.isEmpty()) {
++                early->setInitialWorkingDirectory(launchPath(workdir));
++            }
++            if (m_parser->isSet(QStringLiteral("noclose"))) {
++                early->setAutoClose(false);
++            }
++            // Use the profile dimensions until the view supplies its real size.
++            // Disconnect the queued initial launch so it cannot run twice.
++            disconnect(early->emulation(), &Emulation::imageSizeInitialized, early, &Session::run);
++            const auto size = early->preferredSize();
++            if (size.isValid()) {
++                early->emulation()->setImageSize(size.height(), size.width());
++            }
++            early->setDarkBackground(true);
++            early->run();
++        }
++    }
++#endif
++
++#ifdef Q_OS_WIN
++    if (m_parser->isSet(QStringLiteral("standby"))
++        && (!early || !early->isRunning() || !early->environment().contains(QStringLiteral("KONSOLE_STANDBY=1")))) {
++        return 0;
++    }
++#endif
+     // create a new window or use an existing one
+     MainWindow *window = processWindowArgs(createdNewMainWindow);
+ 
+@@ -207,13 +285,19 @@ int Application::newInstance()
      // if layout file is enable load it and create session from definitions,
      // else create new session
      if (m_parser->isSet(QStringLiteral("layout"))) {
 -        window->viewManager()->loadLayout(m_parser->value(QStringLiteral("layout")));
 +        window->viewManager()->loadLayout(launchPath(m_parser->value(QStringLiteral("layout"))));
++#ifdef Q_OS_WIN
++    } else if (early) {
++        auto *manager = window->viewManager();
++        auto *display = manager->createView(early);
++        manager->activeContainer()->addView(display);
++#endif
      } else {
          Session *session = window->createSession(newProfile, QString());
  
@@ -210,7 +309,22 @@ index 9d3dcf6c3..99f98547d 100644
          }
  
          if (m_parser->isSet(QStringLiteral("noclose"))) {
-@@ -274,7 +295,7 @@ profile: Shell
+@@ -221,6 +305,14 @@ int Application::newInstance()
+         }
+     }
+ 
++#ifdef Q_OS_WIN
++    if (early && early->isRunning() && newProfile->environment().contains(QStringLiteral("KONSOLE_STANDBY=1"))) {
++        window->setProperty("konsoleStandbyEligible", true);
++        if (m_parser->isSet(QStringLiteral("standby"))) {
++            return 1;
++        }
++    }
++#endif
+     // if the background-mode argument is supplied, start the background
+     // session ( or bring to the front if it already exists )
+     if (m_parser->isSet(QStringLiteral("background-mode"))) {
+@@ -274,7 +366,7 @@ profile: Shell
  bool Application::processTabsFromFileArgs(MainWindow *window)
  {
      // Open tab configuration file
@@ -219,7 +333,7 @@ index 9d3dcf6c3..99f98547d 100644
      QFile tabsFile(tabsFileName);
      if (!tabsFile.open(QFile::ReadOnly)) {
          qWarning() << "ERROR: Cannot open tabs file " << tabsFileName.toLocal8Bit().data();
-@@ -340,8 +361,15 @@ void Application::createTabFromArgs(MainWindow *window, const QHash<QString, QSt
+@@ -340,8 +432,15 @@ void Application::createTabFromArgs(MainWindow *window, const QHash<QString, QSt
      bool shouldUseNewProfile = false;
  
      if (!command.isEmpty()) {
@@ -235,7 +349,7 @@ index 9d3dcf6c3..99f98547d 100644
          shouldUseNewProfile = true;
      }
  
-@@ -372,7 +400,7 @@ void Application::createTabFromArgs(MainWindow *window, const QHash<QString, QSt
+@@ -372,7 +471,7 @@ void Application::createTabFromArgs(MainWindow *window, const QHash<QString, QSt
      const QString workingDirectory = it != tokens.cend() ? it.value() : m_parser->value(wdirOptionName);
  
      if (!workingDirectory.isEmpty()) {
@@ -244,7 +358,7 @@ index 9d3dcf6c3..99f98547d 100644
      }
  
      if (m_parser->isSet(QStringLiteral("noclose"))) {
-@@ -510,16 +538,27 @@ Profile::Ptr Application::processProfileChangeArgs(Profile::Ptr baseProfile)
+@@ -510,16 +609,27 @@ Profile::Ptr Application::processProfileChangeArgs(Profile::Ptr baseProfile)
          // Example: konsole -e man ls
          QString commandExec = m_customCommand[0];
          QStringList commandArguments(m_customCommand);
@@ -273,7 +387,7 @@ index 9d3dcf6c3..99f98547d 100644
  
          newProfile->setProperty(Profile::Command, commandExec);
          newProfile->setProperty(Profile::Arguments, commandArguments);
-@@ -536,6 +575,12 @@ Profile::Ptr Application::processProfileChangeArgs(Profile::Ptr baseProfile)
+@@ -536,6 +646,12 @@ Profile::Ptr Application::processProfileChangeArgs(Profile::Ptr baseProfile)
  void Application::startBackgroundMode(MainWindow *window)
  {
      if (_backgroundInstance != nullptr) {
@@ -286,7 +400,7 @@ index 9d3dcf6c3..99f98547d 100644
          return;
      }
  
-@@ -546,6 +591,33 @@ void Application::startBackgroundMode(MainWindow *window)
+@@ -546,6 +662,33 @@ void Application::startBackgroundMode(MainWindow *window)
      action->setText(i18nc("@item", "Toggle Background Window"));
      KGlobalAccel::self()->setGlobalShortcut(action, static_cast<Qt::Modifiers>(Konsole::ACCEL) | Qt::Key_F12);
      connect(action, &QAction::triggered, this, &Application::toggleBackgroundInstance);
@@ -320,7 +434,7 @@ index 9d3dcf6c3..99f98547d 100644
  #endif
      _backgroundInstance = window;
  }
-@@ -556,6 +628,10 @@ void Application::toggleBackgroundInstance()
+@@ -556,6 +699,10 @@ void Application::toggleBackgroundInstance()
  
      if (!_backgroundInstance->isVisible()) {
          _backgroundInstance->show();
@@ -331,7 +445,7 @@ index 9d3dcf6c3..99f98547d 100644
          // ensure that the active terminal display has the focus. Without
          // this, an odd problem occurred where the focus widget would change
          // each time the background instance was shown
-@@ -565,8 +641,13 @@ void Application::toggleBackgroundInstance()
+@@ -565,8 +712,13 @@ void Application::toggleBackgroundInstance()
      }
  }
  
@@ -347,10 +461,10 @@ index 9d3dcf6c3..99f98547d 100644
      // In the current version it just strips it away
      args.prepend(qApp->applicationFilePath());
 diff --git a/src/Application.h b/src/Application.h
-index afd36b573..1e0bce816 100644
+index afd36b573..744bf8aea 100644
 --- a/src/Application.h
 +++ b/src/Application.h
-@@ -80,10 +80,14 @@ private:
+@@ -80,10 +80,15 @@ private:
      QExplicitlySharedDataPointer<Profile> processProfileChangeArgs(QExplicitlySharedDataPointer<Profile> baseProfile);
      bool processTabsFromFileArgs(MainWindow *window);
      void createTabFromArgs(MainWindow *window, const QHash<QString, QString> &);
@@ -361,6 +475,7 @@ index afd36b573..1e0bce816 100644
      QStringList m_customCommand;
 +#ifdef Q_OS_WIN
 +    QString m_activationDirectory;
++    bool m_pluginsLoaded = false;
 +#endif
      PluginManager m_pluginManager;
  };
@@ -515,7 +630,7 @@ index 99230dea3..7bd78bee7 100644
      bool _peekingPrimary = false;
      int _activeScreenIndex = 0;
 diff --git a/src/MainWindow.cpp b/src/MainWindow.cpp
-index 76a3b61bd..4495be45d 100644
+index 76a3b61bd..2391d35fe 100644
 --- a/src/MainWindow.cpp
 +++ b/src/MainWindow.cpp
 @@ -40,7 +40,11 @@
@@ -554,7 +669,21 @@ index 76a3b61bd..4495be45d 100644
  
      // create actions for menus
      setupActions();
-@@ -1201,11 +1216,17 @@ void MainWindow::setBlur(bool blur)
+@@ -198,7 +213,13 @@ void MainWindow::updateUseTransparency()
+     bool useTranslucency = WindowSystemInfo::compositingActive();
+ 
+     setAttribute(Qt::WA_TranslucentBackground, useTranslucency);
++#ifdef Q_OS_WIN
++    // Do not let Win32 erase a translucent client area to white before
++    // the terminal's alpha backing store is ready.
++    setAttribute(Qt::WA_NoSystemBackground, useTranslucency);
++#else
+     setAttribute(Qt::WA_NoSystemBackground, false);
++#endif
+     WindowSystemInfo::HAVE_TRANSPARENCY = useTranslucency;
+ }
+ 
+@@ -1201,11 +1222,17 @@ void MainWindow::setBlur(bool blur)
      _blurEnabled = blur;
  
      if (!_pluggedController->isKonsolePart()) {
@@ -572,7 +701,7 @@ index 76a3b61bd..4495be45d 100644
      }
  }
  
-@@ -1283,6 +1304,15 @@ void MainWindow::showEvent(QShowEvent *event)
+@@ -1283,6 +1310,15 @@ void MainWindow::showEvent(QShowEvent *event)
      // Apply this code on first show only
      if (_firstShowEvent) {
          _firstShowEvent = false;
@@ -1007,6 +1136,132 @@ index 41dbbfd1b..6842580ac 100644
 -#endif
      return output;
  }
+diff --git a/src/Screen.cpp b/src/Screen.cpp
+index ae115a9f4..1290231eb 100644
+--- a/src/Screen.cpp
++++ b/src/Screen.cpp
+@@ -1095,6 +1095,68 @@ void Screen::checkSelection(int from, int to)
+     }
+ }
+ 
++static inline ExtraFlags asciiWordFlags(uint c)
++{
++    ExtraFlags flags = 0;
++    if (c <= '~' && c > ' ') {
++        flags |= EF_ASCII_WORD;
++        if (c == '!' || c == '#' || c == '$' || c == '%' || c == '(' || c == ')' || c == '*' || c == '+' || c == '-' || c == '.' || c == '/' || c == ':'
++            || c == '<' || c == '=' || c == '>' || c == '?' || c == '[' || c == ']' || c == '^' || c == '_' || c == '{' || c == '|' || c == '}' || c == '~') {
++            flags |= EF_CODING_WORD;
++        }
++    }
++    return flags;
++}
++
++inline void Screen::advanceAfterWrite(int newCursorX)
++{
++    _cuX = newCursorX;
++    if (_replMode != REPL_None && std::make_pair(_cuY, _cuX) >= _replModeEnd) {
++        _replModeEnd = std::make_pair(_cuY, _cuX);
++    }
++    if (_lineProperties[_cuY].length < _cuX) {
++        _lineProperties[_cuY].length = _cuX;
++    }
++}
++
++int Screen::displayAscii(const uint *text, qsizetype count)
++{
++    // Stop at the margin. displayCharacter handles pending wraps, insertion,
++    // selections, graphics and the OSC 8 URL extractor one cell at a time.
++    if (_hasGraphics || _escapeSequenceUrlExtractor || hasSelection() || getMode(MODE_Insert)) {
++        return 0;
++    }
++    const int limit = int(qMin<qsizetype>(count, getScreenLineColumns(_cuY) - _cuX));
++    int n = 0;
++    while (n < limit && text[n] >= ' ' && text[n] <= '~') {
++        ++n;
++    }
++    if (n == 0) {
++        return 0;
++    }
++
++    // Grow and detach the row once. All characters in this span have the
++    // same rendition, colors and shell integration mode.
++    auto &line = _screenLines[_cuY];
++    const int end = _cuX + n;
++    if (line.size() < end) {
++        line.resize(end);
++    }
++    Character *const cells = line.data() + _cuX;
++    const ExtraFlags flags = setRepl(EF_REAL, _replMode) | SetULColor(0, _currentULColor);
++    for (int i = 0; i < n; ++i) {
++        cells[i].character = text[i];
++        cells[i].foregroundColor = _effectiveForeground;
++        cells[i].backgroundColor = _effectiveBackground;
++        cells[i].rendition = _effectiveRendition;
++        cells[i].flags = flags | asciiWordFlags(text[i]);
++    }
++    _lastDrawnChar = text[n - 1];
++    _lastPos = loc(end - 1, _cuY);
++    advanceAfterWrite(end);
++    return n;
++}
++
+ void Screen::displayCharacter(uint c)
+ {
+     // Note that VT100 does wrapping BEFORE putting the character.
+@@ -1314,13 +1376,7 @@ notcombine:
+     if (Character::emojiPresentation(c)) {
+         currentChar.flags |= EF_EMOJI_REPRESENTATION;
+     }
+-    if (c <= '~' && c > ' ') {
+-        currentChar.flags |= EF_ASCII_WORD;
+-        if (c == '!' || c == '#' || c == '$' || c == '%' || c == '(' || c == ')' || c == '*' || c == '+' || c == '-' || c == '.' || c == '/' || c == ':'
+-            || c == '<' || c == '=' || c == '>' || c == '?' || c == '[' || c == ']' || c == '^' || c == '_' || c == '{' || c == '|' || c == '}' || c == '~') {
+-            currentChar.flags |= EF_CODING_WORD;
+-        }
+-    }
++    currentChar.flags |= asciiWordFlags(c);
+     if (c >= 0x900
+         && (c <= 0x109f || (c >= 0x1700 && c <= 0x18af) || (c >= 0x1900 && c <= 0x1aaf) || (c >= 0x1b00 && c <= 0x1c4f) || (c >= 0xa800 && c <= 0xa82f)
+             || (c >= 0xa840 && c <= 0xa95f) || (c >= 0xa980 && c <= 0xaaff) || (c >= 0xabc0 && c <= 0xabff) || (c >= 0x10a00 && c <= 0x10a5f)
+@@ -1348,14 +1404,7 @@ notcombine:
+ 
+         --w;
+     }
+-    _cuX = newCursorX;
+-    if (_replMode != REPL_None && std::make_pair(_cuY, _cuX) >= _replModeEnd) {
+-        _replModeEnd = std::make_pair(_cuY, _cuX);
+-    }
+-    if (_lineProperties[_cuY].length < _cuX) {
+-        _lineProperties[_cuY].length = _cuX;
+-    }
+-
++    advanceAfterWrite(newCursorX);
+     if (_escapeSequenceUrlExtractor) {
+         _escapeSequenceUrlExtractor->appendUrlText(c);
+     }
+diff --git a/src/Screen.h b/src/Screen.h
+index 484c23a8c..6b87055bd 100644
+--- a/src/Screen.h
++++ b/src/Screen.h
+@@ -410,6 +410,9 @@ public:
+      */
+     void displayCharacter(uint c);
+ 
++    /** Write a printable ASCII prefix within this row. Returns zero if per-cell handling is needed. */
++    int displayAscii(const uint *text, qsizetype count);
++
+     /**
+      * Resizes the image to a new fixed size of @p new_lines by @p new_columns.
+      * In the case that @p new_columns is smaller than the current number of columns,
+@@ -711,6 +714,7 @@ public:
+     QList<int> getCharacterCounts() const;
+ 
+ private:
++    void advanceAfterWrite(int newCursorX);
+     // copies a line of text from the screen or history into a stream using a
+     // specified character decoder.  Returns the number of lines actually copied,
+     // which may be less than 'count' if (start+count) is more than the number of characters on
 diff --git a/src/ShellCommand.cpp b/src/ShellCommand.cpp
 index 3a7237979..47a3560ea 100644
 --- a/src/ShellCommand.cpp
@@ -1084,7 +1339,7 @@ index 3a7237979..47a3560ea 100644
          if (!value.isEmpty()) {
              text.replace(dollarPos, len, value);
 diff --git a/src/Vt102Emulation.cpp b/src/Vt102Emulation.cpp
-index 08d5af166..43b1f1918 100644
+index 08d5af166..8dd519bbc 100644
 --- a/src/Vt102Emulation.cpp
 +++ b/src/Vt102Emulation.cpp
 @@ -16,6 +16,10 @@
@@ -1113,7 +1368,30 @@ index 08d5af166..43b1f1918 100644
      }
  
      // Clear kitty keyboard flag stacks for both screens
-@@ -1855,6 +1867,22 @@ void Vt102Emulation::processSessionAttributeRequest(const int tokenSize, const u
+@@ -764,7 +776,21 @@ void Vt102Emulation::apc_end()
+ 
+ void Vt102Emulation::receiveChars(const QVector<uint> &chars)
+ {
+-    for (uint cc : chars) {
++    for (qsizetype pos = 0; pos < chars.size(); ++pos) {
++        const uint cc = chars.at(pos);
++        // Bypass per-cell dispatch only for unmapped text in Ground state.
++        // Keep control codes, partial sequences and alternate charsets on
++        // the normal state machine, even when input splits between reads.
++        if (_state == Ground && cc >= ' ' && cc <= '~' && chars.size() - pos >= 4) {
++            const auto &charset = _charset[_currentScreen == _screen[1]];
++            if (!charset.graphic && !charset.pound) {
++                const int written = _currentScreen->displayAscii(chars.constData() + pos, chars.size() - pos);
++                if (written > 0) {
++                    pos += written - 1;
++                    continue;
++                }
++            }
++        }
+         // early out for displayable characters
+         if (_state == Ground && ((cc >= 0x20 && cc <= 0x7E) || cc >= 0xA0)) {
+             _currentScreen->displayCharacter(applyCharset(cc));
+@@ -1855,6 +1881,22 @@ void Vt102Emulation::processSessionAttributeRequest(const int tokenSize, const u
      }
  
      if (attribute == ConEmu) {
@@ -1136,7 +1414,7 @@ index 08d5af166..43b1f1918 100644
          const auto list = QStringView(value).split(QLatin1Char(';'));
          if (list.size() >= 2) {
              // Progress indicator.
-@@ -2986,6 +3014,72 @@ void Vt102Emulation::sendText(const QString &text)
+@@ -2986,6 +3028,72 @@ void Vt102Emulation::sendText(const QString &text)
      }
  }
  
@@ -1209,7 +1487,7 @@ index 08d5af166..43b1f1918 100644
  void Vt102Emulation::sendKeyEvent(QKeyEvent *event)
  {
      TerminalDisplay *currentView = _currentScreen->currentTerminalDisplay();
-@@ -3215,11 +3309,6 @@ void Vt102Emulation::sendKeyEvent(QKeyEvent *event)
+@@ -3215,11 +3323,6 @@ void Vt102Emulation::sendKeyEvent(QKeyEvent *event)
          return preferKittyKeyboard && !isReadOnly && handleKittyKeyEvent(event);
      };
  
@@ -1221,7 +1499,7 @@ index 08d5af166..43b1f1918 100644
      const Qt::KeyboardModifiers modifiers = event->modifiers();
      KeyboardTranslator::States states = KeyboardTranslator::NoState;
      // get current states
-@@ -3239,6 +3328,35 @@ void Vt102Emulation::sendKeyEvent(QKeyEvent *event)
+@@ -3239,6 +3342,35 @@ void Vt102Emulation::sendKeyEvent(QKeyEvent *event)
          states |= KeyboardTranslator::ApplicationKeypadState;
      }
  
@@ -1259,16 +1537,20 @@ index 08d5af166..43b1f1918 100644
          if ((modifiers & Qt::ControlModifier) != 0U) {
 diff --git a/src/WindowsActivation.cpp b/src/WindowsActivation.cpp
 new file mode 100644
-index 000000000..5f7597865
+index 000000000..f02351ee8
 --- /dev/null
 +++ b/src/WindowsActivation.cpp
-@@ -0,0 +1,175 @@
+@@ -0,0 +1,310 @@
 +/*
 +    SPDX-License-Identifier: GPL-2.0-or-later
 +*/
 +
 +#include "WindowsActivation.h"
 +#include "Application.h"
++#include "MainWindow.h"
++#include <QApplication>
++#include <QProcess>
++#include <QPointer>
 +
 +#include <QCoreApplication>
 +#include <QCryptographicHash>
@@ -1438,12 +1720,143 @@ index 000000000..5f7597865
 +    SetEvent(ready);
 +    return false;
 +}
++
++namespace
++{
++// A separate endpoint from normal single-instance command forwarding.
++// This connection only accepts one operation, never text for the shell.
++QString standbyName()
++{
++    const auto id = instanceName(GetCurrentProcess());
++    const QString context = QGuiApplication::platformName() + u'|' + qEnvironmentVariable("KONSOLE_PORTABLE_ROOT") + u'|' + QDir::homePath();
++    return id.isEmpty() ? QString() : id + QStringLiteral(".warm.") + QString::fromLatin1(QCryptographicHash::hash(context.toUtf8(), QCryptographicHash::Sha256).toHex());
++}
++
++HANDLE reservation = nullptr;
++void releaseReservation()
++{
++    if (reservation) {
++        CloseHandle(reservation);
++        reservation = nullptr;
++    }
++}
++}
++
++bool Konsole::reserveStandby()
++{
++    const auto name = standbyName();
++    if (name.isEmpty() || QDir::current() != QDir::home()) {
++        return false;
++    }
++    const QString event = QStringLiteral("Local\\") + name;
++    reservation = CreateEventW(nullptr, TRUE, FALSE, reinterpret_cast<LPCWSTR>(event.utf16()));
++    if (!reservation || GetLastError() == ERROR_ALREADY_EXISTS) {
++        releaseReservation();
++        return false;
++    }
++    QObject::connect(qApp, &QObject::destroyed, &releaseReservation);
++    return true;
++}
++
++bool Konsole::requestStandby(bool stop)
++{
++    const auto name = standbyName();
++    if (name.isEmpty()) {
++        return false;
++    }
++    const QString event = QStringLiteral("Local\\") + name;
++    HANDLE ready = OpenEventW(SYNCHRONIZE, FALSE, reinterpret_cast<LPCWSTR>(event.utf16()));
++    if (!ready) {
++        return false;
++    }
++    const auto state = WaitForSingleObject(ready, stop ? startupTimeout : 0);
++    CloseHandle(ready);
++    if (state != WAIT_OBJECT_0) {
++        return false;
++    }
++    QLocalSocket socket;
++    socket.connectToServer(name);
++    ULONG pid;
++    if (!socket.waitForConnected(250)
++        || !GetNamedPipeServerProcessId(reinterpret_cast<HANDLE>(socket.socketDescriptor()), &pid)
++        || !isMatchingProcess(pid, instanceName(GetCurrentProcess()))) {
++        return false;
++    }
++    if (!stop) {
++        AllowSetForegroundWindow(pid);
++    }
++    if (socket.write(stop ? "X" : "O", 1) != 1) {
++        return false;
++    }
++    return (socket.bytesAvailable() || socket.waitForReadyRead(750)) && socket.read(1) == "1";
++}
++
++bool Konsole::listenForStandby(MainWindow *window)
++{
++    auto *server = new QLocalServer(window);
++    server->setSocketOptions(QLocalServer::UserAccessOption);
++    if (!reservation || !server->listen(standbyName())) {
++        return false;
++    }
++    QObject::connect(window, &QObject::destroyed, qApp, []() {
++        if (reservation) {
++            QCoreApplication::quit();
++        }
++    });
++    QObject::connect(server, &QLocalServer::newConnection, window, [server, window]() {
++        while (auto *socket = server->nextPendingConnection()) {
++            ULONG pid;
++            if (!GetNamedPipeClientProcessId(reinterpret_cast<HANDLE>(socket->socketDescriptor()), &pid)
++                || !isMatchingProcess(pid, instanceName(GetCurrentProcess()))) {
++                socket->abort();
++                socket->deleteLater();
++                continue;
++            }
++            QObject::connect(socket, &QLocalSocket::disconnected, socket, &QObject::deleteLater);
++            QTimer::singleShot(1000, socket, &QLocalSocket::abort);
++            const auto accept = [socket, server, window]() {
++                if (!socket->bytesAvailable()) {
++                    return;
++                }
++                const auto request = socket->read(1);
++                if (!reservation || (request != "O" && request != "X")) {
++                    socket->abort();
++                    return;
++                }
++                releaseReservation();
++                server->close();
++                socket->write("1", 1);
++                socket->disconnectFromServer();
++                if (request == "X") {
++                    QCoreApplication::quit();
++                    return;
++                }
++                qApp->setProperty("konsoleInteractive", true);
++                window->show();
++                window->raise();
++                window->activateWindow();
++                if (qEnvironmentVariableIsSet("KONSOLE_TRACE_STARTUP")) {
++                    qInfo("Konsole startup: standby activated");
++                }
++            };
++            QObject::connect(socket, &QLocalSocket::readyRead, window, accept);
++            accept();
++        }
++    });
++    SetEvent(reservation);
++    return true;
++}
++
++void Konsole::prepareNextStandby()
++{
++    QProcess::startDetached(QCoreApplication::applicationFilePath(), {QStringLiteral("--standby")}, QDir::homePath());
++}
 diff --git a/src/WindowsActivation.h b/src/WindowsActivation.h
 new file mode 100644
-index 000000000..bc7bf844a
+index 000000000..46427ed06
 --- /dev/null
 +++ b/src/WindowsActivation.h
-@@ -0,0 +1,16 @@
+@@ -0,0 +1,21 @@
 +/*
 +    SPDX-License-Identifier: GPL-2.0-or-later
 +*/
@@ -1455,6 +1868,11 @@ index 000000000..bc7bf844a
 +namespace Konsole
 +{
 +class Application;
++class MainWindow;
++bool requestStandby(bool stop);
++bool reserveStandby();
++bool listenForStandby(MainWindow *window);
++void prepareNextStandby();
 +
 +// The caller has already parsed the invocation and opted into process reuse.
 +// True means that the request was forwarded and the new process can exit.
@@ -1462,10 +1880,10 @@ index 000000000..bc7bf844a
 +}
 diff --git a/src/WindowsAppearance.cpp b/src/WindowsAppearance.cpp
 new file mode 100644
-index 000000000..48c0c5709
+index 000000000..ce5ba5970
 --- /dev/null
 +++ b/src/WindowsAppearance.cpp
-@@ -0,0 +1,167 @@
+@@ -0,0 +1,176 @@
 +/*
 +    SPDX-FileCopyrightText: 2026 Konsole for Windows contributors
 +    SPDX-License-Identifier: GPL-2.0-or-later
@@ -1488,6 +1906,8 @@ index 000000000..48c0c5709
 +#include <QModelIndex>
 +#include <QWidget>
 +
++#include <algorithm>
++
 +#include <qt_windows.h>
 +#include <dwmapi.h>
 +
@@ -1505,11 +1925,18 @@ index 000000000..48c0c5709
 +    // Use the same typefaces as plasma-integration without installing fonts
 +    // system-wide. Only load the specific files distributed with the app.
 +    const QString directory = QCoreApplication::applicationDirPath() + QStringLiteral("/data/fonts/");
++    // FreeType takes narrow paths. For ASCII paths it can open the files
++    // directly, avoiding eight persistent copies of the font data in Qt.
++    const bool asciiPath = std::all_of(directory.cbegin(), directory.cend(), [](QChar c) {
++        return c.unicode() < 0x80;
++    });
 +    for (const auto *family : {"Hack", "NotoSans"}) {
 +        for (const auto *variant : {"Regular", "Bold", "Italic", "BoldItalic"}) {
 +            const QString file = directory + QString::fromLatin1(family) + QLatin1Char('-') + QString::fromLatin1(variant) + QStringLiteral(".ttf");
-+            // The FreeType file API can lose characters in a Windows path.
-+            // QFile uses wide paths, including for portable installations.
++            if (asciiPath && QFontDatabase::addApplicationFont(file) >= 0) {
++                continue;
++            }
++            // Preserve the wide-path fallback for portable installations.
 +            QFile data(file);
 +            if (data.open(QIODevice::ReadOnly)) {
 +                QFontDatabase::addApplicationFontFromData(data.readAll());
@@ -2070,10 +2497,10 @@ index 000000000..0da51c40c
 +#endif
 diff --git a/src/WindowsWindowEffects.cpp b/src/WindowsWindowEffects.cpp
 new file mode 100644
-index 000000000..dc34304aa
+index 000000000..7dd482141
 --- /dev/null
 +++ b/src/WindowsWindowEffects.cpp
-@@ -0,0 +1,354 @@
+@@ -0,0 +1,409 @@
 +/*
 +    SPDX-FileCopyrightText: 2026 Konsole Windows port contributors
 +    SPDX-License-Identifier: GPL-2.0-or-later
@@ -2082,6 +2509,7 @@ index 000000000..dc34304aa
 +#include "WindowsWindowEffects.h"
 +
 +#include <QEvent>
++#include <QGuiApplication>
 +#include <QTimer>
 +#include <QWidget>
 +#include <QWindow>
@@ -2090,8 +2518,10 @@ index 000000000..dc34304aa
 +#include <dwmapi.h>
 +#include <dcomp.h>
 +#include <wrl/client.h>
++#include <algorithm>
 +#include <bit>
 +#include <vector>
++#include <utility>
 +
 +#include <konsoledebug.h>
 +
@@ -2260,8 +2690,9 @@ index 000000000..dc34304aa
 +        bool changed = moved || scale != dpi;
 +        if (changed) {
 +            const D2D_RECT_F clip{float(expanded.left), float(expanded.top), float(expanded.right), float(expanded.bottom)};
-+            if (FAILED(filter->SetStandardDeviation(sigma)) || FAILED(stack->SetClip(clip))
-+                || FAILED(root->SetOffsetX(-float(view.left))) || FAILED(root->SetOffsetY(-float(view.top)))) {
++            if ((scale != dpi && FAILED(filter->SetStandardDeviation(sigma))) || FAILED(stack->SetClip(clip))
++                || (viewport.left != view.left && FAILED(root->SetOffsetX(-float(view.left))))
++                || (viewport.top != view.top && FAILED(root->SetOffsetY(-float(view.top))))) {
 +                return false;
 +            }
 +            dpi = scale;
@@ -2293,25 +2724,41 @@ index 000000000..dc34304aa
 +            if (GetWindowDisplayAffinity(w, &affinity) && affinity != WDA_NONE) {
 +                break;
 +            }
-+            const bool reuse = index < layers.size() && layers[index]->window == w
-+                && layers[index]->rect.right - layers[index]->rect.left == r.right - r.left
-+                && layers[index]->rect.bottom - layers[index]->rect.top == r.bottom - r.top;
-+            if (!reuse) {
-+                while (layers.size() > index) {
-+                    stack->RemoveVisual(layers.back()->placement.Get());
-+                    layers.pop_back();
++            // The prefix is already in desktop order. Keep the rest of the
++            // live thumbnails when a foreground window moves in or out.
++            const auto next = layers.begin() + index;
++            const auto found = std::find_if(next, layers.end(), [w](const auto &entry) { return entry->window == w; });
++            const bool reuse = found != layers.end()
++                && (*found)->rect.right - (*found)->rect.left == r.right - r.left
++                && (*found)->rect.bottom - (*found)->rect.top == r.bottom - r.top;
++            if (!reuse || found != next) {
++                std::unique_ptr<Layer> entry;
++                if (found != layers.end()) {
++                    if (FAILED(stack->RemoveVisual((*found)->placement.Get()))) {
++                        return false;
++                    }
++                    if (reuse) {
++                        entry = std::move(*found);
++                    }
++                    layers.erase(found);
 +                    changed = true;
 +                }
-+                auto layer = std::make_unique<Layer>();
-+                layer->window = w;
-+                layer->rect = r;
-+                // Enumerating nearest first. An explicit sibling keeps
-+                // overlapping windows in their original desktop order.
-+                auto *above = layers.empty() ? nullptr : layers.back()->placement.Get();
-+                if (!add(*layer) || FAILED(stack->AddVisual(layer->placement.Get(), FALSE, above))) {
++                if (!entry) {
++                    entry = std::make_unique<Layer>();
++                    entry->window = w;
++                    entry->rect = r;
++                    if (!add(*entry)) {
++                        break;
++                    }
++                }
++                // Insert below the previous sibling, or above the entire
++                // existing stack for the nearest window.
++                auto *above = index ? layers[index - 1]->placement.Get() : nullptr;
++                if (FAILED(stack->AddVisual(entry->placement.Get(), index == 0, above))) {
 +                    break;
 +                }
-+                layers.push_back(std::move(layer));
++                layers.insert(layers.begin() + index, std::move(entry));
++                changed = true;
 +            }
 +            Layer &layer = *layers[index++];
 +            if (!reuse || !EqualRect(&layer.rect, &r)) {
@@ -2355,6 +2802,17 @@ index 000000000..dc34304aa
 +
 +WindowsWindowEffects::~WindowsWindowEffects() = default;
 +
++void WindowsWindowEffects::revealFirstFrame()
++{
++    const auto id = std::exchange(_cloakedWindow, quintptr(0));
++    _awaitingPaint = false;
++    if (id && id == _window->internalWinId()) {
++        const BOOL cloak = FALSE;
++        DwmSetWindowAttribute(reinterpret_cast<HWND>(id), DWMWA_CLOAK, &cloak, sizeof(cloak));
++        refresh();
++    }
++}
++
 +void WindowsWindowEffects::refresh()
 +{
 +    if (_backdrop && !_backdrop->sync()) {
@@ -2377,6 +2835,7 @@ index 000000000..dc34304aa
 +    if (watched == _window) {
 +        switch (event->type()) {
 +        case QEvent::Hide:
++            revealFirstFrame();
 +            _timer->stop();
 +            _backdrop.reset();
 +            break;
@@ -2385,6 +2844,29 @@ index 000000000..dc34304aa
 +            refresh();
 +            break;
 +        case QEvent::Show:
++            if (std::exchange(_firstShow, false) && QGuiApplication::platformName() == QStringLiteral("windows")) {
++                // Hide only the unpainted native surface. Qt still lays out
++                // and paints the real window. Never wait for shell output.
++                const auto id = _window->internalWinId();
++                const auto hwnd = reinterpret_cast<HWND>(id);
++                const BOOL cloak = TRUE;
++                DWORD existing = 0;
++                if (hwnd && SUCCEEDED(DwmGetWindowAttribute(hwnd, DWMWA_CLOAKED, &existing, sizeof(existing))) && !existing
++                    && SUCCEEDED(DwmSetWindowAttribute(hwnd, DWMWA_CLOAK, &cloak, sizeof(cloak)))) {
++                    _cloakedWindow = id;
++                    _awaitingPaint = true;
++                    // Some drivers suppress paint for occluded surfaces.
++                    QTimer::singleShot(100, this, &WindowsWindowEffects::revealFirstFrame);
++                }
++            }
++            apply();
++            break;
++        case QEvent::Paint:
++            if (std::exchange(_awaitingPaint, false)) {
++                // Run after the backing store has flushed this paint event.
++                QTimer::singleShot(0, this, &WindowsWindowEffects::revealFirstFrame);
++            }
++            break;
 +        case QEvent::WinIdChange:
 +        case QEvent::ThemeChange:
 +        case QEvent::WindowStateChange:
@@ -2430,10 +2912,10 @@ index 000000000..dc34304aa
 +}
 diff --git a/src/WindowsWindowEffects.h b/src/WindowsWindowEffects.h
 new file mode 100644
-index 000000000..c29ce40e1
+index 000000000..b12792a08
 --- /dev/null
 +++ b/src/WindowsWindowEffects.h
-@@ -0,0 +1,36 @@
+@@ -0,0 +1,40 @@
 +/*
 +    SPDX-FileCopyrightText: 2026 Konsole Windows port contributors
 +    SPDX-License-Identifier: GPL-2.0-or-later
@@ -2462,12 +2944,16 @@ index 000000000..c29ce40e1
 +private:
 +    void apply();
 +    void refresh();
++    void revealFirstFrame();
 +    struct Backdrop;
 +    std::unique_ptr<Backdrop> _backdrop;
 +    QTimer *_timer;
 +
 +    QWidget *const _window;
 +    bool _blur = false;
++    bool _firstShow = true;
++    bool _awaitingPaint = false;
++    quintptr _cloakedWindow = 0;
 +};
 +}
 diff --git a/src/autotests/CMakeLists.txt b/src/autotests/CMakeLists.txt
@@ -3044,7 +3530,7 @@ index d22d06640..7be084341 100644
  
      KPluginFactory::Result<KParts::Part> result = KPluginFactory::instantiatePlugin<KParts::Part>(metaData, this);
 diff --git a/src/autotests/Vt102EmulationTest.cpp b/src/autotests/Vt102EmulationTest.cpp
-index 1baac1762..9011c0774 100644
+index 1baac1762..ababeafec 100644
 --- a/src/autotests/Vt102EmulationTest.cpp
 +++ b/src/autotests/Vt102EmulationTest.cpp
 @@ -9,6 +9,9 @@
@@ -3057,7 +3543,237 @@ index 1baac1762..9011c0774 100644
  
  // The below is to verify the old #defines match the new constexprs
  // Just copy/paste for now from Vt102Emulation.cpp
-@@ -765,6 +768,91 @@ void Vt102EmulationTest::testKittyKeyboardTextKeys()
+@@ -433,6 +436,61 @@ void Vt102EmulationTest::testTokenFunctions()
+     QCOMPARE(token_vt52('>'), TY_VT52('>'));
+ }
+ 
++void Vt102EmulationTest::testAsciiRuns()
++{
++    // A single-character feed always exercises the original scalar path.
++    TestEmulation batch;
++    TestEmulation scalar;
++    for (auto *em : {&batch, &scalar}) {
++        em->reset();
++        em->setImageSize(8, 23);
++    }
++    const auto compare = [&](const QString &input) {
++        const auto chars = input.toUcs4();
++        batch.receiveChars(chars);
++        for (const uint c : chars) {
++            scalar.receiveChars({c});
++        }
++        Screen *a = batch._currentScreen;
++        Screen *b = scalar._currentScreen;
++        QCOMPARE(a->getCursorX(), b->getCursorX());
++        QCOMPARE(a->getCursorY(), b->getCursorY());
++        QCOMPARE(a->hasSelection(), b->hasSelection());
++        const auto rows = a->getLineProperties(0, 7);
++        const auto reference = b->getLineProperties(0, 7);
++        for (int y = 0; y < 8; ++y) {
++            QCOMPARE(rows.at(y).flags.all, reference.at(y).flags.all);
++            QCOMPARE(rows.at(y).length, reference.at(y).length);
++        }
++        QVector<Character> actual(8 * 23), expected(8 * 23);
++        a->getImage(actual.data(), actual.size(), 0, 7);
++        b->getImage(expected.data(), expected.size(), 0, 7);
++        for (int i = 0; i < actual.size(); ++i) {
++            QVERIFY(actual.at(i) == expected.at(i));
++            QCOMPARE(actual.at(i).flags, expected.at(i).flags);
++        }
++    };
++
++    QString printable;
++    for (uint c = 32; c < 127; ++c) {
++        printable += QChar(ushort(c));
++    }
++    compare(printable);
++    compare(QStringLiteral("\033[1;34mBold and blue\033[0m plain\033[4b"));
++    compare(QStringLiteral("Latin e\u0301 \u4e2d\u6587 wide \U0001f680 tail"));
++    compare(QStringLiteral("\033(0lqqqk\033(B ASCII\033(A#####\033(B"));
++    compare(QStringLiteral("\033[1;1H\033[4hInserted words\033[4l"));
++    compare(QStringLiteral("\033[?7l\033[2;21Hno wrapping\033[?7h"));
++    compare(QStringLiteral("\033[3;1H\033#6double width line\033["));
++    compare(QStringLiteral("4;1Hcursor moved"));
++    for (auto *em : {&batch, &scalar}) {
++        em->_currentScreen->setSelectionStart(1, 0, false);
++        em->_currentScreen->setSelectionEnd(5, 0, false);
++    }
++    compare(QStringLiteral("\033[1;1Hreplace selection"));
++    compare(printable.repeated(8));
++}
++
+ void Vt102EmulationTest::testBufferedUpdates()
+ {
+     TestEmulation em;
+@@ -470,7 +528,7 @@ void Vt102EmulationTest::testKittyKeyboardPushPopQuery()
+     em.setCodec(TestEmulation::Utf8Codec);
+ 
+     // Initially, flags should be 0
+-    // Query: CSI ? u  → should respond CSI ? 0 u
++    // Query: CSI ? u  â†’ should respond CSI ? 0 u
+     const char query[] = "\033[?u";
+     em.receiveData(query, sizeof(query) - 1);
+     QCOMPARE(em.lastSent, QByteArray("\033[?0u"));
+@@ -479,7 +537,7 @@ void Vt102EmulationTest::testKittyKeyboardPushPopQuery()
+     const char push1[] = "\033[>1u";
+     em.receiveData(push1, sizeof(push1) - 1);
+ 
+-    // Query again — should be 1
++    // Query again â€” should be 1
+     em.receiveData(query, sizeof(query) - 1);
+     QCOMPARE(em.lastSent, QByteArray("\033[?1u"));
+ 
+@@ -487,7 +545,7 @@ void Vt102EmulationTest::testKittyKeyboardPushPopQuery()
+     const char push3[] = "\033[>3u";
+     em.receiveData(push3, sizeof(push3) - 1);
+ 
+-    // Query — should be 3 (top of stack)
++    // Query â€” should be 3 (top of stack)
+     em.receiveData(query, sizeof(query) - 1);
+     QCOMPARE(em.lastSent, QByteArray("\033[?3u"));
+ 
+@@ -495,18 +553,18 @@ void Vt102EmulationTest::testKittyKeyboardPushPopQuery()
+     const char pop1[] = "\033[<1u";
+     em.receiveData(pop1, sizeof(pop1) - 1);
+ 
+-    // Query — should be back to 1
++    // Query â€” should be back to 1
+     em.receiveData(query, sizeof(query) - 1);
+     QCOMPARE(em.lastSent, QByteArray("\033[?1u"));
+ 
+     // Pop 1 more entry
+     em.receiveData(pop1, sizeof(pop1) - 1);
+ 
+-    // Query — should be 0 (empty stack)
++    // Query â€” should be 0 (empty stack)
+     em.receiveData(query, sizeof(query) - 1);
+     QCOMPARE(em.lastSent, QByteArray("\033[?0u"));
+ 
+-    // Pop from empty stack — should be harmless
++    // Pop from empty stack â€” should be harmless
+     em.receiveData(pop1, sizeof(pop1) - 1);
+     em.receiveData(query, sizeof(query) - 1);
+     QCOMPARE(em.lastSent, QByteArray("\033[?0u"));
+@@ -530,13 +588,13 @@ void Vt102EmulationTest::testKittyKeyboardSet()
+     em.receiveData(query, sizeof(query) - 1);
+     QCOMPARE(em.lastSent, QByteArray("\033[?5u"));
+ 
+-    // Set flags=2, mode=2 (OR): CSI = 2 ; 2 u → 5 | 2 = 7
++    // Set flags=2, mode=2 (OR): CSI = 2 ; 2 u â†’ 5 | 2 = 7
+     const char set_or[] = "\033[=2;2u";
+     em.receiveData(set_or, sizeof(set_or) - 1);
+     em.receiveData(query, sizeof(query) - 1);
+     QCOMPARE(em.lastSent, QByteArray("\033[?7u"));
+ 
+-    // Set flags=4, mode=3 (AND-NOT): CSI = 4 ; 3 u → 7 & ~4 = 3
++    // Set flags=4, mode=3 (AND-NOT): CSI = 4 ; 3 u â†’ 7 & ~4 = 3
+     const char set_andnot[] = "\033[=4;3u";
+     em.receiveData(set_andnot, sizeof(set_andnot) - 1);
+     em.receiveData(query, sizeof(query) - 1);
+@@ -630,32 +688,32 @@ void Vt102EmulationTest::testKittyKeyboardLegacyKeys()
+     const char push1[] = "\033[>1u";
+     em.receiveData(push1, sizeof(push1) - 1);
+ 
+-    // Up arrow with no modifiers — should use legacy encoding
++    // Up arrow with no modifiers â€” should use legacy encoding
+     QKeyEvent upPress(QEvent::KeyPress, Qt::Key_Up, Qt::NoModifier);
+     em.sendKeyEvent(&upPress);
+     QCOMPARE(em.lastSent, QByteArray("\033[A"));
+ 
+-    // Up arrow with Ctrl — should use legacy encoding with modifiers
++    // Up arrow with Ctrl â€” should use legacy encoding with modifiers
+     QKeyEvent upCtrl(QEvent::KeyPress, Qt::Key_Up, Qt::ControlModifier);
+     em.sendKeyEvent(&upCtrl);
+     QCOMPARE(em.lastSent, QByteArray("\033[1;5A"));
+ 
+-    // F5 with no modifiers — legacy tilde encoding
++    // F5 with no modifiers â€” legacy tilde encoding
+     QKeyEvent f5Press(QEvent::KeyPress, Qt::Key_F5, Qt::NoModifier);
+     em.sendKeyEvent(&f5Press);
+     QCOMPARE(em.lastSent, QByteArray("\033[15~"));
+ 
+-    // F1 with no modifiers — SS3 encoding
++    // F1 with no modifiers â€” SS3 encoding
+     QKeyEvent f1Press(QEvent::KeyPress, Qt::Key_F1, Qt::NoModifier);
+     em.sendKeyEvent(&f1Press);
+     QCOMPARE(em.lastSent, QByteArray("\033OP"));
+ 
+-    // F1 with Shift — CSI 1;2 P
++    // F1 with Shift â€” CSI 1;2 P
+     QKeyEvent f1Shift(QEvent::KeyPress, Qt::Key_F1, Qt::ShiftModifier);
+     em.sendKeyEvent(&f1Shift);
+     QCOMPARE(em.lastSent, QByteArray("\033[1;2P"));
+ 
+-    // Delete key — CSI 3 ~
++    // Delete key â€” CSI 3 ~
+     QKeyEvent delPress(QEvent::KeyPress, Qt::Key_Delete, Qt::NoModifier);
+     em.sendKeyEvent(&delPress);
+     QCOMPARE(em.lastSent, QByteArray("\033[3~"));
+@@ -695,17 +753,17 @@ void Vt102EmulationTest::testKittyKeyboardTextKeys()
+         const char push1[] = "\033[>1u";
+         em.receiveData(push1, sizeof(push1) - 1);
+ 
+-        // Ctrl+A → CSI 97;5u
++        // Ctrl+A â†’ CSI 97;5u
+         QKeyEvent ctrlA(QEvent::KeyPress, Qt::Key_A, Qt::ControlModifier, QStringLiteral("\x01"));
+         em.sendKeyEvent(&ctrlA);
+         QCOMPARE(em.lastSent, QByteArray("\033[97;5u"));
+ 
+-        // Alt+A → CSI 97;3u
++        // Alt+A â†’ CSI 97;3u
+         QKeyEvent altA(QEvent::KeyPress, Qt::Key_A, Qt::AltModifier, QStringLiteral("a"));
+         em.sendKeyEvent(&altA);
+         QCOMPARE(em.lastSent, QByteArray("\033[97;3u"));
+ 
+-        // Ctrl+Shift+A → CSI 97;6u
++        // Ctrl+Shift+A â†’ CSI 97;6u
+         QKeyEvent ctrlShiftA(QEvent::KeyPress, Qt::Key_A, Qt::ControlModifier | Qt::ShiftModifier, QStringLiteral("\x01"));
+         em.sendKeyEvent(&ctrlShiftA);
+         QCOMPARE(em.lastSent, QByteArray("\033[97;6u"));
+@@ -720,19 +778,19 @@ void Vt102EmulationTest::testKittyKeyboardTextKeys()
+         const char push1[] = "\033[>1u";
+         em.receiveData(push1, sizeof(push1) - 1);
+ 
+-        // Plain 'a' → falls through to legacy (no CSI u sent)
++        // Plain 'a' â†’ falls through to legacy (no CSI u sent)
+         em.lastSent.clear();
+         QKeyEvent plainA(QEvent::KeyPress, Qt::Key_A, Qt::NoModifier, QStringLiteral("a"));
+         em.sendKeyEvent(&plainA);
+         QVERIFY2(!em.lastSent.contains("\033["), "plain 'a' with flag 1 should use legacy, not CSI u");
+ 
+-        // Shift+A → falls through to legacy (shift consumed by uppercase)
++        // Shift+A â†’ falls through to legacy (shift consumed by uppercase)
+         em.lastSent.clear();
+         QKeyEvent shiftA(QEvent::KeyPress, Qt::Key_A, Qt::ShiftModifier, QStringLiteral("A"));
+         em.sendKeyEvent(&shiftA);
+         QVERIFY2(!em.lastSent.contains("\033["), "Shift+A with flag 1 should use legacy, not CSI u");
+ 
+-        // Space → falls through to legacy
++        // Space â†’ falls through to legacy
+         em.lastSent.clear();
+         QKeyEvent space(QEvent::KeyPress, Qt::Key_Space, Qt::NoModifier, QStringLiteral(" "));
+         em.sendKeyEvent(&space);
+@@ -748,23 +806,108 @@ void Vt102EmulationTest::testKittyKeyboardTextKeys()
+         const char push8[] = "\033[>8u";
+         em.receiveData(push8, sizeof(push8) - 1);
+ 
+-        // Plain 'a' → CSI 97 u
++        // Plain 'a' â†’ CSI 97 u
+         QKeyEvent plainA(QEvent::KeyPress, Qt::Key_A, Qt::NoModifier, QStringLiteral("a"));
+         em.sendKeyEvent(&plainA);
+         QCOMPARE(em.lastSent, QByteArray("\033[97u"));
+ 
+-        // Shift+A → CSI 97;2u
++        // Shift+A â†’ CSI 97;2u
+         QKeyEvent shiftA(QEvent::KeyPress, Qt::Key_A, Qt::ShiftModifier, QStringLiteral("A"));
+         em.sendKeyEvent(&shiftA);
+         QCOMPARE(em.lastSent, QByteArray("\033[97;2u"));
+ 
+-        // Space → CSI 32 u
++        // Space â†’ CSI 32 u
+         QKeyEvent space(QEvent::KeyPress, Qt::Key_Space, Qt::NoModifier, QStringLiteral(" "));
+         em.sendKeyEvent(&space);
+         QCOMPARE(em.lastSent, QByteArray("\033[32u"));
      }
  }
  
@@ -3150,11 +3866,14 @@ index 1baac1762..9011c0774 100644
  
  #include "moc_Vt102EmulationTest.cpp"
 diff --git a/src/autotests/Vt102EmulationTest.h b/src/autotests/Vt102EmulationTest.h
-index df9cc6e99..c960f87cb 100644
+index df9cc6e99..d0b184bd5 100644
 --- a/src/autotests/Vt102EmulationTest.h
 +++ b/src/autotests/Vt102EmulationTest.h
-@@ -34,6 +34,11 @@ private Q_SLOTS:
+@@ -32,8 +32,14 @@ private Q_SLOTS:
+     void testTokenizingVT52_data();
+     void testTokenizingVT52();
  
++    void testAsciiRuns();
      void testBufferedUpdates();
  
 +#ifdef Q_OS_WIN
@@ -3463,7 +4182,7 @@ index 07242856f..ead4ca73b 100644
      // pointer to start of mmap'ed file data, or 0 if the file is not mmap'ed
      uchar *_fileMap;
 diff --git a/src/main.cpp b/src/main.cpp
-index 6cf6f38ac..04b9b5eb6 100644
+index 6cf6f38ac..49b38e356 100644
 --- a/src/main.cpp
 +++ b/src/main.cpp
 @@ -15,6 +15,10 @@
@@ -3499,7 +4218,25 @@ index 6cf6f38ac..04b9b5eb6 100644
  
  // restore sessions saved by KDE.
  void restoreSession(Application &app);
-@@ -164,10 +172,16 @@ int main(int argc, char *argv[])
+@@ -154,6 +162,17 @@ int main(int argc, char *argv[])
+ #endif
+ 
+     auto app = new QApplication(argc, argv);
++#ifdef Q_OS_WIN
++    const auto invocation = app->arguments();
++    const bool standby = invocation.size() == 2 && invocation.last() == QStringLiteral("--standby");
++    const bool stopStandby = invocation.size() == 2 && invocation.last() == QStringLiteral("--stop-standby");
++    const bool ordinary = invocation.size() == 1 && !app->isSessionRestored() && QDir::current() == QDir::home();
++    if (((ordinary || stopStandby) && Konsole::requestStandby(stopStandby)) || stopStandby
++        || (standby && !Konsole::reserveStandby())) {
++        delete app;
++        return 0;
++    }
++#endif
+ 
+     /**
+      * trigger initialisation of proper application style
+@@ -164,10 +183,16 @@ int main(int argc, char *argv[])
      app->setStyle(new MenuStyle(app->style()->name()));
  
      migrateRenamedConfigKeys();
@@ -3516,12 +4253,25 @@ index 6cf6f38ac..04b9b5eb6 100644
  
      KAboutData about(QStringLiteral("konsole"),
                       i18nc("@title", "Konsole"),
-@@ -245,6 +259,13 @@ int main(int argc, char *argv[])
+@@ -194,6 +219,12 @@ int main(int argc, char *argv[])
+ 
+     parser->process(args);
+     about.processCommandLine(parser.data());
++#ifdef Q_OS_WIN
++    if (parser->isSet(QStringLiteral("standby")) && !standby) {
++        delete app;
++        return 1;
++    }
++#endif
+ 
+ #if HAVE_DBUS
+     // on wayland: init token if we are launched by Konsole and have none
+@@ -245,6 +276,13 @@ int main(int argc, char *argv[])
      // The activateRequested() signal is emitted when a second instance
      // of Konsole is started.
      QObject::connect(&dbusService, &KDBusService::activateRequested, &konsoleApp, &Application::slotActivateRequested);
 +#elif defined(Q_OS_WIN)
-+    if (Konsole::KonsoleSettings::useSingleInstance() && !app->isSessionRestored() && !parser->isSet(QStringLiteral("separate"))
++    if (!standby && Konsole::KonsoleSettings::useSingleInstance() && !app->isSessionRestored() && !parser->isSet(QStringLiteral("separate"))
 +        && !parser->isSet(QStringLiteral("list-profiles")) && !parser->isSet(QStringLiteral("list-profile-properties"))
 +        && Konsole::forwardWindowsActivation(konsoleApp, app->arguments())) {
 +        delete app;
@@ -3530,7 +4280,41 @@ index 6cf6f38ac..04b9b5eb6 100644
  #endif
  
      if (app->isSessionRestored()) {
-@@ -274,6 +295,7 @@ int main(int argc, char *argv[])
+@@ -269,11 +307,41 @@ int main(int argc, char *argv[])
+ 
+     // Since we've allocated the QApplication on the heap for the KDBusService workaround,
+     // we need to delete it manually before returning from main().
++#ifdef Q_OS_WIN
++    bool refill = false;
++    if (ordinary || standby) {
++        for (QWidget *widget : QApplication::topLevelWidgets()) {
++            auto *window = qobject_cast<Konsole::MainWindow *>(widget);
++            if (!window || !window->property("konsoleStandbyEligible").toBool()) {
++                continue;
++            }
++            app->setProperty("konsoleInteractive", !standby);
++            if (standby && !Konsole::listenForStandby(window)) {
++                delete app;
++                return 1;
++            }
++            // Only replenish after a real interactive window has closed.
++            // Never restart a stopped standby or a headless test.
++            if (app->platformName() == QStringLiteral("windows")) {
++                QObject::connect(app, &QApplication::lastWindowClosed, app, [&refill]() {
++                    refill = !QCoreApplication::closingDown() && !qApp->isSavingSession() && qApp->property("konsoleInteractive").toBool();
++                });
++            }
++            break;
++        }
++    }
++#endif
+     int ret = app->exec();
++#ifdef Q_OS_WIN
++    if (refill && ret == 0) {
++        Konsole::prepareNextStandby();
++    }
++#endif
+     delete app;
      return ret;
  }
  
@@ -3538,7 +4322,7 @@ index 6cf6f38ac..04b9b5eb6 100644
  bool shouldUseNewProcess(int argc, char *argv[])
  {
      // The "unique process" model of konsole is incompatible with some or all
-@@ -336,6 +358,9 @@ bool shouldUseNewProcess(int argc, char *argv[])
+@@ -336,6 +404,9 @@ bool shouldUseNewProcess(int argc, char *argv[])
      // so that the current environment is propagated into the shells of the new
      // Konsole and any debug output or warnings from Konsole are written to
      // the current terminal
@@ -3548,7 +4332,7 @@ index 6cf6f38ac..04b9b5eb6 100644
      bool hasControllingTTY = false;
      const int fd = QT_OPEN("/dev/tty", O_RDONLY);
      if (fd != -1) {
-@@ -344,7 +369,9 @@ bool shouldUseNewProcess(int argc, char *argv[])
+@@ -344,7 +415,9 @@ bool shouldUseNewProcess(int argc, char *argv[])
      }
  
      return hasControllingTTY;
@@ -5343,7 +6127,7 @@ index 000000000..62b6aa5b9
 +    return result;
 +}
 diff --git a/src/session/Session.cpp b/src/session/Session.cpp
-index 288fe2797..8427bb12b 100644
+index 288fe2797..421ccf470 100644
 --- a/src/session/Session.cpp
 +++ b/src/session/Session.cpp
 @@ -3,6 +3,7 @@
@@ -5528,7 +6312,7 @@ index 288fe2797..8427bb12b 100644
      const auto originalEnvironment = _shellProcess->environment();
      _shellProcess->setProgram(exec);
      _shellProcess->setEnvironment(originalEnvironment + fullEnv);
-@@ -632,6 +658,29 @@ void Session::run()
+@@ -632,6 +658,47 @@ void Session::run()
      _shellProcess->setEnvironment(originalEnvironment);
      const auto result = _shellProcess->start(context.program, arguments, fullEnv);
  #else // Q_OS_WIN
@@ -5540,6 +6324,24 @@ index 288fe2797..8427bb12b 100644
 +    // session. No PowerShell startup file is modified.
 +    if (arguments.isEmpty() && QFileInfo(exec).fileName().compare(QLatin1String("pwsh.exe"), Qt::CaseInsensitive) == 0
 +        && fullEnv.contains(QStringLiteral("KONSOLE_SHELL_INTEGRATION=1"), Qt::CaseInsensitive)) {
++        if (qEnvironmentVariableIsSet("KONSOLE_TRACE_STARTUP")) {
++            // Diagnostic timing without recording shell data. A prompt glyph
++            // can straddle two ConPTY reads, so retain at most two bytes.
++            auto *trace = new QObject(this);
++            connect(_shellProcess, &Pty::receivedData, trace, [trace, tail = QByteArray()](const char *data, int length) mutable {
++                tail.append(data, length);
++                if (tail.contains("\xe2\x9d\xaf")) {
++                    qInfo("Konsole startup: PowerShell prompt received");
++                    trace->deleteLater();
++                }
++                tail = tail.right(2);
++            });
++        }
++        if (fullEnv.contains(QStringLiteral("KONSOLE_FAST_START=1"))) {
++            // Opt-in for a dedicated quick profile. Keep PSReadLine and
++            // normal interactive input, but skip user and machine scripts.
++            arguments << QStringLiteral("-NoProfile");
++        }
 +        arguments << QStringLiteral("-NoLogo") << QStringLiteral("-NoExit") << QStringLiteral("-Command")
 +                  << QStringLiteral("if ($ExecutionContext.SessionState.LanguageMode -eq 'FullLanguage') { & { "
 +                                    "$report = { if ($PWD.Provider.Name -eq 'FileSystem') { "
@@ -5558,7 +6360,7 @@ index 288fe2797..8427bb12b 100644
      const auto size = _emulation->imageSize();
      const int lines = size.height();
      const int cols = size.width();
-@@ -711,9 +760,22 @@ void Session::setSessionAttribute(int what, const QString &caption)
+@@ -711,9 +778,22 @@ void Session::setSessionAttribute(int what, const QString &caption)
      }
  
      if (what == CurrentDirectory) {
@@ -5581,7 +6383,7 @@ index 288fe2797..8427bb12b 100644
      }
  
      if (what == ProfileChange) {
-@@ -945,11 +1007,20 @@ void Session::refresh()
+@@ -945,11 +1025,20 @@ void Session::refresh()
      const QSize existingSize = _shellProcess->windowSize();
      const QSize existingPxSize = _shellProcess->pixelSize();
      _shellProcess->setWindowSize(existingSize.width() + 1, existingSize.height(), existingPxSize.width() + 1, existingPxSize.height());
@@ -5602,7 +6404,7 @@ index 288fe2797..8427bb12b 100644
  void Session::sendSignal(int signal)
  {
  #ifndef Q_OS_WIN
-@@ -964,7 +1035,9 @@ void Session::sendSignal(int signal)
+@@ -964,7 +1053,9 @@ void Session::sendSignal(int signal)
          qWarning() << "foreground process id not set, unable to send signal " << signal;
      }
  #else
@@ -5613,7 +6415,7 @@ index 288fe2797..8427bb12b 100644
  #endif
  }
  
-@@ -1009,6 +1082,7 @@ bool Session::kill(int signal)
+@@ -1009,6 +1100,7 @@ bool Session::kill(int signal)
          return false;
      }
  #else
@@ -5621,7 +6423,7 @@ index 288fe2797..8427bb12b 100644
      return false;
  #endif
  }
-@@ -1029,10 +1103,6 @@ void Session::close()
+@@ -1029,10 +1121,6 @@ void Session::close()
  
  bool Session::closeInNormalWay()
  {
@@ -5632,7 +6434,7 @@ index 288fe2797..8427bb12b 100644
      _autoClose = true;
      _closePerUserRequest = true;
  
-@@ -1047,6 +1117,10 @@ bool Session::closeInNormalWay()
+@@ -1047,6 +1135,10 @@ bool Session::closeInNormalWay()
          return true;
      }
  
@@ -5643,7 +6445,7 @@ index 288fe2797..8427bb12b 100644
      // try SIGHUP, afterwards do hard kill
      // this is the sequence used by most other terminal emulators like xterm, gnome-terminal, ...
      // see bug 401898 for details about tries to have some "soft-terminate" via EOF character
-@@ -1124,12 +1198,8 @@ void Session::sendMouseEvent(int buttons, int column, int line, int eventType)
+@@ -1124,12 +1216,8 @@ void Session::sendMouseEvent(int buttons, int column, int line, int eventType)
  
  void Session::done(int exitCode, QProcess::ExitStatus exitStatus)
  {
@@ -5656,7 +6458,7 @@ index 288fe2797..8427bb12b 100644
  
      if (!_autoClose) {
          _userTitle = i18nc("@info:shell This session is done", "Finished");
-@@ -1365,7 +1435,11 @@ QString Session::getDynamicTitle()
+@@ -1365,7 +1453,11 @@ QString Session::getDynamicTitle()
      QString title = tabTitleFormat(Session::LocalTabTitle);
      // search for and replace known marker
  
@@ -5668,7 +6470,7 @@ index 288fe2797..8427bb12b 100644
      bool dirOk = true;
      if (dir.isEmpty()) {
          // update current directory from process
-@@ -2166,7 +2240,11 @@ bool Session::isForegroundProcessActive()
+@@ -2166,7 +2258,11 @@ bool Session::isForegroundProcessActive()
      // On FreeBSD, after exiting the shell, the foreground GID is
      // an invalid value, and the "shell" PID is 0. Those are not equal,
      // so the check below would return true.
@@ -5681,7 +6483,7 @@ index 288fe2797..8427bb12b 100644
          return false;
      }
  
-@@ -2178,6 +2256,11 @@ bool Session::isForegroundProcessActive()
+@@ -2178,6 +2274,11 @@ bool Session::isForegroundProcessActive()
  
  QString Session::foregroundProcessName()
  {
@@ -5693,7 +6495,7 @@ index 288fe2797..8427bb12b 100644
      QString name;
  
      if (updateForegroundProcessInfo()) {
-@@ -2189,6 +2272,7 @@ QString Session::foregroundProcessName()
+@@ -2189,6 +2290,7 @@ QString Session::foregroundProcessName()
      }
  
      return name;
@@ -5701,7 +6503,7 @@ index 288fe2797..8427bb12b 100644
  }
  
  void Session::saveSession(KConfigGroup &group)
-@@ -2258,16 +2342,28 @@ QString Session::validDirectory(const QString &dir) const
+@@ -2258,16 +2360,28 @@ QString Session::validDirectory(const QString &dir) const
      QString validDir = dir;
      if (validDir.isEmpty()) {
          validDir = QDir::currentPath();
@@ -5755,7 +6557,7 @@ index 717a7df59..21e9888cc 100644
      void cancelZModem();
      bool isZModemBusy()
 diff --git a/src/session/SessionController.cpp b/src/session/SessionController.cpp
-index 5c118b1fb..c6fe9e18b 100644
+index 5c118b1fb..52208d9ce 100644
 --- a/src/session/SessionController.cpp
 +++ b/src/session/SessionController.cpp
 @@ -1,6 +1,7 @@
@@ -5776,7 +6578,19 @@ index 5c118b1fb..c6fe9e18b 100644
  
  #include "widgets/EditProfileDialog.h"
  #include "widgets/IncrementalSearchBar.h"
-@@ -246,6 +250,9 @@ SessionController::SessionController(Session *sessionParam, TerminalDisplay *vie
+@@ -199,6 +203,11 @@ SessionController::SessionController(Session *sessionParam, TerminalDisplay *vie
+ 
+     // update the title when the session starts
+     connect(session(), &Konsole::Session::started, this, &Konsole::SessionController::snapshot);
++#ifdef Q_OS_WIN
++    if (session()->isRunning()) {
++        QTimer::singleShot(0, this, &Konsole::SessionController::snapshot);
++    }
++#endif
+ 
+     // listen for output changes to set activity flag
+     connect(session()->emulation(), &Konsole::Emulation::outputChanged, this, &Konsole::SessionController::fireActivity);
+@@ -246,6 +255,9 @@ SessionController::SessionController(Session *sessionParam, TerminalDisplay *vie
      // before outputting bookmark.
      _bookmarkValidProgramsToClear =
          QStringList({QStringLiteral("bash"), QStringLiteral("fish"), QStringLiteral("sh"), QStringLiteral("tcsh"), QStringLiteral("zsh")});
@@ -5786,7 +6600,7 @@ index 5c118b1fb..c6fe9e18b 100644
  
      setupSearchBar();
      _searchBar->setVisible(_isSearchBarEnabled);
-@@ -412,15 +419,32 @@ void SessionController::rename()
+@@ -412,15 +424,32 @@ void SessionController::rename()
  
  void SessionController::openUrl(const QUrl &url)
  {
@@ -5819,7 +6633,7 @@ index 5c118b1fb..c6fe9e18b 100644
      } else if (url.scheme().isEmpty()) {
          // QUrl couldn't parse what the user entered into the URL field
          // so just dump it to the shell
-@@ -435,12 +459,24 @@ void SessionController::openUrl(const QUrl &url)
+@@ -435,12 +464,24 @@ void SessionController::openUrl(const QUrl &url)
          if (url.port() > -1) {
              sshCommand += QStringLiteral("-p %1 ").arg(url.port());
          }
@@ -5844,7 +6658,7 @@ index 5c118b1fb..c6fe9e18b 100644
          session()->sendTextToTerminal(sshCommand, QLatin1Char('\r'));
  
      } else if (url.scheme() == QLatin1String("telnet")) {
-@@ -954,12 +990,12 @@ void SessionController::setupExtraActions()
+@@ -954,12 +995,12 @@ void SessionController::setupExtraActions()
      action->setText(i18n("Reset Font Size"));
      collection->setDefaultShortcut(action, Qt::CTRL | Qt::ALT | Qt::Key_0);
  
@@ -5858,7 +6672,7 @@ index 5c118b1fb..c6fe9e18b 100644
      action = collection->addAction(QStringLiteral("sigstop-signal"));
      action->setText(i18n("&Suspend Task") + QStringLiteral(" (STOP)"));
      action->setData(SIGSTOP);
-@@ -974,12 +1010,14 @@ void SessionController::setupExtraActions()
+@@ -974,12 +1015,14 @@ void SessionController::setupExtraActions()
      action->setText(i18n("&Hangup") + QStringLiteral(" (HUP)"));
      action->setData(SIGHUP);
      sendSignalActions->addAction(action);
@@ -5873,7 +6687,7 @@ index 5c118b1fb..c6fe9e18b 100644
      action = collection->addAction(QStringLiteral("sigterm-signal"));
      action->setText(i18n("&Terminate Task") + QStringLiteral(" (TERM)"));
      action->setData(SIGTERM);
-@@ -1901,7 +1939,13 @@ void SessionController::clearHistoryAndReset()
+@@ -1901,7 +1944,13 @@ void SessionController::clearHistoryAndReset()
  
      Emulation *emulation = session()->emulation();
      emulation->reset(false, true);
@@ -5887,7 +6701,7 @@ index 5c118b1fb..c6fe9e18b 100644
      session()->setCodec(name);
      clearHistory();
  }
-@@ -2069,10 +2113,6 @@ void SessionController::sessionAttributeChanged()
+@@ -2069,10 +2118,6 @@ void SessionController::sessionAttributeChanged()
          title = session()->title(Session::NameRole);
      }
  
@@ -6041,10 +6855,18 @@ index 000000000..b5b6a5f5d
 +
 +#endif
 diff --git a/src/terminalDisplay/TerminalDisplay.cpp b/src/terminalDisplay/TerminalDisplay.cpp
-index f7fbddc92..993c568d2 100644
+index f7fbddc92..0bd934ce6 100644
 --- a/src/terminalDisplay/TerminalDisplay.cpp
 +++ b/src/terminalDisplay/TerminalDisplay.cpp
-@@ -67,6 +67,9 @@
+@@ -53,7 +53,6 @@
+ #include "filterHotSpots/TerminalImageFilterChain.h"
+ 
+ #include "../characters/ExtendedCharTable.h"
+-#include "../characters/LineBlockCharacters.h"
+ #include "../decoders/PlainTextDecoder.h"
+ #include "../widgets/KonsolePrintManager.h"
+ #include "../widgets/TerminalDisplayAccessible.h"
+@@ -67,6 +66,9 @@
  #include "session/Session.h"
  #include "session/SessionController.h"
  #include "session/SessionManager.h"
@@ -6054,7 +6876,138 @@ index f7fbddc92..993c568d2 100644
  #include "widgets/IncrementalSearchBar.h"
  
  #include "TerminalColor.h"
-@@ -3172,19 +3175,55 @@ void TerminalDisplay::dragEnterEvent(QDragEnterEvent *event)
+@@ -520,86 +522,51 @@ void TerminalDisplay::updateImage()
+     Q_ASSERT(_usedLines <= _lines);
+     Q_ASSERT(_usedColumns <= _columns);
+ 
+-    int y;
+-    int x;
+-    int len;
+-
+     const QPoint tL = contentsRect().topLeft();
+     const int tLx = tL.x();
+     const int tLy = tL.y();
+     _hasTextBlinker = false;
+ 
+-    CharacterColor cf; // undefined
+-
+     const int linesToUpdate = qBound(0, lines, _lines);
+     const int columnsToUpdate = qBound(0, columns, _columns);
+ 
+-    auto dirtyMask = new char[columnsToUpdate + 2];
+     QRegion dirtyRegion;
+ 
++#ifndef QT_NO_ACCESSIBILITY
++    const bool accessibilityActive = QAccessible::isActive();
+     std::optional<int> startDirtyIndex;
+     std::optional<int> endDirtyIndex;
++#else
++    constexpr bool accessibilityActive = false;
++#endif
+ 
+-    for (y = 0; y < linesToUpdate; ++y) {
+-        const Character *currentLine = &_image[y * _columns];
++    for (int y = 0; y < linesToUpdate; ++y) {
++        Character *const currentLine = &_image[y * _columns];
+         const Character *const newLine = &newimg[y * columns];
+ 
+         bool updateLine = false;
+ 
+-        // The dirty mask indicates which characters need repainting. We also
+-        // mark surrounding neighbors dirty, in case the character exceeds
+-        // its cell boundaries
+-        memset(dirtyMask, 0, columnsToUpdate + 2);
+-
+-        for (x = 0; x < columnsToUpdate; ++x) {
+-            if (newLine[x] != currentLine[x]) {
+-                dirtyMask[x] = 1;
+-
++        // Damage is tracked by whole row. Once a drawable cell differs,
++        // only accessibility needs further comparisons for the text range.
++        RenditionFlags lineRendition = 0;
++        for (int x = 0; x < columnsToUpdate; ++x) {
++            lineRendition |= newLine[x].rendition.all;
++            if ((accessibilityActive || !updateLine) && newLine[x] != currentLine[x]) {
++                updateLine |= !newLine[x].isRightHalfOfDoubleWide();
++#ifndef QT_NO_ACCESSIBILITY
+                 const int indexInImage = (y * columns) + x;
+                 if (!startDirtyIndex) {
+                     startDirtyIndex = indexInImage;
+                 }
+                 endDirtyIndex = indexInImage;
++#endif
+             }
+         }
+ 
+-        if (!_resizing) { // not while _resizing, we're expecting a paintEvent
+-            for (x = 0; x < columnsToUpdate; ++x) {
+-                _hasTextBlinker |= newLine[x].rendition.f.blink;
+-
+-                // Start drawing if this character or the next one differs.
+-                // We also take the next one into account to handle the situation
+-                // where characters exceed their cell width.
+-                if (dirtyMask[x] != 0) {
+-                    if (newLine[x + 0].isRightHalfOfDoubleWide()) {
+-                        continue;
+-                    }
+-                    const bool lineDraw = LineBlockCharacters::canDraw(newLine[x + 0].character);
+-                    const bool doubleWidth = (x + 1 == columnsToUpdate) ? false : newLine[x + 1].isRightHalfOfDoubleWide();
+-                    const RenditionFlags cr = newLine[x].rendition.all;
+-                    const CharacterColor clipboard = newLine[x].backgroundColor;
+-                    if (newLine[x].foregroundColor != cf) {
+-                        cf = newLine[x].foregroundColor;
+-                    }
+-                    const int lln = columnsToUpdate - x;
+-                    for (len = 1; len < lln; ++len) {
+-                        const Character &ch = newLine[x + len];
+-
+-                        if (ch.isRightHalfOfDoubleWide()) {
+-                            continue; // Skip trailing part of multi-col chars.
+-                        }
+-
+-                        const bool nextIsDoubleWidth = (x + len + 1 == columnsToUpdate) ? false : newLine[x + len + 1].isRightHalfOfDoubleWide();
+-
+-                        if (ch.foregroundColor != cf || ch.backgroundColor != clipboard || (ch.rendition.all & ~RE_EXTENDED_CHAR) != (cr & ~RE_EXTENDED_CHAR)
+-                            || (dirtyMask[x + len] == 0) || LineBlockCharacters::canDraw(ch.character) != lineDraw || nextIsDoubleWidth != doubleWidth) {
+-                            break;
+-                        }
+-                    }
+-                    updateLine = true;
+-                    x += len - 1;
+-                }
+-            }
++        if (_resizing) { // A paintEvent will cover the resized image.
++            updateLine = false;
++        } else {
++            _hasTextBlinker |= (lineRendition & RE_BLINK) != 0;
+         }
+ 
+         if (y >= _lineProperties.count() || y >= newLineProperties.count() || _lineProperties[y] != newLineProperties[y]) {
+@@ -621,7 +588,7 @@ void TerminalDisplay::updateImage()
+ 
+         // replace the line of characters in the old _image with the
+         // current line of the new _image
+-        memcpy((void *)currentLine, (const void *)newLine, columnsToUpdate * sizeof(Character));
++        memcpy(static_cast<void *>(currentLine), newLine, columnsToUpdate * sizeof(Character));
+     }
+     _lineProperties = newLineProperties;
+ 
+@@ -675,9 +642,12 @@ void TerminalDisplay::updateImage()
+         _blinkTextTimer->stop();
+         _textBlinking = false;
+     }
+-    delete[] dirtyMask;
+-
+ #ifndef QT_NO_ACCESSIBILITY
++    // Building the accessible text can copy the entire viewport on a scroll.
++    if (!accessibilityActive) {
++        return;
++    }
++
+     QAccessibleEvent dataChangeEvent(this, QAccessible::VisibleDataChanged);
+     QAccessible::updateAccessibility(&dataChangeEvent);
+     QAccessibleTextCursorEvent cursorEvent(this, _usedColumns * screenWindow()->screen()->getCursorY() + screenWindow()->screen()->getCursorX());
+@@ -3172,19 +3142,55 @@ void TerminalDisplay::dragEnterEvent(QDragEnterEvent *event)
  
  namespace
  {
@@ -6114,7 +7067,7 @@ index f7fbddc92..993c568d2 100644
  
          // Each filename(including the last) should be followed by one space.
          dropText += QLatin1Char(' ');
-@@ -3194,25 +3233,31 @@ QString extractDroppedText(const QList<QUrl> &urls)
+@@ -3194,25 +3200,31 @@ QString extractDroppedText(const QList<QUrl> &urls)
  
  void setupCdToUrlAction(const QString &dropText, const QUrl &url, QList<QAction *> &additionalActions, TerminalDisplay *display)
  {
@@ -6155,7 +7108,7 @@ index f7fbddc92..993c568d2 100644
      });
      additionalActions.append(cdAction);
  }
-@@ -3236,7 +3281,7 @@ void TerminalDisplay::dropEvent(QDropEvent *event)
+@@ -3236,7 +3248,7 @@ void TerminalDisplay::dropEvent(QDropEvent *event)
      QString dropText;
      if (!urls.isEmpty()) {
          // might invalidate mimeData thanks to job->exec()
@@ -6164,7 +7117,7 @@ index f7fbddc92..993c568d2 100644
  
          // If our target is local we will open a popup - otherwise the fallback kicks
          // in and the URLs will simply be pasted as text.
-@@ -3245,8 +3290,16 @@ void TerminalDisplay::dropEvent(QDropEvent *event)
+@@ -3245,8 +3257,16 @@ void TerminalDisplay::dropEvent(QDropEvent *event)
              // plus an additional Paste option.
  
              QAction *pasteAction = new QAction(i18n("&Paste Location"), this);

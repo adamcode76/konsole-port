@@ -87,6 +87,7 @@ private:
     QStringList m_customCommand;
 #ifdef Q_OS_WIN
     QString m_activationDirectory;
+    bool m_pluginsLoaded = false;
 #endif
     PluginManager m_pluginManager;
 };

@@ -776,7 +776,21 @@ void Vt102Emulation::apc_end()
 
 void Vt102Emulation::receiveChars(const QVector<uint> &chars)
 {
-    for (uint cc : chars) {
+    for (qsizetype pos = 0; pos < chars.size(); ++pos) {
+        const uint cc = chars.at(pos);
+        // Bypass per-cell dispatch only for unmapped text in Ground state.
+        // Keep control codes, partial sequences and alternate charsets on
+        // the normal state machine, even when input splits between reads.
+        if (_state == Ground && cc >= ' ' && cc <= '~' && chars.size() - pos >= 4) {
+            const auto &charset = _charset[_currentScreen == _screen[1]];
+            if (!charset.graphic && !charset.pound) {
+                const int written = _currentScreen->displayAscii(chars.constData() + pos, chars.size() - pos);
+                if (written > 0) {
+                    pos += written - 1;
+                    continue;
+                }
+            }
+        }
         // early out for displayable characters
         if (_state == Ground && ((cc >= 0x20 && cc <= 0x7E) || cc >= 0xA0)) {
             _currentScreen->displayCharacter(applyCharset(cc));

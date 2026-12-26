@@ -213,7 +213,13 @@ void MainWindow::updateUseTransparency()
     bool useTranslucency = WindowSystemInfo::compositingActive();
 
     setAttribute(Qt::WA_TranslucentBackground, useTranslucency);
+#ifdef Q_OS_WIN
+    // Do not let Win32 erase a translucent client area to white before
+    // the terminal's alpha backing store is ready.
+    setAttribute(Qt::WA_NoSystemBackground, useTranslucency);
+#else
     setAttribute(Qt::WA_NoSystemBackground, false);
+#endif
     WindowSystemInfo::HAVE_TRANSPARENCY = useTranslucency;
 }
 

@@ -30,6 +30,10 @@
 
 // Konsole
 #include "KonsoleSettings.h"
+#ifdef Q_OS_WIN
+#include "Emulation.h"
+#include "terminalDisplay/TerminalDisplay.h"
+#endif
 #include "MainWindow.h"
 #include "ShellCommand.h"
 #include "ViewManager.h"
@@ -49,7 +53,9 @@ Application::Application(QSharedPointer<QCommandLineParser> parser, const QStrin
     , m_parser(parser)
     , m_customCommand(customCommand)
 {
+#ifndef Q_OS_WIN
     m_pluginManager.loadAllPlugins();
+#endif
 }
 
 void Application::populateCommandLineParser(QCommandLineParser *parser)
@@ -108,6 +114,12 @@ void Application::populateCommandLineParser(QCommandLineParser *parser)
         QCommandLineOption({QStringLiteral("T"), QStringLiteral("title")}, QStringLiteral("Debian policy compatibility, not used"), QStringLiteral("value"));
     titleOption.setFlags(QCommandLineOption::HiddenFromHelp);
     parser->addOption(titleOption);
+#ifdef Q_OS_WIN
+    QCommandLineOption standby(QStringLiteral("standby"));
+    standby.setFlags(QCommandLineOption::HiddenFromHelp);
+    parser->addOption(standby);
+    parser->addOption(QCommandLineOption(QStringLiteral("stop-standby"), i18n("Close an unused Windows standby session")));
+#endif
 }
 
 QStringList Application::getCustomCommand(QStringList &args)
@@ -135,6 +147,12 @@ MainWindow *Application::newMainWindow()
 {
     WindowSystemInfo::HAVE_TRANSPARENCY = !m_parser->isSet(QStringLiteral("notransparency"));
 
+#ifdef Q_OS_WIN
+    if (!m_pluginsLoaded) {
+        m_pluginsLoaded = true;
+        m_pluginManager.loadAllPlugins();
+    }
+#endif
     auto window = new MainWindow();
 
     connect(window, &Konsole::MainWindow::newWindowRequest, this, &Konsole::Application::createWindow);
@@ -209,6 +227,45 @@ int Application::newInstance()
         return 0;
     }
 
+#ifdef Q_OS_WIN
+    // Overlap a fresh interactive PowerShell with plugin discovery, XMLGUI
+    // construction and font layout. Other programs need the final view size.
+    Session *early = nullptr;
+    if (m_customCommand.isEmpty() && !m_parser->isSet(QStringLiteral("layout"))
+        && !m_parser->isSet(QStringLiteral("tabs-from-file")) && !m_parser->isSet(QStringLiteral("p"))
+        && !m_parser->isSet(QStringLiteral("background-mode")) && !m_parser->isSet(QStringLiteral("new-tab"))
+        && m_activationDirectory.isEmpty() && SessionManager::instance()->sessions().isEmpty()) {
+        const auto profile = processProfileSelectArgs();
+        if (profile && profile->command() == QStringLiteral("pwsh") && profile->arguments().size() <= 1
+            && profile->containerName().isEmpty() && profile->environment().contains(QStringLiteral("KONSOLE_FAST_START=1"))
+            && profile->environment().contains(QStringLiteral("KONSOLE_SHELL_INTEGRATION=1"))) {
+            early = SessionManager::instance()->createSession(profile);
+            const auto workdir = m_parser->value(QStringLiteral("workdir"));
+            if (!workdir.isEmpty()) {
+                early->setInitialWorkingDirectory(launchPath(workdir));
+            }
+            if (m_parser->isSet(QStringLiteral("noclose"))) {
+                early->setAutoClose(false);
+            }
+            // Use the profile dimensions until the view supplies its real size.
+            // Disconnect the queued initial launch so it cannot run twice.
+            disconnect(early->emulation(), &Emulation::imageSizeInitialized, early, &Session::run);
+            const auto size = early->preferredSize();
+            if (size.isValid()) {
+                early->emulation()->setImageSize(size.height(), size.width());
+            }
+            early->setDarkBackground(true);
+            early->run();
+        }
+    }
+#endif
+
+#ifdef Q_OS_WIN
+    if (m_parser->isSet(QStringLiteral("standby"))
+        && (!early || !early->isRunning() || !early->environment().contains(QStringLiteral("KONSOLE_STANDBY=1")))) {
+        return 0;
+    }
+#endif
     // create a new window or use an existing one
     MainWindow *window = processWindowArgs(createdNewMainWindow);
 
@@ -229,6 +286,12 @@ int Application::newInstance()
     // else create new session
     if (m_parser->isSet(QStringLiteral("layout"))) {
         window->viewManager()->loadLayout(launchPath(m_parser->value(QStringLiteral("layout"))));
+#ifdef Q_OS_WIN
+    } else if (early) {
+        auto *manager = window->viewManager();
+        auto *display = manager->createView(early);
+        manager->activeContainer()->addView(display);
+#endif
     } else {
         Session *session = window->createSession(newProfile, QString());
 
@@ -242,6 +305,14 @@ int Application::newInstance()
         }
     }
 
+#ifdef Q_OS_WIN
+    if (early && early->isRunning() && newProfile->environment().contains(QStringLiteral("KONSOLE_STANDBY=1"))) {
+        window->setProperty("konsoleStandbyEligible", true);
+        if (m_parser->isSet(QStringLiteral("standby"))) {
+            return 1;
+        }
+    }
+#endif
     // if the background-mode argument is supplied, start the background
     // session ( or bring to the front if it already exists )
     if (m_parser->isSet(QStringLiteral("background-mode"))) {

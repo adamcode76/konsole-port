@@ -31,6 +31,21 @@ The original Konsole terminal, profile editor, tabs and split views run as a nat
 
 Already have an earlier build? Close Konsole and its bundled shells, then uninstall the old build in **Settings → Apps → Installed apps** before running Setup. Setup preserves user profiles and leaves the default Windows terminal unchanged. Portable mode stores Qt and KDE settings beside the executable. Individual shells and CLI tools can still use their own configuration folders.
 
+## Faster PowerShell startup
+
+The default PowerShell 7 profile still loads your startup scripts. For a faster launch, create a second profile that skips those scripts. Standby is optional and stays off until you enable it.
+
+1. Press **Ctrl+Shift+M** if the menu is hidden. Open **Settings -> Manage Profiles**, select **PowerShell 7**, and choose **New**.
+2. Name the copy **PowerShell 7 (Quick)**. Keep the command set to `pwsh` with no arguments.
+3. On **General**, edit **Environment**. Keep `KONSOLE_SHELL_INTEGRATION=1` and add `KONSOLE_FAST_START=1` on its own line. This starts PowerShell with `-NoProfile` while Konsole loads its interface.
+4. For faster repeat launches, add `KONSOLE_STANDBY=1` on another line. Save the profile, select it and choose **Set as Default**. Close Konsole and open it normally once.
+
+With standby enabled, closing the last window prepares one fresh, unused PowerShell session. Opening Konsole without arguments from your home directory can use that session once it is ready. Your previous shell and its commands are never reused. Standby used about **83 MiB** of private memory in a headless test. It does not add a Windows sign-in task.
+
+Use `konsole.exe --separate` to bypass standby. To turn it off, switch the default back to **PowerShell 7** and close Konsole. Before upgrading or uninstalling, stop any remaining standby from another shell by running `.\konsole.exe --stop-standby` in the installation directory.
+
+[Startup timings, test scope and limitations](docs/verification.md#startup-and-rendering-in-v270370-win2)
+
 ## Make it yours
 
 - **Appearance** — Breeze Dark, Indigo Night and 13 pt Hack are the Windows defaults. The screenshot uses 15 pt Hack, 32% transparency and blur. The default background is opaque.
@@ -57,7 +72,7 @@ Already have an earlier build? Close Konsole and its bundled shells, then uninst
 | Graphics | [DirectComposition and DWM](work/konsole/src/WindowsWindowEffects.cpp) apply GPU blur behind the terminal |
 | Packaging | [Per-user NSIS installer](work/installer/README.md) and [portable QtCore](work/qt-portable/README.md) |
 
-**Memory at idle.** In a six-second sample with one PowerShell tab, `konsole.exe` used **54.6 MiB private memory** and a 63.1 MiB working set. Including the console host and shell, the processes used 87.7 MiB private memory with PowerShell and 64.5 MiB with CMD. [See measurements, test scope and limitations](docs/verification.md).
+**Memory at idle.** In a six-second sample of the first Windows release with one PowerShell tab, `konsole.exe` used **54.6 MiB private memory** and a 63.1 MiB working set. Including the console host and shell, the processes used 87.7 MiB private memory with PowerShell and 64.5 MiB with CMD. [See measurements, test scope and limitations](docs/verification.md).
 
 **Compatibility.** Tested on Windows 11 x64 build 26300. Live blur uses an undocumented DWM interface and can fall back to clear transparency. Linux session accounting, POSIX signals and some D-Bus features differ on Windows. This release has no native ARM64 or 32-bit build.
 

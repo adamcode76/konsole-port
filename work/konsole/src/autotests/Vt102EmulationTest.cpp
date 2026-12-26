@@ -436,6 +436,61 @@ void Vt102EmulationTest::testTokenFunctions()
     QCOMPARE(token_vt52('>'), TY_VT52('>'));
 }
 
+void Vt102EmulationTest::testAsciiRuns()
+{
+    // A single-character feed always exercises the original scalar path.
+    TestEmulation batch;
+    TestEmulation scalar;
+    for (auto *em : {&batch, &scalar}) {
+        em->reset();
+        em->setImageSize(8, 23);
+    }
+    const auto compare = [&](const QString &input) {
+        const auto chars = input.toUcs4();
+        batch.receiveChars(chars);
+        for (const uint c : chars) {
+            scalar.receiveChars({c});
+        }
+        Screen *a = batch._currentScreen;
+        Screen *b = scalar._currentScreen;
+        QCOMPARE(a->getCursorX(), b->getCursorX());
+        QCOMPARE(a->getCursorY(), b->getCursorY());
+        QCOMPARE(a->hasSelection(), b->hasSelection());
+        const auto rows = a->getLineProperties(0, 7);
+        const auto reference = b->getLineProperties(0, 7);
+        for (int y = 0; y < 8; ++y) {
+            QCOMPARE(rows.at(y).flags.all, reference.at(y).flags.all);
+            QCOMPARE(rows.at(y).length, reference.at(y).length);
+        }
+        QVector<Character> actual(8 * 23), expected(8 * 23);
+        a->getImage(actual.data(), actual.size(), 0, 7);
+        b->getImage(expected.data(), expected.size(), 0, 7);
+        for (int i = 0; i < actual.size(); ++i) {
+            QVERIFY(actual.at(i) == expected.at(i));
+            QCOMPARE(actual.at(i).flags, expected.at(i).flags);
+        }
+    };
+
+    QString printable;
+    for (uint c = 32; c < 127; ++c) {
+        printable += QChar(ushort(c));
+    }
+    compare(printable);
+    compare(QStringLiteral("\033[1;34mBold and blue\033[0m plain\033[4b"));
+    compare(QStringLiteral("Latin e\u0301 \u4e2d\u6587 wide \U0001f680 tail"));
+    compare(QStringLiteral("\033(0lqqqk\033(B ASCII\033(A#####\033(B"));
+    compare(QStringLiteral("\033[1;1H\033[4hInserted words\033[4l"));
+    compare(QStringLiteral("\033[?7l\033[2;21Hno wrapping\033[?7h"));
+    compare(QStringLiteral("\033[3;1H\033#6double width line\033["));
+    compare(QStringLiteral("4;1Hcursor moved"));
+    for (auto *em : {&batch, &scalar}) {
+        em->_currentScreen->setSelectionStart(1, 0, false);
+        em->_currentScreen->setSelectionEnd(5, 0, false);
+    }
+    compare(QStringLiteral("\033[1;1Hreplace selection"));
+    compare(printable.repeated(8));
+}
+
 void Vt102EmulationTest::testBufferedUpdates()
 {
     TestEmulation em;
@@ -473,7 +528,7 @@ void Vt102EmulationTest::testKittyKeyboardPushPopQuery()
     em.setCodec(TestEmulation::Utf8Codec);
 
     // Initially, flags should be 0
-    // Query: CSI ? u  → should respond CSI ? 0 u
+    // Query: CSI ? u  â†’ should respond CSI ? 0 u
     const char query[] = "\033[?u";
     em.receiveData(query, sizeof(query) - 1);
     QCOMPARE(em.lastSent, QByteArray("\033[?0u"));
@@ -482,7 +537,7 @@ void Vt102EmulationTest::testKittyKeyboardPushPopQuery()
     const char push1[] = "\033[>1u";
     em.receiveData(push1, sizeof(push1) - 1);
 
-    // Query again — should be 1
+    // Query again â€” should be 1
     em.receiveData(query, sizeof(query) - 1);
     QCOMPARE(em.lastSent, QByteArray("\033[?1u"));
 
@@ -490,7 +545,7 @@ void Vt102EmulationTest::testKittyKeyboardPushPopQuery()
     const char push3[] = "\033[>3u";
     em.receiveData(push3, sizeof(push3) - 1);
 
-    // Query — should be 3 (top of stack)
+    // Query â€” should be 3 (top of stack)
     em.receiveData(query, sizeof(query) - 1);
     QCOMPARE(em.lastSent, QByteArray("\033[?3u"));
 
@@ -498,18 +553,18 @@ void Vt102EmulationTest::testKittyKeyboardPushPopQuery()
     const char pop1[] = "\033[<1u";
     em.receiveData(pop1, sizeof(pop1) - 1);
 
-    // Query — should be back to 1
+    // Query â€” should be back to 1
     em.receiveData(query, sizeof(query) - 1);
     QCOMPARE(em.lastSent, QByteArray("\033[?1u"));
 
     // Pop 1 more entry
     em.receiveData(pop1, sizeof(pop1) - 1);
 
-    // Query — should be 0 (empty stack)
+    // Query â€” should be 0 (empty stack)
     em.receiveData(query, sizeof(query) - 1);
     QCOMPARE(em.lastSent, QByteArray("\033[?0u"));
 
-    // Pop from empty stack — should be harmless
+    // Pop from empty stack â€” should be harmless
     em.receiveData(pop1, sizeof(pop1) - 1);
     em.receiveData(query, sizeof(query) - 1);
     QCOMPARE(em.lastSent, QByteArray("\033[?0u"));
@@ -533,13 +588,13 @@ void Vt102EmulationTest::testKittyKeyboardSet()
     em.receiveData(query, sizeof(query) - 1);
     QCOMPARE(em.lastSent, QByteArray("\033[?5u"));
 
-    // Set flags=2, mode=2 (OR): CSI = 2 ; 2 u → 5 | 2 = 7
+    // Set flags=2, mode=2 (OR): CSI = 2 ; 2 u â†’ 5 | 2 = 7
     const char set_or[] = "\033[=2;2u";
     em.receiveData(set_or, sizeof(set_or) - 1);
     em.receiveData(query, sizeof(query) - 1);
     QCOMPARE(em.lastSent, QByteArray("\033[?7u"));
 
-    // Set flags=4, mode=3 (AND-NOT): CSI = 4 ; 3 u → 7 & ~4 = 3
+    // Set flags=4, mode=3 (AND-NOT): CSI = 4 ; 3 u â†’ 7 & ~4 = 3
     const char set_andnot[] = "\033[=4;3u";
     em.receiveData(set_andnot, sizeof(set_andnot) - 1);
     em.receiveData(query, sizeof(query) - 1);
@@ -633,32 +688,32 @@ void Vt102EmulationTest::testKittyKeyboardLegacyKeys()
     const char push1[] = "\033[>1u";
     em.receiveData(push1, sizeof(push1) - 1);
 
-    // Up arrow with no modifiers — should use legacy encoding
+    // Up arrow with no modifiers â€” should use legacy encoding
     QKeyEvent upPress(QEvent::KeyPress, Qt::Key_Up, Qt::NoModifier);
     em.sendKeyEvent(&upPress);
     QCOMPARE(em.lastSent, QByteArray("\033[A"));
 
-    // Up arrow with Ctrl — should use legacy encoding with modifiers
+    // Up arrow with Ctrl â€” should use legacy encoding with modifiers
     QKeyEvent upCtrl(QEvent::KeyPress, Qt::Key_Up, Qt::ControlModifier);
     em.sendKeyEvent(&upCtrl);
     QCOMPARE(em.lastSent, QByteArray("\033[1;5A"));
 
-    // F5 with no modifiers — legacy tilde encoding
+    // F5 with no modifiers â€” legacy tilde encoding
     QKeyEvent f5Press(QEvent::KeyPress, Qt::Key_F5, Qt::NoModifier);
     em.sendKeyEvent(&f5Press);
     QCOMPARE(em.lastSent, QByteArray("\033[15~"));
 
-    // F1 with no modifiers — SS3 encoding
+    // F1 with no modifiers â€” SS3 encoding
     QKeyEvent f1Press(QEvent::KeyPress, Qt::Key_F1, Qt::NoModifier);
     em.sendKeyEvent(&f1Press);
     QCOMPARE(em.lastSent, QByteArray("\033OP"));
 
-    // F1 with Shift — CSI 1;2 P
+    // F1 with Shift â€” CSI 1;2 P
     QKeyEvent f1Shift(QEvent::KeyPress, Qt::Key_F1, Qt::ShiftModifier);
     em.sendKeyEvent(&f1Shift);
     QCOMPARE(em.lastSent, QByteArray("\033[1;2P"));
 
-    // Delete key — CSI 3 ~
+    // Delete key â€” CSI 3 ~
     QKeyEvent delPress(QEvent::KeyPress, Qt::Key_Delete, Qt::NoModifier);
     em.sendKeyEvent(&delPress);
     QCOMPARE(em.lastSent, QByteArray("\033[3~"));
@@ -698,17 +753,17 @@ void Vt102EmulationTest::testKittyKeyboardTextKeys()
         const char push1[] = "\033[>1u";
         em.receiveData(push1, sizeof(push1) - 1);
 
-        // Ctrl+A → CSI 97;5u
+        // Ctrl+A â†’ CSI 97;5u
         QKeyEvent ctrlA(QEvent::KeyPress, Qt::Key_A, Qt::ControlModifier, QStringLiteral("\x01"));
         em.sendKeyEvent(&ctrlA);
         QCOMPARE(em.lastSent, QByteArray("\033[97;5u"));
 
-        // Alt+A → CSI 97;3u
+        // Alt+A â†’ CSI 97;3u
         QKeyEvent altA(QEvent::KeyPress, Qt::Key_A, Qt::AltModifier, QStringLiteral("a"));
         em.sendKeyEvent(&altA);
         QCOMPARE(em.lastSent, QByteArray("\033[97;3u"));
 
-        // Ctrl+Shift+A → CSI 97;6u
+        // Ctrl+Shift+A â†’ CSI 97;6u
         QKeyEvent ctrlShiftA(QEvent::KeyPress, Qt::Key_A, Qt::ControlModifier | Qt::ShiftModifier, QStringLiteral("\x01"));
         em.sendKeyEvent(&ctrlShiftA);
         QCOMPARE(em.lastSent, QByteArray("\033[97;6u"));
@@ -723,19 +778,19 @@ void Vt102EmulationTest::testKittyKeyboardTextKeys()
         const char push1[] = "\033[>1u";
         em.receiveData(push1, sizeof(push1) - 1);
 
-        // Plain 'a' → falls through to legacy (no CSI u sent)
+        // Plain 'a' â†’ falls through to legacy (no CSI u sent)
         em.lastSent.clear();
         QKeyEvent plainA(QEvent::KeyPress, Qt::Key_A, Qt::NoModifier, QStringLiteral("a"));
         em.sendKeyEvent(&plainA);
         QVERIFY2(!em.lastSent.contains("\033["), "plain 'a' with flag 1 should use legacy, not CSI u");
 
-        // Shift+A → falls through to legacy (shift consumed by uppercase)
+        // Shift+A â†’ falls through to legacy (shift consumed by uppercase)
         em.lastSent.clear();
         QKeyEvent shiftA(QEvent::KeyPress, Qt::Key_A, Qt::ShiftModifier, QStringLiteral("A"));
         em.sendKeyEvent(&shiftA);
         QVERIFY2(!em.lastSent.contains("\033["), "Shift+A with flag 1 should use legacy, not CSI u");
 
-        // Space → falls through to legacy
+        // Space â†’ falls through to legacy
         em.lastSent.clear();
         QKeyEvent space(QEvent::KeyPress, Qt::Key_Space, Qt::NoModifier, QStringLiteral(" "));
         em.sendKeyEvent(&space);
@@ -751,17 +806,17 @@ void Vt102EmulationTest::testKittyKeyboardTextKeys()
         const char push8[] = "\033[>8u";
         em.receiveData(push8, sizeof(push8) - 1);
 
-        // Plain 'a' → CSI 97 u
+        // Plain 'a' â†’ CSI 97 u
         QKeyEvent plainA(QEvent::KeyPress, Qt::Key_A, Qt::NoModifier, QStringLiteral("a"));
         em.sendKeyEvent(&plainA);
         QCOMPARE(em.lastSent, QByteArray("\033[97u"));
 
-        // Shift+A → CSI 97;2u
+        // Shift+A â†’ CSI 97;2u
         QKeyEvent shiftA(QEvent::KeyPress, Qt::Key_A, Qt::ShiftModifier, QStringLiteral("A"));
         em.sendKeyEvent(&shiftA);
         QCOMPARE(em.lastSent, QByteArray("\033[97;2u"));
 
-        // Space → CSI 32 u
+        // Space â†’ CSI 32 u
         QKeyEvent space(QEvent::KeyPress, Qt::Key_Space, Qt::NoModifier, QStringLiteral(" "));
         em.sendKeyEvent(&space);
         QCOMPARE(em.lastSent, QByteArray("\033[32u"));

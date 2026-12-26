@@ -20,6 +20,8 @@
 #include <QModelIndex>
 #include <QWidget>
 
+#include <algorithm>
+
 #include <qt_windows.h>
 #include <dwmapi.h>
 
@@ -37,11 +39,18 @@ void loadApplicationFonts()
     // Use the same typefaces as plasma-integration without installing fonts
     // system-wide. Only load the specific files distributed with the app.
     const QString directory = QCoreApplication::applicationDirPath() + QStringLiteral("/data/fonts/");
+    // FreeType takes narrow paths. For ASCII paths it can open the files
+    // directly, avoiding eight persistent copies of the font data in Qt.
+    const bool asciiPath = std::all_of(directory.cbegin(), directory.cend(), [](QChar c) {
+        return c.unicode() < 0x80;
+    });
     for (const auto *family : {"Hack", "NotoSans"}) {
         for (const auto *variant : {"Regular", "Bold", "Italic", "BoldItalic"}) {
             const QString file = directory + QString::fromLatin1(family) + QLatin1Char('-') + QString::fromLatin1(variant) + QStringLiteral(".ttf");
-            // The FreeType file API can lose characters in a Windows path.
-            // QFile uses wide paths, including for portable installations.
+            if (asciiPath && QFontDatabase::addApplicationFont(file) >= 0) {
+                continue;
+            }
+            // Preserve the wide-path fallback for portable installations.
             QFile data(file);
             if (data.open(QIODevice::ReadOnly)) {
                 QFontDatabase::addApplicationFontFromData(data.readAll());
